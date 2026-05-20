@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/ai_assistant/ask_screen.dart';
 import '../features/directory/directory_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/map/map_screen.dart';
@@ -34,8 +35,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/ask',
             name: 'ask',
-            builder: (context, state) =>
-                const _Placeholder(label: 'Ask the Fair'),
+            builder: (context, state) => const AskScreen(),
           ),
           GoRoute(
             path: '/today',

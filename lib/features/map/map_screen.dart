@@ -59,13 +59,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
         e is MapEventFlingAnimationEnd) {
       final newZoom = e.camera.zoom;
       if ((newZoom - _zoom).abs() > 0.01) {
-        setState(() {
-          _zoom = newZoom;
-          _center = e.camera.center;
-        });
-      } else if (e is MapEventMoveEnd) {
-        // keep center in sync without rebuilding mid-pan
-        _center = e.camera.center;
+        setState(() => _zoom = newZoom);
       }
     }
   }
@@ -367,10 +361,7 @@ class _MapCanvas extends StatelessWidget {
 
         // Subtle cream wash so the map feels "fair-ified" instead of
         // generic OSM. Sits between the tiles and our content.
-        IgnorePointer(
-          ignoring: true,
-          child: _CreamWash(color: theme.colorScheme.surface),
-        ),
+        _CreamWash(color: theme.colorScheme.surface),
 
         // Building polygons.
         PolygonLayer(
@@ -802,17 +793,19 @@ class _ErrorOverlay extends StatelessWidget {
   }
 }
 
-/// Translucent cream wash that gives OSM tiles a "branded" feel. Drawn as
-/// a colored translucent rectangle covering the visible map. Light enough
+/// Translucent cream wash that gives OSM tiles a "branded" feel. Sits as a
+/// flutter_map layer above the tiles and below the polygons. Light enough
 /// that streets and labels remain readable underneath.
 class _CreamWash extends StatelessWidget {
   const _CreamWash({required this.color});
   final Color color;
   @override
   Widget build(BuildContext context) {
-    return Positioned.fill(
-      child: ColoredBox(
-        color: color.withValues(alpha: 0.18),
+    return MobileLayerTransformer(
+      child: SizedBox.expand(
+        child: ColoredBox(
+          color: color.withValues(alpha: 0.18),
+        ),
       ),
     );
   }

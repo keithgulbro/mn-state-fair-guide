@@ -482,8 +482,6 @@ class _Pill extends StatelessWidget {
   }
 }
 
-enum _MetaTone { neutral, positive, warning } // ignore: unused_element
-
 class _MetaRow extends StatelessWidget {
   const _MetaRow({required this.icon, required this.label});
   final IconData icon;
