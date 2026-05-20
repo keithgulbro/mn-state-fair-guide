@@ -1,0 +1,168 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/theme/fair_colors.dart';
+import '../../core/widgets/widgets.dart';
+import '../../services/news_service.dart';
+
+/// "What's new with the Fair" — a chronological feed combining official
+/// announcements with curated press coverage. Pull-to-refresh forces a
+/// network round-trip and bypasses the cache.
+class NewsScreen extends ConsumerWidget {
+  const NewsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final feed = ref.watch(newsFeedProvider);
+
+    return Scaffold(
+      backgroundColor: theme.colorScheme.surface,
+      appBar: AppBar(
+        title: const Text('Fair news'),
+        backgroundColor: theme.colorScheme.surface,
+      ),
+      body: RefreshIndicator(
+        color: theme.colorScheme.primary,
+        onRefresh: () async {
+          ref.invalidate(newsFeedProvider);
+          await ref.read(newsFeedProvider.future);
+        },
+        child: feed.when(
+          loading: () => ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+            children: const [
+              SkeletonCard(),
+              SizedBox(height: 12),
+              SkeletonCard(),
+              SizedBox(height: 12),
+              SkeletonCard(),
+            ],
+          ),
+          error: (e, _) => EmptyState(
+            icon: Symbols.cloud_off_rounded,
+            title: 'No news right now',
+            message:
+                'We couldn\'t pull the latest news. Pull down to try again.',
+          ),
+          data: (items) {
+            if (items.isEmpty) {
+              return EmptyState(
+                icon: Symbols.newspaper_rounded,
+                title: 'Nothing new yet',
+                message:
+                    'When the Fair posts updates, you\'ll see them here. Pull down to check again.',
+              );
+            }
+            return ListView.separated(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
+              ),
+              itemCount: items.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
+              itemBuilder: (context, i) => _NewsCard(item: items[i]),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _NewsCard extends StatelessWidget {
+  const _NewsCard({required this.item});
+  final NewsItem item;
+
+  Color get _accent {
+    switch (item.tag) {
+      case 'official':
+        return FairColors.barnRed;
+      case 'news':
+      default:
+        return FairColors.lakeBlue;
+    }
+  }
+
+  Future<void> _open() async {
+    final url = item.url;
+    if (url == null) return;
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final formatter = DateFormat.MMMd();
+    final card = FairCard(
+      onTap: item.url == null ? null : () { _open(); },
+      categoryColor: _accent,
+      child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  item.tag == 'official'
+                      ? Symbols.verified_rounded
+                      : Symbols.newspaper_rounded,
+                  size: 18,
+                  color: _accent,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  item.source,
+                  style: theme.textTheme.labelMedium?.copyWith(color: _accent),
+                ),
+                const Spacer(),
+                Text(
+                  formatter.format(item.publishedAt),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(item.title, style: theme.textTheme.titleMedium),
+            if (item.summary.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(
+                item.summary,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+            if (item.url != null) ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Text(
+                    'Read more',
+                    style: theme.textTheme.labelLarge?.copyWith(color: _accent),
+                  ),
+                  const SizedBox(width: 4),
+                  Icon(Symbols.arrow_outward_rounded, size: 16, color: _accent),
+                ],
+              ),
+            ],
+          ],
+      ),
+    );
+    return Semantics(
+      button: item.url != null,
+      label: '${item.source}, ${item.title}. ${item.summary}',
+      child: card,
+    );
+  }
+}

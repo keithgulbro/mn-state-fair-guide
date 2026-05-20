@@ -1,0 +1,984 @@
+import 'dart:math' as math;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
+
+import '../core/constants/fair_constants.dart';
+import '../data/models/building.dart';
+import '../data/models/event.dart';
+import '../data/models/new_food.dart';
+import '../data/models/vendor.dart';
+import '../data/repositories/fair_repository.dart';
+
+/// Categories the assistant understands. New kinds should be added with a
+/// matching branch in [IntentEngine.resolve] and an accompanying test case
+/// in `test/services/intent_engine_test.dart`.
+enum IntentKind {
+  findVendor,
+  findBuilding,
+  findFood,
+  whatsHappening,
+  whensTheConcert,
+  bathroomNearby,
+  firstAidNearby,
+  newFoods,
+  askFairHours,
+  smalltalk,
+  unknown,
+}
+
+/// A side-effect the UI may carry out after rendering an assistant turn —
+/// for example navigating to the map or opening a maps URL for directions.
+class AssistantAction {
+  const AssistantAction({
+    required this.kind,
+    required this.label,
+    this.targetId,
+    this.location,
+    this.url,
+    this.title,
+  });
+
+  /// `show_on_map` | `open_directions` | `open_url` | `open_menu` |
+  /// `search_instead` | `add_favorite`
+  final String kind;
+  final String label;
+
+  /// Stable id (building or vendor) the map view should focus on.
+  final String? targetId;
+
+  /// Coordinates the action operates on (directions, map focus).
+  final LatLng? location;
+
+  /// External URL to open via `url_launcher`.
+  final String? url;
+
+  /// Human-readable name of the destination, used in maps URLs and labels.
+  final String? title;
+}
+
+class IntentResult {
+  const IntentResult({
+    required this.kind,
+    required this.entities,
+    required this.spokenAnswer,
+    required this.richAnswer,
+    this.actions = const [],
+    this.confidence = 1.0,
+  });
+
+  /// Convenience for the "we genuinely don't know" branch — keeps the UI
+  /// honest by routing the user back to manual search.
+  factory IntentResult.unknown(String utterance) => IntentResult(
+        kind: IntentKind.unknown,
+        entities: const [],
+        spokenAnswer:
+            "I'm not sure I caught that — try searching for it in Find.",
+        richAnswer:
+            "I'm not sure how to help with that yet. You can try the Find tab to search the directory.",
+        actions: const [
+          AssistantAction(kind: 'search_instead', label: 'Search instead'),
+        ],
+        confidence: 0.0,
+      );
+
+  final IntentKind kind;
+  final List<Object> entities;
+  final String spokenAnswer;
+  final String richAnswer;
+  final List<AssistantAction> actions;
+  final double confidence;
+}
+
+/// Deterministic, on-device NLU for the assistant. No external API calls —
+/// pattern-matches the utterance against keywords and then queries the
+/// already-loaded [FairData]. The shape (utterance → [IntentResult]) is
+/// designed so a future remote-LLM path can drop in behind the same API.
+class IntentEngine {
+  IntentEngine(this.data);
+
+  final FairData data;
+
+  /// Returns the best-effort intent + retrieval for [utterance]. When
+  /// [userLocation] is non-null we sort by walking distance; otherwise we
+  /// fall back to distance from [FairConstants.fairCenter] so the user
+  /// still gets a sensible ordering before granting location permission.
+  IntentResult resolve(String utterance, {LatLng? userLocation}) {
+    final raw = utterance.trim();
+    if (raw.isEmpty) {
+      return IntentResult.unknown(raw);
+    }
+    final text = _normalize(raw);
+    final origin = userLocation ?? FairConstants.fairCenter;
+
+    // Order matters — more specific intents are checked first so e.g.
+    // "what concerts are happening tonight" routes to whensTheConcert, not
+    // the more general whatsHappening branch.
+    if (_isFairHours(text)) return _resolveFairHours();
+    if (_isFirstAid(text)) return _resolveFirstAid(origin);
+    if (_isBathroom(text)) return _resolveBathroom(origin);
+    if (_isNewFoods(text)) return _resolveNewFoods();
+    if (_isConcert(text)) return _resolveConcert(text);
+    if (_isWhatsHappening(text)) return _resolveWhatsHappening();
+    if (_isSmalltalk(text)) return _resolveSmalltalk(text);
+
+    // Specific menu-item / food queries (e.g. "deep fried twinkie") are
+    // tried before generic vendor lookups so the answer can name the dish.
+    final foodHit = _resolveFood(text, origin);
+    if (foodHit != null) return foodHit;
+
+    final vendorHit = _resolveVendor(text, origin);
+    if (vendorHit != null) return vendorHit;
+
+    final buildingHit = _resolveBuilding(text, origin);
+    if (buildingHit != null) return buildingHit;
+
+    return IntentResult.unknown(raw);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Intent detectors
+  // ---------------------------------------------------------------------------
+
+  static final RegExp _bathroomRe = RegExp(
+    r'\b(bathroom|restroom|toilet|potty|wc|loo|washroom|porta\s*potty)\b',
+  );
+
+  static final RegExp _firstAidRe = RegExp(
+    r'\b(first\s*aid|emergency|medic|nurse|hurt|injur(?:ed|y)|help\s*me|ambulance)\b',
+  );
+
+  static final RegExp _hoursRe = RegExp(
+    r'\b(open|close|closing|opening|hours?|what\s*time)\b',
+  );
+
+  static final RegExp _newFoodsRe = RegExp(
+    r"\b(new\s*foods?|what'?s\s*new|new\s*this\s*year|new\s*menu|trying\s*new)\b",
+  );
+
+  static final RegExp _concertRe = RegExp(
+    r'\b(concert|show|grandstand|band|performing|playing|tonight)\b',
+  );
+
+  static final RegExp _happeningRe = RegExp(
+    r"\b(what'?s\s*happening|going\s*on|events?\s*today|things?\s*to\s*do|schedule)\b",
+  );
+
+  static final RegExp _hiRe = RegExp(
+    r'^(hi|hello|hey|howdy|yo|hiya|good\s*(morning|afternoon|evening))\b',
+  );
+
+  bool _isBathroom(String t) => _bathroomRe.hasMatch(t);
+  bool _isFirstAid(String t) => _firstAidRe.hasMatch(t);
+  bool _isFairHours(String t) =>
+      _hoursRe.hasMatch(t) && RegExp(r'\b(fair|gates?)\b').hasMatch(t);
+  bool _isNewFoods(String t) => _newFoodsRe.hasMatch(t);
+  bool _isConcert(String t) => _concertRe.hasMatch(t);
+  bool _isWhatsHappening(String t) => _happeningRe.hasMatch(t);
+  bool _isSmalltalk(String t) =>
+      _hiRe.hasMatch(t) ||
+      RegExp(r'\b(thanks?|thank\s*you|cool|nice|awesome)\b').hasMatch(t);
+
+  // ---------------------------------------------------------------------------
+  // Resolvers
+  // ---------------------------------------------------------------------------
+
+  IntentResult _resolveFairHours() {
+    final h = data.info.dailyHours;
+    final open = _formatHour(h.openHour);
+    final close = _formatHour(h.closeHour);
+    final start = data.info.start;
+    final end = data.info.end;
+    final spoken = 'The fair runs ${_formatMonthDay(start)} '
+        'through ${_formatMonthDay(end)}, ${start.year}. '
+        'Daily hours are about $open to $close.';
+    final rich = '**Fair dates:** '
+        '${_formatMonthDay(start)} – ${_formatMonthDay(end)}, ${start.year}\n\n'
+        '**Daily hours:** $open – $close';
+    return IntentResult(
+      kind: IntentKind.askFairHours,
+      entities: const [],
+      spokenAnswer: spoken,
+      richAnswer: rich,
+      actions: [
+        AssistantAction(
+          kind: 'open_url',
+          label: 'Official site',
+          url: data.info.officialUrl,
+        ),
+      ],
+      confidence: 0.95,
+    );
+  }
+
+  IntentResult _resolveFirstAid(LatLng origin) {
+    final matches = _buildingsMatching(
+      categories: const {'firstaid', 'first_aid'},
+      keywords: const ['first aid', 'medical', 'first-aid', 'nurse'],
+    );
+    if (matches.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.firstAidNearby,
+        entities: [],
+        spokenAnswer:
+            'For emergencies, dial 911 right away. First aid stations are '
+            "throughout the grounds — flag down any fair staffer and they'll "
+            'get you to one fast.',
+        richAnswer: '**For emergencies, dial 911.**\n\n'
+            'First aid stations are stationed throughout the fairgrounds. '
+            'Any fair staffer in a uniform can radio for help.',
+        confidence: 0.6,
+      );
+    }
+    final sorted = _sortByDistance(matches, origin);
+    final nearest = sorted.first;
+    final eta = _walkingEta(origin, nearest.location);
+    return IntentResult(
+      kind: IntentKind.firstAidNearby,
+      entities: sorted.take(3).toList(),
+      spokenAnswer:
+          'The closest first aid is at ${nearest.name}, about $eta from here. '
+          'If this is an emergency, dial 911.',
+      richAnswer: '**Closest first aid:** ${nearest.name}\n\n'
+          '${nearest.description}\n\n'
+          '_About $eta walk._',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: nearest.location,
+          title: nearest.name,
+        ),
+      ],
+      confidence: 0.9,
+    );
+  }
+
+  IntentResult _resolveBathroom(LatLng origin) {
+    final matches = _buildingsMatching(
+      categories: const {'restroom', 'restrooms'},
+      keywords: const ['restroom', 'bathroom', 'toilet'],
+    );
+    if (matches.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.bathroomNearby,
+        entities: [],
+        spokenAnswer:
+            'Restrooms are everywhere on the grounds — usually within a block. '
+            'The State Fair map marks each one with a blue dot.',
+        richAnswer:
+            'Restrooms are stationed roughly every couple of blocks across the '
+            'fairgrounds. The official map marks each one.',
+        confidence: 0.5,
+      );
+    }
+    final sorted = _sortByDistance(matches, origin);
+    final nearest = sorted.first;
+    final eta = _walkingEta(origin, nearest.location);
+    return IntentResult(
+      kind: IntentKind.bathroomNearby,
+      entities: sorted.take(5).toList(),
+      spokenAnswer:
+          'The closest restroom is at ${nearest.name}, about $eta away.',
+      richAnswer: '**Closest restroom:** ${nearest.name}\n\n'
+          '_About $eta walk._',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: nearest.location,
+          title: nearest.name,
+        ),
+      ],
+      confidence: 0.9,
+    );
+  }
+
+  IntentResult _resolveNewFoods() {
+    final foods = data.newFoods;
+    if (foods.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.newFoods,
+        entities: [],
+        spokenAnswer:
+            "The new-foods list isn't out yet — the fair usually announces it "
+            "in late July. Check back closer to opening day.",
+        richAnswer:
+            "The new-foods list isn't out yet. The fair usually drops it in "
+            'late July or early August.',
+        confidence: 0.7,
+      );
+    }
+    final top = foods.take(5).toList();
+    final first = top.first;
+    final vendorName = data.vendorById[first.vendorId]?.name ?? '';
+    final vendorPhrase = vendorName.isEmpty ? '' : ' from $vendorName';
+    final spoken =
+        'There are ${foods.length} new foods this year. A standout: '
+        '${first.name}$vendorPhrase. Want me to read the rest?';
+    final richBuf = StringBuffer('**${foods.length} new foods this year**\n');
+    for (final f in top) {
+      final v = data.vendorById[f.vendorId];
+      final price = f.formattedPrice.isEmpty ? '' : ' — ${f.formattedPrice}';
+      richBuf.writeln('- **${f.name}**'
+          '${v != null ? ' (${v.name})' : ''}'
+          '$price');
+    }
+    return IntentResult(
+      kind: IntentKind.newFoods,
+      entities: top,
+      spokenAnswer: spoken,
+      richAnswer: richBuf.toString().trimRight(),
+      actions: const [],
+      confidence: 0.95,
+    );
+  }
+
+  IntentResult _resolveConcert(String text) {
+    final concerts =
+        data.events.where((e) => e.category == 'concert').toList()
+          ..sort((a, b) => a.start.compareTo(b.start));
+    if (concerts.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.whensTheConcert,
+        entities: [],
+        spokenAnswer:
+            "I don't have any concerts listed yet — the Grandstand lineup "
+            'usually drops in late fall.',
+        richAnswer:
+            "I don't have any concerts on file yet. The Grandstand lineup "
+            'is typically announced in November.',
+        confidence: 0.7,
+      );
+    }
+
+    final today = DateTime.now();
+    final preFair = today.isBefore(data.info.start);
+    // "Tonight" / "today" only makes sense during the fair window. Outside
+    // of that, fall back to "what's opening night".
+    final FairEvent target;
+    String preamble;
+    if (preFair) {
+      target = concerts.first;
+      preamble =
+          'The fair starts ${_formatMonthDay(data.info.start)}, '
+          '${data.info.start.year}. Opening night at the Grandstand: '
+          '${target.name}.';
+    } else if (RegExp(r'\b(tonight|today)\b').hasMatch(text)) {
+      final todays = concerts.where((e) => e.occursOn(today)).toList();
+      if (todays.isEmpty) {
+        final next = concerts.firstWhere(
+          (e) => e.start.isAfter(today),
+          orElse: () => concerts.last,
+        );
+        target = next;
+        preamble = 'Nothing tonight, but next up is ${target.name} on '
+            '${_formatMonthDay(target.start)}.';
+      } else {
+        target = todays.first;
+        preamble = 'Tonight at the Grandstand: ${target.name}, '
+            '${_formatTime(target.start)}.';
+      }
+    } else {
+      target = concerts.first;
+      preamble = 'Next up at the Grandstand: ${target.name} on '
+          '${_formatMonthDay(target.start)}.';
+    }
+
+    final building = target.buildingId == null
+        ? null
+        : data.buildingById[target.buildingId];
+
+    final richBuf = StringBuffer('**${target.name}**\n')
+      ..writeln(
+          '${_formatMonthDay(target.start)} · ${_formatTime(target.start)}')
+      ..writeln('');
+    if (target.priceRange != null) {
+      richBuf.writeln('_Tickets: ${target.priceRange}_');
+      richBuf.writeln('');
+    }
+    if (target.description.isNotEmpty) {
+      richBuf.writeln(target.description);
+    }
+
+    final actions = <AssistantAction>[];
+    if (target.ticketUrl != null) {
+      actions.add(AssistantAction(
+        kind: 'open_url',
+        label: 'Tickets',
+        url: target.ticketUrl,
+      ));
+    }
+    if (building != null) {
+      actions.add(AssistantAction(
+        kind: 'show_on_map',
+        label: 'Show on map',
+        targetId: building.id,
+        location: building.location,
+        title: building.name,
+      ));
+    }
+
+    return IntentResult(
+      kind: IntentKind.whensTheConcert,
+      entities: [target],
+      spokenAnswer: preamble,
+      richAnswer: richBuf.toString().trimRight(),
+      actions: actions,
+      confidence: 0.9,
+    );
+  }
+
+  IntentResult _resolveWhatsHappening() {
+    final today = DateTime.now();
+    final inWindow = !today.isBefore(data.info.start) &&
+        !today.isAfter(data.info.end);
+    final list = inWindow
+        ? data.eventsOn(today).toList()
+        : data.events.where((e) => e.occursOn(data.info.start)).toList();
+
+    if (list.isEmpty) {
+      return IntentResult(
+        kind: IntentKind.whatsHappening,
+        entities: const [],
+        spokenAnswer:
+            "I don't have an event list yet for that day. Try the Today tab "
+            'once the schedule lands.',
+        richAnswer:
+            "I don't have an event list yet for that day. The Today tab will "
+            'have the full lineup once the data agent finishes loading.',
+        confidence: 0.5,
+      );
+    }
+
+    list.sort((a, b) => a.start.compareTo(b.start));
+    final top = list.take(5).toList();
+    final preamble = inWindow
+        ? "Here's what's on today:"
+        : 'The fair starts ${_formatMonthDay(data.info.start)}. '
+            "Here's what's planned for opening day:";
+
+    final spoken = inWindow
+        ? "There are ${list.length} things on today. Headlining: ${top.first.name} "
+            'at ${_formatTime(top.first.start)}.'
+        : 'Opening day kicks off with ${top.first.name} at '
+            '${_formatTime(top.first.start)}.';
+    final richBuf = StringBuffer('$preamble\n');
+    for (final e in top) {
+      richBuf.writeln(
+          '- **${e.name}** — ${_formatTime(e.start)}');
+    }
+    return IntentResult(
+      kind: IntentKind.whatsHappening,
+      entities: top,
+      spokenAnswer: spoken,
+      richAnswer: richBuf.toString().trimRight(),
+      confidence: 0.85,
+    );
+  }
+
+  IntentResult _resolveSmalltalk(String text) {
+    if (_hiRe.hasMatch(text)) {
+      return const IntentResult(
+        kind: IntentKind.smalltalk,
+        entities: [],
+        spokenAnswer:
+            "Hey there! Try asking me where the closest cheese curds are, or "
+            "what's new this year.",
+        richAnswer:
+            "Hey there! Try asking me where the closest cheese curds are, "
+            "or what's new this year.",
+        confidence: 0.6,
+      );
+    }
+    return const IntentResult(
+      kind: IntentKind.smalltalk,
+      entities: [],
+      spokenAnswer: "You bet — happy to help. What else?",
+      richAnswer: "You bet — happy to help. What else?",
+      confidence: 0.5,
+    );
+  }
+
+  /// Resolve a query that names a specific dish or food keyword. Returns
+  /// `null` if no menu item or food keyword convincingly matches.
+  IntentResult? _resolveFood(String text, LatLng origin) {
+    // Look for a menu item whose name (or tags) match a multi-word phrase
+    // in the query. Score by token overlap so "deep fried twinkie" beats
+    // a vendor that just sells "deep fried" something.
+    final candidates = <_FoodHit>[];
+    for (final v in data.vendors) {
+      for (final item in v.menu) {
+        final score = _phraseOverlap(text, item.name) +
+            _tagOverlap(text, item.tags) * 0.6;
+        if (score >= 1.5) {
+          candidates.add(_FoodHit(vendor: v, item: item, score: score));
+        }
+      }
+    }
+
+    // Also let the "new foods" list satisfy a query, since it's the
+    // splashiest dataset early in the season.
+    for (final nf in data.newFoods) {
+      final score = _phraseOverlap(text, nf.name) +
+          _tagOverlap(text, nf.tags) * 0.6;
+      if (score >= 1.5) {
+        final vendor = data.vendorById[nf.vendorId];
+        candidates.add(_FoodHit(
+          vendor: vendor,
+          item: MenuItem(name: nf.name, priceCents: nf.priceCents),
+          score: score,
+          newFood: nf,
+        ));
+      }
+    }
+
+    if (candidates.isEmpty) return null;
+    candidates.sort((a, b) => b.score.compareTo(a.score));
+    final best = candidates.first;
+    // Among ties, pick the closest vendor for proximity bias.
+    final topScore = best.score;
+    final ties = candidates.where((c) => c.score >= topScore - 0.01).toList();
+    if (ties.length > 1) {
+      ties.sort((a, b) {
+        final da = a.vendor == null
+            ? double.infinity
+            : _distance(origin, a.vendor!.location);
+        final db = b.vendor == null
+            ? double.infinity
+            : _distance(origin, b.vendor!.location);
+        return da.compareTo(db);
+      });
+    }
+    final winner = ties.first;
+    final vendor = winner.vendor;
+    final priceStr =
+        winner.item.formattedPrice.isEmpty ? '' : ' for ${winner.item.formattedPrice}';
+
+    if (vendor == null) {
+      // We have a new-food entry but no vendor data — still useful.
+      final nf = winner.newFood!;
+      return IntentResult(
+        kind: IntentKind.findFood,
+        entities: [nf],
+        spokenAnswer:
+            'Try ${winner.item.name}$priceStr — one of this year\'s new foods.',
+        richAnswer:
+            '**${nf.name}**$priceStr\n\n${nf.description}',
+        confidence: 0.7,
+      );
+    }
+
+    final eta = _walkingEta(origin, vendor.location);
+    final building = vendor.nearestBuildingId == null
+        ? null
+        : data.buildingById[vendor.nearestBuildingId];
+    final where = building != null
+        ? 'in the ${building.name}'
+        : (vendor.locationDescription.isNotEmpty
+            ? vendor.locationDescription
+            : 'on the grounds');
+
+    return IntentResult(
+      kind: IntentKind.findFood,
+      entities: [vendor, winner.item],
+      spokenAnswer:
+          'Try ${vendor.name} — they sell ${winner.item.name}$priceStr. '
+          'About $eta from here, $where.',
+      richAnswer: '**${winner.item.name}**$priceStr\n\n'
+          'Sold at **${vendor.name}**, $where.\n\n_About $eta walk._',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: vendor.id,
+          location: vendor.location,
+          title: vendor.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: vendor.location,
+          title: vendor.name,
+        ),
+        AssistantAction(
+          kind: 'open_menu',
+          label: 'See menu',
+          targetId: vendor.id,
+        ),
+      ],
+      confidence: math.min(0.95, 0.5 + winner.score * 0.1),
+    );
+  }
+
+  /// Resolve a query that names a specific vendor (Sweet Martha's,
+  /// Tom Thumb, etc.) or a general food category (cookies, mini donuts).
+  IntentResult? _resolveVendor(String text, LatLng origin) {
+    if (data.vendors.isEmpty) return null;
+    final wantsClosest = RegExp(r'\b(closest|nearest|nearby|near\s*me)\b')
+        .hasMatch(text);
+
+    final scored = <_VendorHit>[];
+    for (final v in data.vendors) {
+      final score = _vendorScore(text, v);
+      if (score >= 1.0) {
+        scored.add(_VendorHit(vendor: v, score: score));
+      }
+    }
+    if (scored.isEmpty) return null;
+    // Sort first by score, then by distance.
+    scored.sort((a, b) {
+      final byScore = b.score.compareTo(a.score);
+      if (byScore != 0) return byScore;
+      return _distance(origin, a.vendor.location)
+          .compareTo(_distance(origin, b.vendor.location));
+    });
+
+    // If the user asked for the *closest*, take the top-scoring tier and
+    // re-sort that tier by distance so a far-away exact-match doesn't beat
+    // a near-by good-match.
+    final topScore = scored.first.score;
+    var pool = scored.where((s) => s.score >= topScore - 0.5).toList();
+    if (wantsClosest) {
+      pool.sort((a, b) => _distance(origin, a.vendor.location)
+          .compareTo(_distance(origin, b.vendor.location)));
+    }
+
+    final winner = pool.first.vendor;
+    final eta = _walkingEta(origin, winner.location);
+    final building = winner.nearestBuildingId == null
+        ? null
+        : data.buildingById[winner.nearestBuildingId];
+    final where = building != null
+        ? 'in the ${building.name}'
+        : (winner.locationDescription.isNotEmpty
+            ? winner.locationDescription
+            : 'on the grounds');
+
+    final closestPhrase = wantsClosest ? 'The closest ${winner.name}' : winner.name;
+    final spoken = '$closestPhrase is about $eta away, $where. '
+        'Want me to show you?';
+    final richBuf = StringBuffer('**${winner.name}**\n')
+      ..writeln('_${building?.name ?? winner.locationDescription}_')
+      ..writeln('')
+      ..writeln('About $eta walk from here.');
+    if (winner.signatureItem != null) {
+      richBuf.writeln('\nKnown for: ${winner.signatureItem}.');
+    }
+
+    return IntentResult(
+      kind: IntentKind.findVendor,
+      entities: pool.take(3).map((p) => p.vendor).toList(),
+      spokenAnswer: spoken,
+      richAnswer: richBuf.toString().trimRight(),
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: winner.id,
+          location: winner.location,
+          title: winner.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: winner.location,
+          title: winner.name,
+        ),
+        if (winner.menu.isNotEmpty)
+          AssistantAction(
+            kind: 'open_menu',
+            label: 'See menu',
+            targetId: winner.id,
+          ),
+      ],
+      confidence: math.min(0.97, 0.4 + pool.first.score * 0.12),
+    );
+  }
+
+  /// Resolve a query that names or alludes to a specific building.
+  IntentResult? _resolveBuilding(String text, LatLng origin) {
+    if (data.buildings.isEmpty) return null;
+    final scored = <_BuildingHit>[];
+    for (final b in data.buildings) {
+      final score = _buildingScore(text, b);
+      if (score >= 2.0) {
+        scored.add(_BuildingHit(building: b, score: score));
+      }
+    }
+    if (scored.isEmpty) return null;
+    scored.sort((a, b) => b.score.compareTo(a.score));
+    final winner = scored.first.building;
+    final eta = _walkingEta(origin, winner.location);
+
+    return IntentResult(
+      kind: IntentKind.findBuilding,
+      entities: scored.take(3).map((s) => s.building).toList(),
+      spokenAnswer: '${winner.name} is about $eta away. Want me to show you?',
+      richAnswer: '**${winner.name}**\n\n${winner.description}\n\n'
+          '_About $eta walk from here._',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: winner.id,
+          location: winner.location,
+          title: winner.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: winner.location,
+          title: winner.name,
+        ),
+      ],
+      confidence: math.min(0.95, 0.35 + scored.first.score * 0.1),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Scoring helpers
+  // ---------------------------------------------------------------------------
+
+  /// Token-overlap score for a vendor. Heuristic but cheap and predictable;
+  /// good enough until we wire in a real fuzzy index.
+  double _vendorScore(String text, Vendor v) {
+    var s = 0.0;
+    final name = _normalize(v.name);
+    if (text.contains(name)) {
+      s += 4.0;
+    } else {
+      // Token overlap between vendor name and utterance.
+      final shared = _tokenOverlap(text, name);
+      s += shared * 1.5;
+    }
+
+    final sig = v.signatureItem;
+    if (sig != null && sig.isNotEmpty) {
+      final sigNorm = _normalize(sig);
+      if (text.contains(sigNorm)) {
+        s += 2.5;
+      } else {
+        s += _tokenOverlap(text, sigNorm) * 0.8;
+      }
+    }
+
+    for (final kw in v.keywords) {
+      final n = _normalize(kw);
+      if (text.contains(n)) s += 1.5;
+    }
+
+    // Menu items contribute a fractional score so "cookies" matches a
+    // vendor whose only mention is a cookie on the menu.
+    for (final m in v.menu) {
+      final n = _normalize(m.name);
+      if (text.contains(n)) {
+        s += 2.0;
+      } else {
+        s += _tokenOverlap(text, n) * 0.4;
+      }
+      for (final tag in m.tags) {
+        if (text.contains(_normalize(tag))) s += 0.5;
+      }
+    }
+
+    // Generic category words ("cookie", "donut") matched via subcategory.
+    if (v.subcategory.isNotEmpty &&
+        text.contains(_normalize(v.subcategory))) {
+      s += 1.2;
+    }
+    return s;
+  }
+
+  /// Token-overlap score for a building. Names + alt-names are weighted
+  /// heavily so "cattle barn" hits the cattle barn directly.
+  double _buildingScore(String text, Building b) {
+    var s = 0.0;
+    final name = _normalize(b.name);
+    if (text.contains(name)) {
+      s += 5.0;
+    } else {
+      s += _tokenOverlap(text, name) * 1.4;
+    }
+    for (final alt in b.altNames) {
+      if (text.contains(_normalize(alt))) s += 4.0;
+    }
+    if (text.contains(_normalize(b.category))) s += 1.0;
+    for (final word in b.description.split(RegExp(r'\s+')).take(40)) {
+      final n = _normalize(word);
+      if (n.length >= 4 && text.contains(n)) {
+        s += 0.2;
+      }
+    }
+    return s;
+  }
+
+  /// How many tokens of [needle] (a normalized phrase) appear in [hay].
+  double _tokenOverlap(String hay, String needle) {
+    final hayTokens = hay.split(RegExp(r'\s+')).toSet();
+    final needleTokens = needle.split(RegExp(r'\s+')).where((t) => t.length >= 3);
+    var hits = 0.0;
+    for (final t in needleTokens) {
+      if (hayTokens.contains(t)) hits += 1.0;
+    }
+    return hits;
+  }
+
+  /// Number of overlapping content-words between two phrases.
+  double _phraseOverlap(String hay, String phrase) {
+    final n = _normalize(phrase);
+    if (hay.contains(n)) return n.split(RegExp(r'\s+')).length.toDouble();
+    return _tokenOverlap(hay, n);
+  }
+
+  double _tagOverlap(String hay, List<String> tags) {
+    var hits = 0.0;
+    for (final t in tags) {
+      if (hay.contains(_normalize(t))) hits += 1.0;
+    }
+    return hits;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Building category helpers
+  // ---------------------------------------------------------------------------
+
+  List<Building> _buildingsMatching({
+    required Set<String> categories,
+    List<String> keywords = const [],
+  }) {
+    final out = <Building>[];
+    for (final b in data.buildings) {
+      final cat = b.category.toLowerCase();
+      if (categories.contains(cat)) {
+        out.add(b);
+        continue;
+      }
+      final hay = b.searchHaystack;
+      for (final kw in keywords) {
+        if (hay.contains(kw)) {
+          out.add(b);
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
+  List<Building> _sortByDistance(List<Building> bs, LatLng origin) {
+    final copy = [...bs];
+    copy.sort((a, b) => _distance(origin, a.location)
+        .compareTo(_distance(origin, b.location)));
+    return copy;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Geometry + formatting
+  // ---------------------------------------------------------------------------
+
+  /// Equirectangular approximation — accurate to ~0.1% across the 322-acre
+  /// fairgrounds, and orders of magnitude cheaper than a real haversine.
+  double _distance(LatLng a, LatLng b) {
+    const r = 6371000.0; // meters
+    final aLatRad = a.latitude * math.pi / 180;
+    final bLatRad = b.latitude * math.pi / 180;
+    final x = (b.longitude - a.longitude) *
+        math.pi /
+        180 *
+        math.cos((aLatRad + bLatRad) / 2);
+    final y = (b.latitude - a.latitude) * math.pi / 180;
+    return math.sqrt(x * x + y * y) * r;
+  }
+
+  /// Returns a friendly "about N minutes" or "right here" string. We use
+  /// 1.3 m/s as a leisurely-fairgoer walking pace.
+  String _walkingEta(LatLng a, LatLng b) {
+    final meters = _distance(a, b);
+    if (meters < 35) return 'right here';
+    if (meters < 80) return 'less than a minute';
+    final minutes = (meters / 1.3 / 60).round();
+    if (minutes <= 1) return 'about a minute';
+    return 'about $minutes minutes';
+  }
+
+  String _formatHour(int hour24) {
+    if (hour24 == 0) return '12 AM';
+    if (hour24 == 12) return '12 PM';
+    if (hour24 < 12) return '$hour24 AM';
+    return '${hour24 - 12} PM';
+  }
+
+  String _formatMonthDay(DateTime d) {
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    return '${months[d.month - 1]} ${d.day}';
+  }
+
+  String _formatTime(DateTime d) {
+    final h = d.hour == 0
+        ? 12
+        : (d.hour > 12 ? d.hour - 12 : d.hour);
+    final m = d.minute.toString().padLeft(2, '0');
+    final ap = d.hour >= 12 ? 'PM' : 'AM';
+    return '$h:$m $ap';
+  }
+
+  /// Normalize an input: lowercase, strip punctuation, collapse whitespace,
+  /// drop a few stop-words that don't help retrieval.
+  static String _normalize(String s) {
+    final lower = s.toLowerCase();
+    final cleaned = lower.replaceAll(RegExp(r"[^a-z0-9'\s]"), ' ');
+    final collapsed = cleaned.replaceAll(RegExp(r'\s+'), ' ').trim();
+    // Drop possessive apostrophes so "sweet martha's" matches "sweet marthas".
+    return collapsed.replaceAll("'", '');
+  }
+}
+
+class _FoodHit {
+  _FoodHit({
+    required this.vendor,
+    required this.item,
+    required this.score,
+    this.newFood,
+  });
+  final Vendor? vendor;
+  final MenuItem item;
+  final double score;
+  final NewFood? newFood;
+}
+
+class _VendorHit {
+  _VendorHit({required this.vendor, required this.score});
+  final Vendor vendor;
+  final double score;
+}
+
+class _BuildingHit {
+  _BuildingHit({required this.building, required this.score});
+  final Building building;
+  final double score;
+}
+
+/// Riverpod provider — depends on [fairDataProvider]. Watch this from the
+/// assistant screen; while the data is hydrating the screen should show a
+/// skeleton, and once it resolves the engine is ready.
+final intentEngineProvider = FutureProvider<IntentEngine>((ref) async {
+  final data = await ref.watch(fairDataProvider.future);
+  return IntentEngine(data);
+});

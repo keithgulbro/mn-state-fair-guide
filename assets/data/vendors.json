@@ -1,0 +1,1188 @@
+{
+  "_meta": {
+    "source_urls": [
+      "https://www.mnstatefair.org/food/",
+      "https://www.mnstatefair.org/vendor/3111.1/",
+      "https://www.mnstatefair.org/competitions/awards/best-awards",
+      "https://www.visitsaintpaul.com/events-calendar/festivals/minnesota-state-fair/food/",
+      "https://www.cbsnews.com/minnesota/pictures/new-food-drinks-vendors-2025-minnesota-state-fair/",
+      "https://www.minnesotamonthly.com/food-drink/new-minnesota-state-fair-foods-for-2025-ranked/",
+      "https://kroc.com/fair-food-fortune-vendors-that-made-more-than-1-million-at-the-mn-state-fair/"
+    ],
+    "scrape_date": "2026-05-20",
+    "notes": "Comprehensive list of the most-popular and well-known vendors at the Minnesota State Fair. The full fair has approximately 300 food concession locations and 1,600 menu items. This list focuses on the notable/iconic vendors plus 2025 new vendors. Prices reflect 2025 menus where available. Coordinates approximated from published street/intersection descriptions on the fair's grid system. For the complete vendor directory, use the Food Finder tool on mnstatefair.org during fair season."
+  },
+  "vendors": [
+    {
+      "id": "sweet-marthas-carnes",
+      "name": "Sweet Martha's Cookie Jar (Carnes Ave)",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "1710 Carnes Avenue (north side, between Underwood & Nelson Streets)",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9799,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Bucket of Cookies", "price": 19.00, "description": "Warm chocolate chip cookies piled high in a souvenir bucket - thousands of cookies!", "tags": ["sweet", "dessert", "vegetarian", "kid_friendly", "iconic"]},
+        {"name": "Cone of Cookies", "price": 12.00, "description": "Smaller portion of chocolate chip cookies in a paper cone.", "tags": ["sweet", "dessert", "vegetarian", "kid_friendly"]},
+        {"name": "All-You-Can-Drink Milk", "price": 4.00, "description": "Bottomless glass of cold milk to wash down those cookies.", "tags": ["drink", "dairy"]}
+      ],
+      "signature_item": "Chocolate Chip Cookies in a Bucket",
+      "keywords": ["cookies", "chocolate chip", "bucket", "sweet", "sweet martha", "marthas", "martha", "milk", "dessert", "iconic"],
+      "famous_for": "The single best-known fair food. Sells over 3 million cookies in 12 days."
+    },
+    {
+      "id": "sweet-marthas-grandstand",
+      "name": "Sweet Martha's Cookie Jar (Grandstand)",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "1795 Grandstand area",
+      "nearest_building_id": "grandstand",
+      "latitude": 44.9795,
+      "longitude": -93.1715,
+      "menu": [
+        {"name": "Bucket of Cookies", "price": 19.00, "description": "Warm chocolate chip cookies piled high.", "tags": ["sweet", "dessert", "vegetarian", "kid_friendly", "iconic"]},
+        {"name": "Cone of Cookies", "price": 12.00, "description": "Cookies in a paper cone.", "tags": ["sweet", "dessert", "vegetarian", "kid_friendly"]}
+      ],
+      "signature_item": "Chocolate Chip Cookies in a Bucket",
+      "keywords": ["cookies", "chocolate chip", "bucket", "sweet", "sweet martha", "marthas", "martha", "dessert"]
+    },
+    {
+      "id": "sweet-marthas-north-end",
+      "name": "Sweet Martha's Cookie Jar (North End)",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "1553 Underwood Street, North End",
+      "nearest_building_id": "north-end-event-center",
+      "latitude": 44.9803,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Bucket of Cookies", "price": 19.00, "description": "Warm chocolate chip cookies in a bucket.", "tags": ["sweet", "dessert", "vegetarian", "kid_friendly", "iconic"]},
+        {"name": "Cone of Cookies", "price": 12.00, "description": "Cookies in a paper cone.", "tags": ["sweet", "dessert", "vegetarian", "kid_friendly"]}
+      ],
+      "signature_item": "Chocolate Chip Cookies in a Bucket",
+      "keywords": ["cookies", "chocolate chip", "bucket", "sweet", "sweet martha", "marthas", "martha", "dessert"]
+    },
+    {
+      "id": "pronto-pups",
+      "name": "Pronto Pups",
+      "category": "food",
+      "subcategory": "on-a-stick",
+      "location_description": "Multiple locations including near Ball Park Cafe and on Dan Patch Ave",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Pronto Pup", "price": 5.00, "description": "A 'weiner dunked in batter' - savory corn dog (less sweet than typical corn dogs).", "tags": ["meat", "on_a_stick", "iconic"]}
+      ],
+      "signature_item": "Pronto Pup (savory corn dog)",
+      "keywords": ["pronto pup", "corn dog", "weiner", "hot dog", "on a stick", "stick", "battered", "fried"],
+      "famous_for": "The original Minnesota corn dog since 1947. Slogan: 'A weiner dun in a bun'."
+    },
+    {
+      "id": "tom-thumb-mini-donuts",
+      "name": "Tom Thumb Mini Donuts",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations across fairgrounds",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Bag of Mini Donuts (12)", "price": 7.00, "description": "A dozen fresh hot mini donuts dusted with cinnamon sugar.", "tags": ["sweet", "dessert", "vegetarian", "kid_friendly", "iconic"]},
+        {"name": "Bag of Mini Donuts (50)", "price": 16.00, "description": "Family-size bag of mini donuts.", "tags": ["sweet", "dessert", "vegetarian", "kid_friendly"]}
+      ],
+      "signature_item": "Cinnamon Sugar Mini Donuts",
+      "keywords": ["mini donuts", "tom thumb", "donuts", "cinnamon", "sugar", "sweet", "dessert", "fried"]
+    },
+    {
+      "id": "tiny-tim-donuts",
+      "name": "Tiny Tim Donuts",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations across fairgrounds",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1715,
+      "menu": [
+        {"name": "Mini Donuts (12)", "price": 7.00, "description": "Fresh hot mini donuts.", "tags": ["sweet", "dessert", "vegetarian", "kid_friendly"]},
+        {"name": "Mini Donuts (50)", "price": 16.00, "description": "Big bag of donuts to share.", "tags": ["sweet", "dessert", "vegetarian", "kid_friendly"]}
+      ],
+      "signature_item": "Mini Donuts",
+      "keywords": ["mini donuts", "tiny tim", "donuts", "cinnamon", "sugar", "sweet", "dessert", "fried"]
+    },
+    {
+      "id": "fluffys-donuts",
+      "name": "Fluffy's Hand Cut Donuts",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "South side of Carnes Avenue between Underwood & Nelson Streets",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9799,
+      "longitude": -93.1705,
+      "menu": [
+        {"name": "Hand Cut Donut", "price": 5.00, "description": "Fresh yeast donut, hand cut and fried while you wait.", "tags": ["sweet", "vegetarian"]},
+        {"name": "Hot Honey Jalapeño Popper Donut", "price": 7.00, "description": "Yeast donut with jalapeño cream cheese, bacon, pickled jalapeños, and hot honey.", "tags": ["savory_sweet", "spicy", "meat", "new_2025"]}
+      ],
+      "signature_item": "Hand Cut Yeast Donuts",
+      "keywords": ["donuts", "fluffy", "fluffys", "hand cut", "sweet", "dessert", "spicy", "jalapeño"]
+    },
+    {
+      "id": "saras-tipsy-pies",
+      "name": "Sara's Tipsy Pies",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Northeast corner of Underwood Street and Dan Patch Avenue",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Tipsy Pie Slice", "price": 7.00, "description": "Pie slice infused with alcohol (bourbon apple, drunken cherry, etc).", "tags": ["sweet", "dessert", "alcoholic", "vegetarian"]},
+        {"name": "Cinna-Sugar Crust Tidbits", "price": 6.00, "description": "Flaky pie crust strips coated in cinnamon and sugar with whiskey caramel sauce.", "tags": ["sweet", "vegetarian", "new_2025"]}
+      ],
+      "signature_item": "Boozy Pie Slices",
+      "keywords": ["pie", "sara", "saras", "tipsy", "alcohol", "boozy", "bourbon", "cherry", "apple", "sweet", "dessert"]
+    },
+    {
+      "id": "hangar",
+      "name": "The Hangar",
+      "category": "food",
+      "subcategory": "bar-restaurant",
+      "location_description": "1673 Murphy Ave, North End",
+      "nearest_building_id": "hangar",
+      "latitude": 44.9804,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Aviator Burger", "price": 12.00, "description": "Half-pound burger with bacon and Gouda cheese.", "tags": ["meat", "cheese"]},
+        {"name": "Loaded Tater Tots", "price": 10.00, "description": "Tater tots topped with cheese, bacon, and sour cream.", "tags": ["meat", "cheese"]},
+        {"name": "Craft Beer", "price": 9.00, "description": "Selection of Minnesota craft beers on tap.", "tags": ["drink", "alcoholic"]}
+      ],
+      "signature_item": "Burgers and Beer",
+      "keywords": ["hangar", "burger", "beer", "bar", "restaurant", "north end", "tots", "tater tots"]
+    },
+    {
+      "id": "giggles-campfire-grill",
+      "name": "Giggles' Campfire Grill",
+      "category": "food",
+      "subcategory": "bbq",
+      "location_description": "Southeast corner of Lee Avenue & Cooper Street, The North Woods",
+      "nearest_building_id": "giggles-campfire-grill",
+      "latitude": 44.9802,
+      "longitude": -93.1720,
+      "menu": [
+        {"name": "Walleye Cakes", "price": 12.00, "description": "Pan-fried walleye cakes with remoulade.", "tags": ["seafood", "minnesota"]},
+        {"name": "Bison Burger", "price": 13.00, "description": "Bison patty with Wisconsin cheese.", "tags": ["meat", "cheese", "minnesota"]},
+        {"name": "Timber Twists", "price": 11.00, "description": "Sausage, mozzarella, cream cheese, and BBQ rub piped into manicotti wrapped in bacon, smoked.", "tags": ["meat", "smoked", "new_2025"]}
+      ],
+      "signature_item": "Walleye Cakes",
+      "keywords": ["giggles", "campfire", "walleye", "bison", "fish", "smoked", "bbq", "minnesota"]
+    },
+    {
+      "id": "ogaras",
+      "name": "O'Gara's at the Fair",
+      "category": "food",
+      "subcategory": "irish",
+      "location_description": "Southwest corner of Dan Patch Avenue & Cosgrove Street",
+      "nearest_building_id": "ogaras",
+      "latitude": 44.9794,
+      "longitude": -93.1685,
+      "menu": [
+        {"name": "Reuben Egg Rolls", "price": 9.00, "description": "Corned beef, sauerkraut, and Swiss cheese in fried egg roll wrappers.", "tags": ["fried", "meat", "cheese"]},
+        {"name": "Shamrock Shake", "price": 7.00, "description": "Mint chocolate chip shake.", "tags": ["sweet", "drink", "dairy"]},
+        {"name": "Pot of Gold Potato Dumplings", "price": 9.00, "description": "Cheesy garlic mashed potato dumplings, fried, with chive dip.", "tags": ["fried", "vegetarian", "cheese", "new_2025"]}
+      ],
+      "signature_item": "Reuben Egg Rolls & Shamrock Shake",
+      "keywords": ["ogaras", "o'gara", "irish", "reuben", "egg roll", "shamrock", "shake", "potato", "dumpling"]
+    },
+    {
+      "id": "mancinis-al-fresco",
+      "name": "Mancini's al Fresco",
+      "category": "food",
+      "subcategory": "italian",
+      "location_description": "North side of Carnes Avenue between Nelson & Underwood Streets",
+      "nearest_building_id": "mancinis-al-fresco",
+      "latitude": 44.9798,
+      "longitude": -93.1705,
+      "menu": [
+        {"name": "Steak Sandwich on a Stick", "price": 14.00, "description": "Marinated steak on a stick - the West 7th classic.", "tags": ["meat", "on_a_stick"]},
+        {"name": "Spaghetti & Meatballs", "price": 12.00, "description": "Classic Italian pasta.", "tags": ["meat", "italian"]},
+        {"name": "Cannoli Gelato Nachos", "price": 9.00, "description": "Cannoli chips with cannoli gelato, chocolate sauce, sprinkles, cherry.", "tags": ["sweet", "italian", "new_2025"]}
+      ],
+      "signature_item": "Steak on a Stick",
+      "keywords": ["mancini", "mancinis", "italian", "steak", "spaghetti", "meatballs", "cannoli", "on a stick"]
+    },
+    {
+      "id": "mouth-trap-cheese-curds",
+      "name": "Mouth Trap Cheese Curds",
+      "category": "food",
+      "subcategory": "cheese",
+      "location_description": "Food Building (south wall area)",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9786,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Cheese Curds (regular)", "price": 9.00, "description": "Fresh-fried golden nuggets of Ellsworth Wisconsin cheese.", "tags": ["fried", "cheese", "vegetarian", "iconic"]},
+        {"name": "Cheese Curds (large)", "price": 13.00, "description": "Bigger basket of fried cheese curds.", "tags": ["fried", "cheese", "vegetarian"]}
+      ],
+      "signature_item": "Deep Fried Cheese Curds",
+      "keywords": ["cheese curds", "curds", "mouth trap", "fried cheese", "wisconsin cheese", "ellsworth", "iconic"]
+    },
+    {
+      "id": "blue-barn",
+      "name": "The Blue Barn",
+      "category": "food",
+      "subcategory": "american",
+      "location_description": "West End Market, south of History & Heritage Center",
+      "nearest_building_id": "blue-barn",
+      "latitude": 44.9794,
+      "longitude": -93.1731,
+      "menu": [
+        {"name": "BBT Sandwich", "price": 11.00, "description": "The Blue Barn's bacon, bacon, tomato sandwich.", "tags": ["meat"]},
+        {"name": "Cheesy Crab Toast", "price": 13.00, "description": "Toasted bread with cheesy crab spread.", "tags": ["seafood", "cheese"]},
+        {"name": "Sweet Squeakers", "price": 9.00, "description": "White cheddar curds in funnel cake batter, fried, with lemon whipped cream.", "tags": ["fried", "sweet", "cheese", "new_2025"]}
+      ],
+      "signature_item": "BBT Sandwich",
+      "keywords": ["blue barn", "barn", "BBT", "bacon", "crab", "west end", "minnesota"]
+    },
+    {
+      "id": "french-meadow",
+      "name": "French Meadow Bakery & Cafe",
+      "category": "food",
+      "subcategory": "bakery",
+      "location_description": "Near Dan Patch Ave and Underwood",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Spinach Mushroom Crepes", "price": 11.00, "description": "Buckwheat crepes with savory filling.", "tags": ["vegetarian"]},
+        {"name": "Vegan Chocolate Croissant", "price": 6.00, "description": "Plant-based pain au chocolat.", "tags": ["vegan", "sweet"]}
+      ],
+      "signature_item": "Crepes and Pastries",
+      "keywords": ["french meadow", "crepe", "bakery", "vegan", "vegetarian", "french"]
+    },
+    {
+      "id": "corn-roast",
+      "name": "Corn Roast",
+      "category": "food",
+      "subcategory": "side",
+      "location_description": "1722 Dan Patch Ave",
+      "nearest_building_id": "corn-roast",
+      "latitude": 44.9794,
+      "longitude": -93.1709,
+      "menu": [
+        {"name": "Roasted Corn on the Cob", "price": 5.00, "description": "Sweet Minnesota corn roasted over coals and slathered in butter.", "tags": ["vegetarian", "minnesota", "iconic"]}
+      ],
+      "signature_item": "Roasted Corn",
+      "keywords": ["corn", "roasted corn", "corn on the cob", "butter", "minnesota", "iconic"]
+    },
+    {
+      "id": "turkey-to-go",
+      "name": "Turkey to Go",
+      "category": "food",
+      "subcategory": "sandwich",
+      "location_description": "Operates since 1958, multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Giant Turkey Sandwich", "price": 12.00, "description": "Hand-pulled juicy turkey on a soft bun.", "tags": ["meat", "iconic"]},
+        {"name": "Cranberry-Brie Turkey Sandwich", "price": 14.00, "description": "Turkey topped with cranberry sauce and brie.", "tags": ["meat", "cheese"]},
+        {"name": "Buffalo-Bleu Turkey Sandwich", "price": 14.00, "description": "Turkey with buffalo sauce and bleu cheese.", "tags": ["meat", "cheese", "spicy"]}
+      ],
+      "signature_item": "Turkey Sandwich",
+      "keywords": ["turkey", "sandwich", "turkey to go", "buffalo", "cranberry", "brie"]
+    },
+    {
+      "id": "petersons-pork-chops",
+      "name": "Peterson's Pork Chop",
+      "category": "food",
+      "subcategory": "on-a-stick",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Pork Chop on a Stick", "price": 12.00, "description": "Grilled bone-in pork chop on a stick.", "tags": ["meat", "on_a_stick", "iconic", "gluten_free"]}
+      ],
+      "signature_item": "Pork Chop on a Stick",
+      "keywords": ["peterson", "pork chop", "pork", "on a stick", "stick", "grilled", "minnesota"]
+    },
+    {
+      "id": "big-fat-bacon",
+      "name": "Big Fat Bacon",
+      "category": "food",
+      "subcategory": "on-a-stick",
+      "location_description": "South side of Dan Patch Avenue",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9793,
+      "longitude": -93.1715,
+      "menu": [
+        {"name": "Big Fat Bacon", "price": 9.00, "description": "Quarter pound of maple-glazed bacon dusted with seven peppers and sea salt, on a stick.", "tags": ["meat", "on_a_stick", "iconic"]}
+      ],
+      "signature_item": "Maple Bacon on a Stick",
+      "keywords": ["big fat bacon", "bacon", "maple", "on a stick", "stick"]
+    },
+    {
+      "id": "fresh-french-fries",
+      "name": "Fresh French Fries",
+      "category": "food",
+      "subcategory": "side",
+      "location_description": "Multiple locations across fairgrounds",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Fresh French Fries", "price": 8.00, "description": "Fresh-cut potatoes fried and tossed with salt. Comes with vinegar shaker.", "tags": ["vegetarian", "vegan", "iconic"]}
+      ],
+      "signature_item": "Fresh-Cut French Fries with Vinegar",
+      "keywords": ["french fries", "fries", "potato", "fresh", "vinegar", "iconic"]
+    },
+    {
+      "id": "dairy-goodness-bar",
+      "name": "Dairy Goodness Bar",
+      "category": "food",
+      "subcategory": "dairy",
+      "location_description": "Inside the Dairy Building",
+      "nearest_building_id": "dairy-building",
+      "latitude": 44.9792,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Malt", "price": 6.00, "description": "Hand-mixed malt shake.", "tags": ["sweet", "dairy", "iconic"]},
+        {"name": "Sundae", "price": 7.00, "description": "Ice cream sundae with all your favorite toppings.", "tags": ["sweet", "dairy"]},
+        {"name": "Soft Serve Cone", "price": 5.00, "description": "Cone of vanilla or chocolate soft serve.", "tags": ["sweet", "dairy", "kid_friendly"]},
+        {"name": "All-You-Can-Drink Milk", "price": 4.00, "description": "Bottomless glass of cold Minnesota milk.", "tags": ["drink", "dairy"]}
+      ],
+      "signature_item": "Malts and Milk",
+      "keywords": ["dairy", "ice cream", "malt", "sundae", "milk", "soft serve", "dairy goodness"]
+    },
+    {
+      "id": "perfect-pickle",
+      "name": "The Perfect Pickle",
+      "category": "food",
+      "subcategory": "fried",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Fried Pickles (Original Ranch)", "price": 8.00, "description": "Crispy fried pickle chips with ranch.", "tags": ["fried", "vegetarian"]},
+        {"name": "Fried Pickles (Cajun)", "price": 8.00, "description": "Spicy Cajun-seasoned fried pickles.", "tags": ["fried", "vegetarian", "spicy"]},
+        {"name": "Cream Cheese Pickles", "price": 9.00, "description": "Pickles stuffed with cream cheese, fried.", "tags": ["fried", "vegetarian", "cheese"]}
+      ],
+      "signature_item": "Fried Pickles",
+      "keywords": ["pickle", "pickles", "fried pickles", "cajun", "ranch", "cream cheese"]
+    },
+    {
+      "id": "deep-fried-candy-bar",
+      "name": "Deep Fried Candy Bars",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Deep Fried Snickers", "price": 7.00, "description": "Snickers bar dipped in batter and deep fried.", "tags": ["sweet", "fried", "vegetarian"]},
+        {"name": "Deep Fried Milky Way", "price": 7.00, "description": "Milky Way in fried batter.", "tags": ["sweet", "fried", "vegetarian"]},
+        {"name": "Deep Fried Oreo", "price": 7.00, "description": "Oreo cookies deep fried in batter.", "tags": ["sweet", "fried", "vegetarian"]}
+      ],
+      "signature_item": "Deep Fried Candy",
+      "keywords": ["candy bar", "deep fried", "snickers", "milky way", "oreo", "fried candy", "sweet"]
+    },
+    {
+      "id": "mannys-tortas",
+      "name": "Manny's Tortas",
+      "category": "food",
+      "subcategory": "mexican",
+      "location_description": "Food Building, northeast section",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9789,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Carnitas Torta", "price": 11.00, "description": "Mexican sandwich with slow-cooked pork.", "tags": ["meat", "mexican"]},
+        {"name": "Tacos al Pastor", "price": 9.00, "description": "Marinated pork tacos with pineapple.", "tags": ["meat", "mexican"]},
+        {"name": "Piña Colada in Pineapple", "price": 12.00, "description": "Non-alcoholic piña colada served in a hollowed-out fresh pineapple.", "tags": ["drink", "kid_friendly"]}
+      ],
+      "signature_item": "Mexican Tortas",
+      "keywords": ["manny", "mannys", "torta", "tortas", "mexican", "carnitas", "tacos", "pina colada"]
+    },
+    {
+      "id": "australian-battered-potatoes",
+      "name": "Australian Battered Potatoes",
+      "category": "food",
+      "subcategory": "fried",
+      "location_description": "Judson Avenue west of the Dairy Building",
+      "nearest_building_id": "dairy-building",
+      "latitude": 44.9792,
+      "longitude": -93.1705,
+      "menu": [
+        {"name": "Battered Potatoes", "price": 9.00, "description": "Sliced potatoes coated in batter and deep fried, with choice of dipping sauces.", "tags": ["vegetarian", "fried", "iconic"]}
+      ],
+      "signature_item": "Battered Potato Slices",
+      "keywords": ["australian", "battered", "potato", "potatoes", "fried", "chips"]
+    },
+    {
+      "id": "demetris-greek",
+      "name": "Demetri's Fine Greek Food",
+      "category": "food",
+      "subcategory": "greek",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1715,
+      "menu": [
+        {"name": "Gyro", "price": 10.00, "description": "Lamb gyro with tzatziki, tomato, onion, in pita.", "tags": ["meat", "greek"]},
+        {"name": "Spanakopita", "price": 8.00, "description": "Spinach and feta phyllo pastry.", "tags": ["vegetarian", "greek"]},
+        {"name": "Loukoumades", "price": 7.00, "description": "Greek honey donuts with cinnamon.", "tags": ["sweet", "vegetarian", "greek"]}
+      ],
+      "signature_item": "Gyros",
+      "keywords": ["demetri", "demetris", "greek", "gyro", "lamb", "spanakopita", "loukoumades"]
+    },
+    {
+      "id": "dinos-gyros",
+      "name": "Dino's Gyros",
+      "category": "food",
+      "subcategory": "greek",
+      "location_description": "Dan Patch Ave",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1715,
+      "menu": [
+        {"name": "Gyro", "price": 10.00, "description": "Classic gyro with lamb, tzatziki, tomato, onion.", "tags": ["meat", "greek"]},
+        {"name": "Athena's Whipped Feta", "price": 9.00, "description": "Whipped feta with schug and wild rice, fried pita.", "tags": ["vegetarian", "greek", "new_2025"]}
+      ],
+      "signature_item": "Gyros",
+      "keywords": ["dino", "dinos", "greek", "gyro", "feta", "lamb"]
+    },
+    {
+      "id": "lulus-public-house",
+      "name": "LuLu's Public House",
+      "category": "food",
+      "subcategory": "bar-restaurant",
+      "location_description": "1843 W Dan Patch Ave, West End Market",
+      "nearest_building_id": "lulus-public-house",
+      "latitude": 44.9794,
+      "longitude": -93.1733,
+      "menu": [
+        {"name": "Walleye Sandwich", "price": 14.00, "description": "Fried walleye on a bun.", "tags": ["seafood", "minnesota"]},
+        {"name": "Caprese Curds", "price": 10.00, "description": "Mozzarella curds with bruschetta tomatoes and balsamic.", "tags": ["fried", "cheese", "italian", "new_2025"]},
+        {"name": "Minnesota Craft Beer", "price": 9.00, "description": "Rotating selection of Minnesota beers.", "tags": ["drink", "alcoholic"]}
+      ],
+      "signature_item": "Walleye and Craft Beer",
+      "keywords": ["lulu", "lulus", "public house", "walleye", "fish", "beer", "west end"]
+    },
+    {
+      "id": "rcs-bbq",
+      "name": "RC's BBQ",
+      "category": "food",
+      "subcategory": "bbq",
+      "location_description": "North side of West Dan Patch Avenue between Liggett & Chambers Streets",
+      "nearest_building_id": "west-end-market",
+      "latitude": 44.9794,
+      "longitude": -93.1722,
+      "menu": [
+        {"name": "Pulled Pork Sandwich", "price": 11.00, "description": "Slow-smoked pulled pork on a bun.", "tags": ["meat", "bbq"]},
+        {"name": "Hula Kalua Pork", "price": 12.00, "description": "Hawaiian BBQ pork with banana chips and pickled cucumbers.", "tags": ["meat", "bbq", "new_2025"]}
+      ],
+      "signature_item": "BBQ Pulled Pork",
+      "keywords": ["rc", "rcs", "bbq", "pork", "smoked", "pulled pork", "hawaiian"]
+    },
+    {
+      "id": "afro-deli",
+      "name": "Afro Deli",
+      "category": "food",
+      "subcategory": "african",
+      "location_description": "Food Building",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Sambusas", "price": 7.00, "description": "East African fried pastries filled with beef or lentils.", "tags": ["fried", "african"]},
+        {"name": "Afro Bean Pops", "price": 8.00, "description": "Fried bites of ground black-eyed peas with chili sauce.", "tags": ["fried", "vegetarian", "spicy", "new_2025", "on_a_stick"]}
+      ],
+      "signature_item": "Sambusas",
+      "keywords": ["afro", "deli", "african", "somali", "sambusa", "samosa", "vegetarian"]
+    },
+    {
+      "id": "soul-bowl",
+      "name": "Soul Bowl",
+      "category": "food",
+      "subcategory": "soul-food",
+      "location_description": "International Bazaar area",
+      "nearest_building_id": "international-bazaar",
+      "latitude": 44.9792,
+      "longitude": -93.1697,
+      "menu": [
+        {"name": "Soul Bowl", "price": 12.00, "description": "Rice bowl with seasoned chicken, collard greens, mac and cheese, candied yams.", "tags": ["meat", "soul-food"]},
+        {"name": "Chicken-Fried Bacon Fries", "price": 11.00, "description": "Double-breaded bacon strips over fries with hot sauce or BBQ.", "tags": ["fried", "meat", "spicy", "new_2025"]}
+      ],
+      "signature_item": "Soul Bowl",
+      "keywords": ["soul bowl", "soul food", "fried chicken", "collard greens", "mac and cheese", "yams"]
+    },
+    {
+      "id": "union-hmong-kitchen",
+      "name": "Union Hmong Kitchen",
+      "category": "food",
+      "subcategory": "asian",
+      "location_description": "International Bazaar",
+      "nearest_building_id": "international-bazaar",
+      "latitude": 44.9792,
+      "longitude": -93.1697,
+      "menu": [
+        {"name": "Hmong Sausage", "price": 10.00, "description": "Hand-stuffed Hmong-style sausage with lemongrass.", "tags": ["meat", "asian"]},
+        {"name": "Shrimp & Pork Toast On-A-Stick", "price": 9.00, "description": "Pork and shrimp toast, fried, with apricot sauce.", "tags": ["meat", "seafood", "fried", "on_a_stick", "new_2025"]}
+      ],
+      "signature_item": "Hmong Sausage",
+      "keywords": ["union", "hmong", "kitchen", "sausage", "asian", "lemongrass", "minnesota"]
+    },
+    {
+      "id": "holy-land",
+      "name": "Holy Land",
+      "category": "food",
+      "subcategory": "mediterranean",
+      "location_description": "International Bazaar",
+      "nearest_building_id": "international-bazaar",
+      "latitude": 44.9792,
+      "longitude": -93.1697,
+      "menu": [
+        {"name": "Falafel Plate", "price": 11.00, "description": "Fresh falafel with hummus, tabouli, pita.", "tags": ["vegan", "vegetarian", "mediterranean"]},
+        {"name": "Shawarma Wrap", "price": 12.00, "description": "Beef or chicken shawarma in pita.", "tags": ["meat", "mediterranean"]},
+        {"name": "Tandoori Chicken Quesaratha", "price": 12.00, "description": "Tandoori chicken in paratha with cheese.", "tags": ["meat", "indian", "new_2025"]}
+      ],
+      "signature_item": "Falafel and Shawarma",
+      "keywords": ["holy land", "mediterranean", "falafel", "shawarma", "hummus", "middle eastern"]
+    },
+    {
+      "id": "ball-park-cafe",
+      "name": "Ball Park Cafe",
+      "category": "food",
+      "subcategory": "american",
+      "location_description": "Near Pronto Pups",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Foot-Long Hot Dog", "price": 9.00, "description": "Classic foot-long hot dog with toppings.", "tags": ["meat", "iconic"]},
+        {"name": "Pickle Dog", "price": 8.00, "description": "A dill pickle wrapped in cream cheese and pastrami.", "tags": ["meat", "weird"]}
+      ],
+      "signature_item": "Foot-Long Hot Dog",
+      "keywords": ["ball park", "ballpark", "hot dog", "foot long", "pickle dog", "pastrami"]
+    },
+    {
+      "id": "minneapple-pie",
+      "name": "Minneapple Pie",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Minneapple Pie", "price": 7.00, "description": "Hand-held deep-fried apple pie dusted with cinnamon sugar.", "tags": ["sweet", "fried", "vegetarian"]}
+      ],
+      "signature_item": "Deep Fried Apple Pie",
+      "keywords": ["minneapple", "apple pie", "pie", "fried pie", "sweet", "dessert"]
+    },
+    {
+      "id": "el-burrito-mercado",
+      "name": "El Burrito Mercado",
+      "category": "food",
+      "subcategory": "mexican",
+      "location_description": "International Bazaar area",
+      "nearest_building_id": "international-bazaar",
+      "latitude": 44.9792,
+      "longitude": -93.1697,
+      "menu": [
+        {"name": "Burrito", "price": 12.00, "description": "Classic burrito with rice, beans, meat, and toppings.", "tags": ["meat", "mexican"]},
+        {"name": "Flauta Dippers", "price": 9.00, "description": "Fried chicken flautas with salsa, sour cream, cotija.", "tags": ["fried", "meat", "mexican", "new_2025"]}
+      ],
+      "signature_item": "Burritos",
+      "keywords": ["el burrito", "mercado", "mexican", "burrito", "flauta", "tortilla"]
+    },
+    {
+      "id": "babas",
+      "name": "BABA's Mediterranean",
+      "category": "food",
+      "subcategory": "mediterranean",
+      "location_description": "West side of Underwood Street between Lee & Randall avenues",
+      "nearest_building_id": "kidway",
+      "latitude": 44.9802,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Hummus Plate", "price": 8.00, "description": "Hummus with pita and veggies.", "tags": ["vegan", "vegetarian", "mediterranean"]},
+        {"name": "Fawaffle", "price": 9.00, "description": "Falafel pressed into a waffle with tahini, hummus.", "tags": ["vegan", "vegetarian", "new_2025"]}
+      ],
+      "signature_item": "Falafel and Hummus",
+      "keywords": ["baba", "babas", "mediterranean", "falafel", "hummus", "tahini", "fawaffle", "vegan"]
+    },
+    {
+      "id": "shanghai-henris",
+      "name": "Shanghai Henri's",
+      "category": "food",
+      "subcategory": "asian",
+      "location_description": "International Bazaar",
+      "nearest_building_id": "international-bazaar",
+      "latitude": 44.9792,
+      "longitude": -93.1697,
+      "menu": [
+        {"name": "Egg Rolls", "price": 8.00, "description": "Classic Chinese-American egg rolls.", "tags": ["fried", "meat", "asian"]},
+        {"name": "Pimento Cheese Puffs", "price": 9.00, "description": "Pimento cheese in puff pastry, fried, with pepper jelly.", "tags": ["fried", "cheese", "vegetarian", "new_2025"]}
+      ],
+      "signature_item": "Egg Rolls",
+      "keywords": ["shanghai", "henri", "henris", "asian", "chinese", "egg roll", "pimento"]
+    },
+    {
+      "id": "richies-cheese-curd-tacos",
+      "name": "Richie's Cheese Curd Tacos",
+      "category": "food",
+      "subcategory": "fusion",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1715,
+      "menu": [
+        {"name": "Pizza Cheese Curd Tacos", "price": 10.00, "description": "Pizza-flavored fried cheese curds in tortilla with marinara.", "tags": ["fried", "cheese", "new_2025"]},
+        {"name": "Classic Cheese Curd Tacos", "price": 10.00, "description": "Fried cheese curds in a hard taco shell.", "tags": ["fried", "cheese"]}
+      ],
+      "signature_item": "Cheese Curd Tacos",
+      "keywords": ["richie", "richies", "cheese curd", "taco", "tacos", "fusion", "fried"]
+    },
+    {
+      "id": "kora-mila",
+      "name": "Kora & Mila's Cookie Dough",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "kidway",
+      "latitude": 44.9799,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Edible Cookie Dough Cup", "price": 7.00, "description": "Scoops of safe-to-eat cookie dough with toppings.", "tags": ["sweet", "vegetarian", "kid_friendly"]},
+        {"name": "Birthday Cake Cookie Dough On-A-Stick", "price": 6.00, "description": "Cake batter cookie dough in confetti shell.", "tags": ["sweet", "on_a_stick", "vegetarian", "new_2025"]}
+      ],
+      "signature_item": "Edible Cookie Dough",
+      "keywords": ["kora", "mila", "cookie dough", "edible", "raw cookie dough", "sweet", "dessert"]
+    },
+    {
+      "id": "spinning-wylde",
+      "name": "Spinning Wylde",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "West End",
+      "nearest_building_id": "west-end-market",
+      "latitude": 44.9794,
+      "longitude": -93.1731,
+      "menu": [
+        {"name": "Cotton Candy", "price": 5.00, "description": "Flavored cotton candy in unique flavors.", "tags": ["sweet", "vegetarian", "kid_friendly"]},
+        {"name": "Croffle Cloud", "price": 9.00, "description": "Croissant waffle with whipped cream, fruit, cotton candy.", "tags": ["sweet", "vegetarian", "new_2025"]}
+      ],
+      "signature_item": "Cotton Candy",
+      "keywords": ["spinning wylde", "cotton candy", "croffle", "sweet", "dessert"]
+    },
+    {
+      "id": "green-mill",
+      "name": "Green Mill",
+      "category": "food",
+      "subcategory": "italian",
+      "location_description": "Carnes Avenue",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9799,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Pizza Slice", "price": 9.00, "description": "Classic Green Mill pizza by the slice.", "tags": ["italian"]},
+        {"name": "Hot Honey Pizza Ballzz", "price": 10.00, "description": "Three pizza dough balls with cheese, pepperoni, hot honey.", "tags": ["italian", "meat", "spicy", "new_2025"]}
+      ],
+      "signature_item": "Pizza",
+      "keywords": ["green mill", "pizza", "italian", "pepperoni", "minnesota"]
+    },
+    {
+      "id": "herbivorous-butcher",
+      "name": "The Herbivorous Butcher",
+      "category": "food",
+      "subcategory": "vegan",
+      "location_description": "West End",
+      "nearest_building_id": "west-end-market",
+      "latitude": 44.9794,
+      "longitude": -93.1731,
+      "menu": [
+        {"name": "Vegan BLT", "price": 11.00, "description": "Plant-based bacon, lettuce, and tomato sandwich.", "tags": ["vegan", "vegetarian"]},
+        {"name": "Freaky Fryday", "price": 9.00, "description": "Vegan bacon and vegan chicken strips with toppings.", "tags": ["vegan", "vegetarian", "fried", "new_2025"]}
+      ],
+      "signature_item": "Vegan Meats",
+      "keywords": ["herbivorous", "butcher", "vegan", "vegetarian", "plant-based", "fake meat"]
+    },
+    {
+      "id": "bridgemans",
+      "name": "Bridgeman's Ice Cream",
+      "category": "food",
+      "subcategory": "dairy",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "dairy-building",
+      "latitude": 44.9792,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Lalapalooza Sundae", "price": 11.00, "description": "Massive sundae with multiple ice cream flavors.", "tags": ["sweet", "dairy"]},
+        {"name": "Land of 10,000 Cakes", "price": 9.00, "description": "Butter Brittle ice cream layered with three mini cupcakes.", "tags": ["sweet", "dairy", "minnesota", "new_2025"]}
+      ],
+      "signature_item": "Ice Cream Sundaes",
+      "keywords": ["bridgeman", "bridgemans", "ice cream", "sundae", "dairy", "minnesota"]
+    },
+    {
+      "id": "tasti-whip",
+      "name": "Tasti Whip",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "kidway",
+      "latitude": 44.9799,
+      "longitude": -93.1702,
+      "menu": [
+        {"name": "Whipped Dole Float", "price": 7.00, "description": "Pineapple Dole Whip soft serve in juice.", "tags": ["sweet", "vegan", "vegetarian", "kid_friendly"]},
+        {"name": "Cherry Bigfoot Limeade Float", "price": 8.00, "description": "Limeade with cherry soft serve.", "tags": ["drink", "sweet", "new_2025"]}
+      ],
+      "signature_item": "Dole Whip",
+      "keywords": ["tasti whip", "dole whip", "soft serve", "pineapple", "limeade", "float"]
+    },
+    {
+      "id": "west-end-creamery",
+      "name": "West End Creamery",
+      "category": "food",
+      "subcategory": "dairy",
+      "location_description": "West End Market",
+      "nearest_building_id": "west-end-market",
+      "latitude": 44.9794,
+      "longitude": -93.1731,
+      "menu": [
+        {"name": "Ice Cream Cone", "price": 5.00, "description": "Hand-scooped ice cream.", "tags": ["sweet", "dairy", "vegetarian"]},
+        {"name": "Grandma Doreen's Dessert Dog", "price": 8.00, "description": "Ice cream between coffee cake with strawberry-rhubarb jam, on a stick.", "tags": ["sweet", "dairy", "on_a_stick", "new_2025"]}
+      ],
+      "signature_item": "Ice Cream",
+      "keywords": ["west end", "creamery", "ice cream", "dessert dog", "dairy", "sweet"]
+    },
+    {
+      "id": "grannys-apples",
+      "name": "Granny's Apples + Lemonade",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Caramel Apple", "price": 7.00, "description": "Whole apple dipped in caramel.", "tags": ["sweet", "vegetarian"]},
+        {"name": "Lemonade", "price": 6.00, "description": "Fresh-squeezed lemonade.", "tags": ["drink", "vegan"]},
+        {"name": "Green Apple Sucker Ice Cream", "price": 7.00, "description": "Tart green apple ice cream with caramel swirls.", "tags": ["sweet", "dairy", "new_2025"]}
+      ],
+      "signature_item": "Caramel Apples and Lemonade",
+      "keywords": ["granny", "grannys", "apples", "caramel apple", "lemonade", "sweet"]
+    },
+    {
+      "id": "loon-lake-iced-tea",
+      "name": "Loon Lake Iced Tea",
+      "category": "drink",
+      "subcategory": "non-alcoholic",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Iced Tea", "price": 5.00, "description": "Fresh-brewed iced tea in many flavors.", "tags": ["drink", "vegan"]},
+        {"name": "Dill Pickle Iced Tea", "price": 6.00, "description": "Black tea infused with dill pickle flavor.", "tags": ["drink", "vegan", "savory", "new_2025"]}
+      ],
+      "signature_item": "Flavored Iced Teas",
+      "keywords": ["loon lake", "iced tea", "tea", "pickle", "drink"]
+    },
+    {
+      "id": "mn-farmers-union",
+      "name": "Minnesota Farmers Union Coffee Shop",
+      "category": "food",
+      "subcategory": "coffee",
+      "location_description": "Underwood Street",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9789,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Coffee", "price": 4.00, "description": "Hot or iced coffee.", "tags": ["drink", "vegan"]},
+        {"name": "Bison Meatball Sub", "price": 12.00, "description": "Bison and bacon meatballs on wild rice bun.", "tags": ["meat", "minnesota", "new_2025"]},
+        {"name": "Patisserie Sweets", "price": 6.00, "description": "Apple Glaze Donut or Banana S'more Crumb Cake.", "tags": ["sweet", "vegetarian", "new_2025"]}
+      ],
+      "signature_item": "Farm-to-Table Eats",
+      "keywords": ["farmers union", "coffee", "bison", "minnesota", "farm to table"]
+    },
+    {
+      "id": "rooted-wild",
+      "name": "Rooted & Wild",
+      "category": "food",
+      "subcategory": "asian-vegan",
+      "location_description": "Snack House location",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Deep-Fried Tofuego Bites", "price": 9.00, "description": "Breaded tofu in tangy spicy sauce with pineapple slaw.", "tags": ["vegan", "vegetarian", "fried", "spicy", "new_2025"]}
+      ],
+      "signature_item": "Vegan Tofu Bites",
+      "keywords": ["rooted", "wild", "tofu", "vegan", "asian", "tofuego"]
+    },
+    {
+      "id": "gass-station-grill",
+      "name": "Gass Station Grill",
+      "category": "food",
+      "subcategory": "burger",
+      "location_description": "Carnes Avenue",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9799,
+      "longitude": -93.1710,
+      "menu": [
+        {"name": "Cheeseburger", "price": 10.00, "description": "Classic American cheeseburger.", "tags": ["meat", "cheese"]},
+        {"name": "Smashadilla", "price": 11.00, "description": "Smashed beef and Gouda on tortilla.", "tags": ["meat", "cheese", "new_2025"]}
+      ],
+      "signature_item": "Burgers",
+      "keywords": ["gass station", "gas station", "burger", "cheeseburger", "smashburger"]
+    },
+    {
+      "id": "coasters",
+      "name": "Coasters",
+      "category": "food",
+      "subcategory": "burger",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9789,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Burger", "price": 9.00, "description": "Classic American burger.", "tags": ["meat"]},
+        {"name": "Uncrustaburger", "price": 12.00, "description": "Burger between two fried PB&J Uncrustables.", "tags": ["meat", "weird", "new_2025"]}
+      ],
+      "signature_item": "Wacky Burgers",
+      "keywords": ["coaster", "coasters", "burger", "uncrustable", "weird"]
+    },
+    {
+      "id": "magdalenas-chimney",
+      "name": "Magdalena's Chimney Cakes",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "international-bazaar",
+      "latitude": 44.9792,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Chimney Cake with Ice Cream", "price": 10.00, "description": "Rotisserie-baked Hungarian pastry cone with ice cream.", "tags": ["sweet", "vegetarian", "new_2025_vendor"]}
+      ],
+      "signature_item": "Chimney Cake Cones",
+      "keywords": ["magdalena", "chimney cake", "hungarian", "kurtoskalacs", "pastry", "sweet"]
+    },
+    {
+      "id": "beans-beignets",
+      "name": "Beans & Beignets",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1705,
+      "menu": [
+        {"name": "Beignets (3)", "price": 7.00, "description": "Fresh-fried beignets dusted in powdered sugar.", "tags": ["sweet", "vegetarian", "new_2025_vendor"]},
+        {"name": "Coffee", "price": 4.00, "description": "Iced or hot coffee.", "tags": ["drink", "vegan"]}
+      ],
+      "signature_item": "Beignets",
+      "keywords": ["beignet", "beignets", "beans", "new orleans", "sweet", "donut"]
+    },
+    {
+      "id": "lumpia-city",
+      "name": "Lumpia City",
+      "category": "food",
+      "subcategory": "asian",
+      "location_description": "North side of Judson Avenue between Liggett & Clough Streets",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9792,
+      "longitude": -93.1720,
+      "menu": [
+        {"name": "Pizza Lumpia", "price": 8.00, "description": "Filipino spring roll with pizza filling.", "tags": ["asian", "italian", "new_2025_vendor"]},
+        {"name": "Ube Banana French Toast Lumpia", "price": 9.00, "description": "Sweet ube butter banana French toast spring roll.", "tags": ["sweet", "asian", "vegetarian", "new_2025_vendor"]}
+      ],
+      "signature_item": "Lumpia",
+      "keywords": ["lumpia", "filipino", "spring roll", "ube", "pizza", "asian"]
+    },
+    {
+      "id": "greater-tater",
+      "name": "Greater Tater",
+      "category": "food",
+      "subcategory": "fried",
+      "location_description": "West side of Liggett Street between Carnes & Judson Avenues",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1718,
+      "menu": [
+        {"name": "Tater Keg", "price": 9.00, "description": "Jumbo deep-fried tater with savory filling.", "tags": ["fried", "gluten_free", "new_2025_vendor"]}
+      ],
+      "signature_item": "Stuffed Jumbo Tater Tots",
+      "keywords": ["tater", "tot", "tater tot", "tater keg", "fried", "potato"]
+    },
+    {
+      "id": "urban-glow-mocktails",
+      "name": "Urban Glow Mocktails",
+      "category": "drink",
+      "subcategory": "non-alcoholic",
+      "location_description": "North End, northwest section",
+      "nearest_building_id": "north-end-event-center",
+      "latitude": 44.9804,
+      "longitude": -93.1697,
+      "menu": [
+        {"name": "Dirty NoTini", "price": 8.00, "description": "Non-alcoholic dirty martini.", "tags": ["drink", "vegan", "new_2025_vendor"]},
+        {"name": "Nojito", "price": 8.00, "description": "Non-alcoholic mojito.", "tags": ["drink", "vegan", "new_2025_vendor"]},
+        {"name": "CosNo", "price": 8.00, "description": "Non-alcoholic cosmopolitan.", "tags": ["drink", "vegan", "new_2025_vendor"]}
+      ],
+      "signature_item": "Craft Mocktails",
+      "keywords": ["mocktail", "non-alcoholic", "urban glow", "growler", "drink"]
+    },
+    {
+      "id": "chocolate-strawberry-cup",
+      "name": "Chocolate Strawberry Cup",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1705,
+      "menu": [
+        {"name": "Chocolate Strawberry Cup", "price": 8.00, "description": "Fresh strawberries with Belgian chocolate and toppings.", "tags": ["sweet", "vegetarian", "gluten_free", "new_2025_vendor"]}
+      ],
+      "signature_item": "Chocolate-Covered Strawberries",
+      "keywords": ["strawberry", "chocolate", "berries", "fruit", "sweet"]
+    },
+    {
+      "id": "solems",
+      "name": "Solem's Cheese Curds & Mini Donuts",
+      "category": "food",
+      "subcategory": "sweet-and-savory",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1705,
+      "menu": [
+        {"name": "Cheese Curds", "price": 9.00, "description": "Fried cheese curds.", "tags": ["fried", "cheese", "vegetarian"]},
+        {"name": "Mini Donuts", "price": 7.00, "description": "Classic mini donuts.", "tags": ["sweet", "vegetarian"]},
+        {"name": "Triple Chocolate Mini Donuts", "price": 8.00, "description": "Mini donuts with chocolate icing, chocolate chips, sprinkles.", "tags": ["sweet", "vegetarian", "new_2025"]}
+      ],
+      "signature_item": "Cheese Curds & Mini Donuts",
+      "keywords": ["solem", "solems", "cheese curds", "mini donuts", "donut", "fried"]
+    },
+    {
+      "id": "rutanas",
+      "name": "Rutana's Hot Apple Dumplings",
+      "category": "food",
+      "subcategory": "sweet",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1715,
+      "menu": [
+        {"name": "Hot Apple Dumpling", "price": 8.00, "description": "Warm apple dumpling with cinnamon and vanilla ice cream.", "tags": ["sweet", "vegetarian"]}
+      ],
+      "signature_item": "Hot Apple Dumplings",
+      "keywords": ["rutana", "rutanas", "apple", "dumpling", "sweet", "dessert"]
+    },
+    {
+      "id": "ricks-pizza",
+      "name": "Rick's Pizza R&J Concessions",
+      "category": "food",
+      "subcategory": "italian",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Pizza Slice", "price": 7.00, "description": "Classic cheese or pepperoni pizza.", "tags": ["italian"]}
+      ],
+      "signature_item": "Pizza by the Slice",
+      "keywords": ["rick", "ricks", "pizza", "italian", "pepperoni"]
+    },
+    {
+      "id": "jammy-sammies-brim",
+      "name": "Jammy Sammies by BRIM",
+      "category": "food",
+      "subcategory": "sandwich",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9794,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Jammy Sammy", "price": 10.00, "description": "Sweet and savory pressed sandwich with jam.", "tags": ["sweet_savory"]}
+      ],
+      "signature_item": "Jammy Sandwiches",
+      "keywords": ["jammy", "jammie", "sammie", "brim", "sandwich", "jam"]
+    },
+    {
+      "id": "hansens-amusement-foods",
+      "name": "Hansen's Amusement Foods",
+      "category": "food",
+      "subcategory": "classic",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "food-building",
+      "latitude": 44.9787,
+      "longitude": -93.1715,
+      "menu": [
+        {"name": "Classic Hot Dog", "price": 6.00, "description": "Hot dog with toppings.", "tags": ["meat"]},
+        {"name": "Cotton Candy", "price": 5.00, "description": "Pink or blue cotton candy.", "tags": ["sweet", "vegetarian"]}
+      ],
+      "signature_item": "Carnival Classics",
+      "keywords": ["hansen", "hansens", "hot dog", "cotton candy", "amusement", "classic"]
+    },
+    {
+      "id": "kemps",
+      "name": "Kemps Ice Cream",
+      "category": "food",
+      "subcategory": "dairy",
+      "location_description": "Multiple locations",
+      "nearest_building_id": "dairy-building",
+      "latitude": 44.9792,
+      "longitude": -93.1700,
+      "menu": [
+        {"name": "Cone", "price": 5.00, "description": "Soft-serve cone.", "tags": ["sweet", "dairy", "kid_friendly"]}
+      ],
+      "signature_item": "Ice Cream",
+      "keywords": ["kemp", "kemps", "ice cream", "soft serve", "dairy", "minnesota"]
+    },
+    {
+      "id": "oasis-grill",
+      "name": "Oasis Grill & Hoyo Sambusa (Midtown Global Market)",
+      "category": "food",
+      "subcategory": "african",
+      "location_description": "Pop-up Aug 21-26 (rotating Midtown Global Market vendor)",
+      "nearest_building_id": "international-bazaar",
+      "latitude": 44.9792,
+      "longitude": -93.1697,
+      "menu": [
+        {"name": "Somali Street Fries", "price": 11.00, "description": "Beef suqaar on fries with garlic and jalapeño.", "tags": ["meat", "spicy", "african", "new_2025"]},
+        {"name": "Sambusas", "price": 7.00, "description": "Beef or lentil samosas.", "tags": ["fried", "african"]}
+      ],
+      "signature_item": "Somali Street Food",
+      "keywords": ["oasis", "hoyo", "sambusa", "somali", "african", "midtown", "global market"]
+    },
+    {
+      "id": "irie-jamaican",
+      "name": "Irie Jamaican (Midtown Global Market)",
+      "category": "food",
+      "subcategory": "caribbean",
+      "location_description": "Pop-up Aug 27-Sept 1 (rotating Midtown Global Market vendor)",
+      "nearest_building_id": "international-bazaar",
+      "latitude": 44.9792,
+      "longitude": -93.1697,
+      "menu": [
+        {"name": "Jerk Oxtail", "price": 14.00, "description": "Slow-cooked oxtail with Jamaican jerk seasoning.", "tags": ["meat", "caribbean", "spicy", "new_2025_vendor"]},
+        {"name": "Coconut Shrimp", "price": 12.00, "description": "Crispy coconut shrimp.", "tags": ["seafood", "caribbean", "fried"]},
+        {"name": "Ginger Hibiscus Drink", "price": 5.00, "description": "Refreshing Caribbean drink.", "tags": ["drink", "vegan"]}
+      ],
+      "signature_item": "Jamaican Oxtail",
+      "keywords": ["irie", "jamaican", "caribbean", "jerk", "oxtail", "shrimp", "midtown"]
+    },
+    {
+      "id": "minnesota-wine-country",
+      "name": "Minnesota Wine Country",
+      "category": "drink",
+      "subcategory": "alcoholic",
+      "location_description": "Agriculture Horticulture Building area",
+      "nearest_building_id": "agriculture-horticulture-building",
+      "latitude": 44.9787,
+      "longitude": -93.1735,
+      "menu": [
+        {"name": "Wine Flight", "price": 12.00, "description": "Sample of MN wines from local vineyards.", "tags": ["drink", "alcoholic"]},
+        {"name": "Wine Slushie", "price": 9.00, "description": "Frozen wine slushie.", "tags": ["drink", "alcoholic"]}
+      ],
+      "signature_item": "Minnesota Wines",
+      "keywords": ["wine", "minnesota wine", "slushie", "alcohol", "vineyard"]
+    },
+    {
+      "id": "leinies-lodge",
+      "name": "Leinie Lodge",
+      "category": "drink",
+      "subcategory": "alcoholic",
+      "location_description": "Near Cooper St",
+      "nearest_building_id": "leinie-lodge-bandshell",
+      "latitude": 44.9789,
+      "longitude": -93.1740,
+      "menu": [
+        {"name": "Leinenkugel's Summer Shandy", "price": 9.00, "description": "Classic Wisconsin shandy beer.", "tags": ["drink", "alcoholic", "iconic"]},
+        {"name": "Beer Flight", "price": 13.00, "description": "Sample of Leinenkugel's brews.", "tags": ["drink", "alcoholic"]}
+      ],
+      "signature_item": "Beer & Live Music",
+      "keywords": ["leinie", "leinies", "leinenkugel", "beer", "shandy", "bandshell"]
+    },
+    {
+      "id": "cafe-caribe",
+      "name": "Cafe Caribe",
+      "category": "food",
+      "subcategory": "caribbean",
+      "location_description": "International Bazaar",
+      "nearest_building_id": "international-bazaar",
+      "latitude": 44.9792,
+      "longitude": -93.1697,
+      "menu": [
+        {"name": "Empanadas", "price": 8.00, "description": "Crispy fried empanadas with beef or chicken.", "tags": ["meat", "fried", "caribbean"]}
+      ],
+      "signature_item": "Caribbean Eats",
+      "keywords": ["cafe caribe", "caribe", "caribbean", "empanada", "bazaar"]
+    },
+    {
+      "id": "frontier",
+      "name": "The Frontier",
+      "category": "food",
+      "subcategory": "american",
+      "location_description": "North side of fairgrounds",
+      "nearest_building_id": "north-end-event-center",
+      "latitude": 44.9804,
+      "longitude": -93.1707,
+      "menu": [
+        {"name": "Wild Rice Burger", "price": 11.00, "description": "Burger with wild rice patty option.", "tags": ["meat", "minnesota"]}
+      ],
+      "signature_item": "Frontier Burgers",
+      "keywords": ["frontier", "burger", "wild rice", "minnesota"]
+    },
+    {
+      "id": "french-creperie",
+      "name": "French Créperie",
+      "category": "food",
+      "subcategory": "french",
+      "location_description": "International Bazaar",
+      "nearest_building_id": "international-bazaar",
+      "latitude": 44.9792,
+      "longitude": -93.1697,
+      "menu": [
+        {"name": "Nutella Crepe", "price": 8.00, "description": "Crepe with Nutella and banana.", "tags": ["sweet", "vegetarian", "french"]},
+        {"name": "Ham & Cheese Crepe", "price": 10.00, "description": "Savory crepe with ham and cheese.", "tags": ["meat", "cheese", "french"]}
+      ],
+      "signature_item": "Crepes",
+      "keywords": ["french", "crepe", "creperie", "nutella", "bazaar"]
+    },
+    {
+      "id": "minnesota-state-fair-wear",
+      "name": "Minnesota State Fairwear Gift Shop",
+      "category": "merch",
+      "subcategory": "souvenir",
+      "location_description": "1677 Dan Patch Ave (Visitors Plaza)",
+      "nearest_building_id": "visitors-plaza",
+      "latitude": 44.9794,
+      "longitude": -93.1696,
+      "menu": [
+        {"name": "Fair T-Shirt", "price": 25.00, "description": "Official MN State Fair t-shirt.", "tags": ["merch", "souvenir"]},
+        {"name": "Fair Pin", "price": 8.00, "description": "Official souvenir lapel pin.", "tags": ["merch", "souvenir"]},
+        {"name": "Bingo Cards", "price": 5.00, "description": "MN State Fair-themed bingo.", "tags": ["merch", "kid_friendly"]}
+      ],
+      "signature_item": "Official Fair Souvenirs",
+      "keywords": ["souvenir", "merch", "fairwear", "t-shirt", "shirt", "pin", "gift shop"]
+    },
+    {
+      "id": "ramberg-merch",
+      "name": "Merch Market",
+      "category": "merch",
+      "subcategory": "shopping",
+      "location_description": "Indoor merchandise hall",
+      "nearest_building_id": "merch-market",
+      "latitude": 44.9794,
+      "longitude": -93.1697,
+      "menu": [],
+      "signature_item": "Variety of vendor merchandise",
+      "keywords": ["merch", "shopping", "vendors", "kitchen", "gadgets"]
+    }
+  ]
+}

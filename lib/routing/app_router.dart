@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/directory/directory_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/map/map_screen.dart';
+import '../features/news/news_screen.dart';
+import '../features/today/today_screen.dart';
 import 'fair_shell.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -20,13 +24,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/map',
             name: 'map',
-            builder: (context, state) => const _Placeholder(label: 'Map'),
+            builder: (context, state) => const MapScreen(),
           ),
           GoRoute(
             path: '/directory',
             name: 'directory',
-            builder: (context, state) =>
-                const _Placeholder(label: 'Directory'),
+            builder: (context, state) => const DirectoryScreen(),
           ),
           GoRoute(
             path: '/ask',
@@ -37,7 +40,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/today',
             name: 'today',
-            builder: (context, state) => const _Placeholder(label: 'Today'),
+            builder: (context, state) => const TodayScreen(),
+          ),
+          GoRoute(
+            path: '/news',
+            name: 'news',
+            builder: (context, state) => const NewsScreen(),
           ),
         ],
       ),

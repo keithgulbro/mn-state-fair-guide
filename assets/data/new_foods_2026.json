@@ -1,0 +1,22 @@
+{
+  "_meta": {
+    "source_urls": [
+      "https://www.mnstatefair.org/new/food/"
+    ],
+    "scrape_date": "2026-05-20",
+    "fair_year": 2026,
+    "status": "NOT_YET_PUBLISHED",
+    "notes": "As of 2026-05-20, the official Minnesota State Fair has NOT yet published the 2026 new foods list. The official /new/food page states: 'We're cooking up something delicious for 2026! Check back this summer when we announce the brand-new food options added to our already expansive menu of 1,600 food options!'. The 2026 list is typically announced in July or early August. Use new_foods_2025.json for the most recent published list. Kickoff to Summer at the Fair preview event (May 21-24, 2026) features some early new vendors including Aldo's Burgers, Amish Annie Donuts, Little Prairie Coffee, Mami Churros & Creamery, Peterson's Pork Chops, and Sabino's Pizza Pies — these are NOT confirmed for the main fair."
+  },
+  "new_foods": [],
+  "kickoff_to_summer_2026_preview_vendors": [
+    {"name": "Aldo's Burgers", "description": "Smashburgers and classic American burgers."},
+    {"name": "Amish Annie Donuts", "description": "Fresh Amish-style donuts."},
+    {"name": "Little Prairie Coffee", "description": "Iced and hot coffee drinks."},
+    {"name": "Mami Churros & Creamery", "description": "Fresh churros with ice cream."},
+    {"name": "Peterson's Pork Chops", "description": "Famous pork chop on a stick (also at main fair)."},
+    {"name": "Sabino's Pizza Pies", "description": "New York-style pizza."}
+  ],
+  "expected_announcement_window": "July - August 2026",
+  "check_back_url": "https://www.mnstatefair.org/new/food/"
+}

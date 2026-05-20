@@ -15,7 +15,7 @@ import '../theme/fair_colors.dart';
 ///   ┌────────────────────────────┐ ← optional 2px barn-red top accent
 ///   │ ▌ [icon] Title              │ ← category stripe on the left edge
 ///   │   Subtitle (optional)       │
-///   │   <child>                   │
+///   │   `child`                   │
 ///   └────────────────────────────┘
 class FairCard extends StatelessWidget {
   const FairCard({
@@ -197,7 +197,7 @@ class FairCard extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (hasHeader) header,
-        if (child != null) child!,
+        ?child,
       ],
     );
 

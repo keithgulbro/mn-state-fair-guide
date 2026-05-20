@@ -1,0 +1,378 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
+
+import '../../core/constants/fair_constants.dart';
+import '../../core/theme/fair_colors.dart';
+import '../../core/widgets/widgets.dart';
+import '../../data/models/event.dart';
+import '../../data/repositories/fair_repository.dart';
+
+/// The "Today" tab — shows the date-aware day-of view.
+///
+/// When the fair is happening: today's hours, the next 5 events, and a
+/// "happening right now" highlight. When the fair hasn't started yet: a
+/// countdown and the headline events from opening week. After Labor Day:
+/// a thank-you card and a link to next year's dates when known.
+class TodayScreen extends ConsumerWidget {
+  const TodayScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final dataAsync = ref.watch(fairDataProvider);
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      backgroundColor: theme.colorScheme.surface,
+      appBar: AppBar(
+        title: const Text('Today'),
+        backgroundColor: theme.colorScheme.surface,
+      ),
+      body: dataAsync.when(
+        loading: () => const _LoadingState(),
+        error: (e, _) => EmptyState(
+          icon: Symbols.error_outline_rounded,
+          title: 'Couldn\'t load today',
+          message:
+              'Something went sideways loading the schedule. Pull down to try again.',
+        ),
+        data: (data) => _TodayBody(data: data),
+      ),
+    );
+  }
+}
+
+class _LoadingState extends StatelessWidget {
+  const _LoadingState();
+  @override
+  Widget build(BuildContext context) => ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: const [
+          SkeletonCard(),
+          SizedBox(height: 12),
+          SkeletonListItem(),
+          SkeletonListItem(),
+          SkeletonListItem(),
+        ],
+      );
+}
+
+class _TodayBody extends StatelessWidget {
+  const _TodayBody({required this.data});
+  final FairData data;
+
+  bool get _isDuringFair {
+    final now = DateTime.now();
+    return !now.isBefore(data.info.start) && !now.isAfter(data.info.end);
+  }
+
+  bool get _isBeforeFair => DateTime.now().isBefore(data.info.start);
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+
+    // Pick the events list to show:
+    //   - During the fair: today's events
+    //   - Before the fair: opening-day events
+    //   - After the fair: empty (we'll show a thank-you message)
+    final List<FairEvent> events;
+    final String eventsHeader;
+    if (_isDuringFair) {
+      events = data.eventsOn(now).toList()
+        ..sort((a, b) => a.start.compareTo(b.start));
+      eventsHeader = 'On the schedule today';
+    } else if (_isBeforeFair) {
+      events = data.eventsOn(data.info.start).toList()
+        ..sort((a, b) => a.start.compareTo(b.start));
+      eventsHeader = 'Opening day highlights';
+    } else {
+      events = const [];
+      eventsHeader = 'See you next year';
+    }
+
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+          sliver: SliverList.list(
+            children: [
+              _DateHeader(),
+              const SizedBox(height: 12),
+              if (_isBeforeFair) _Countdown(target: data.info.start),
+              if (_isDuringFair) _OpenStatusCard(data: data),
+              if (!_isDuringFair && !_isBeforeFair) _SeeYouNextYear(),
+              const SizedBox(height: 24),
+            ],
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: SectionHeader(
+            title: eventsHeader,
+            subtitle: _isDuringFair
+                ? 'Hand-picked highlights for ${DateFormat.MMMd().format(now)}.'
+                : null,
+          ),
+        ),
+        if (events.isEmpty)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: EmptyState(
+                icon: Symbols.event_busy_rounded,
+                title: 'No events scheduled',
+                message:
+                    'The full ${data.info.year + 1} schedule will arrive next summer.',
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+            sliver: SliverList.separated(
+              itemCount: events.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (context, i) {
+                final e = events[i];
+                final building = e.buildingId == null
+                    ? null
+                    : data.buildingById[e.buildingId];
+                return _EventCard(event: e, locationLabel: building?.name);
+              },
+            ),
+          ),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Center(
+              child: TextButton.icon(
+                onPressed: () => context.go('/directory'),
+                icon: const Icon(Symbols.travel_explore_rounded),
+                label: const Text('Browse everything happening'),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DateHeader extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    return Text(
+      DateFormat.yMMMMEEEEd().format(now),
+      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+    );
+  }
+}
+
+class _Countdown extends StatelessWidget {
+  const _Countdown({required this.target});
+  final DateTime target;
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final daysOut = target
+        .difference(DateTime(now.year, now.month, now.day))
+        .inDays
+        .clamp(0, 999);
+    final theme = Theme.of(context);
+    return FairCard.elevated(
+      categoryColor: FairColors.cornYellow,
+      child: Row(
+        children: [
+          Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              color: FairColors.cornYellow.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: const Center(
+              child: Icon(
+                Symbols.calendar_today_rounded,
+                color: FairColors.cornYellowDark,
+                size: 30,
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '$daysOut ${daysOut == 1 ? 'day' : 'days'} to go',
+                  style: theme.textTheme.headlineSmall,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'The Fair opens ${DateFormat.MMMMd().format(target)}.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OpenStatusCard extends StatelessWidget {
+  const _OpenStatusCard({required this.data});
+  final FairData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final now = DateTime.now();
+    final open = data.info.dailyHours.isOpenAt(now);
+    final accent = open ? FairColors.success : FairColors.lakeBlue;
+    final h = data.info.dailyHours;
+    final openTime = TimeOfDay(hour: h.openHour, minute: 0).format(context);
+    final closeTime = TimeOfDay(hour: h.closeHour, minute: 0).format(context);
+    return FairCard.elevated(
+      categoryColor: accent,
+      child: Row(
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Center(
+              child: Icon(
+                open ? Symbols.celebration_rounded : Symbols.schedule_rounded,
+                color: accent,
+                size: 30,
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  open ? 'Open now' : 'Closed right now',
+                  style: theme.textTheme.titleLarge,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  open
+                      ? 'Open until $closeTime tonight.'
+                      : 'Doors open $openTime tomorrow.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SeeYouNextYear extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return FairCard.elevated(
+      categoryColor: FairColors.lakeBlue,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('That\'s a wrap.', style: theme.textTheme.titleLarge),
+          const SizedBox(height: 6),
+          Text(
+            'Thanks for being part of the Great Minnesota Get-Together. We\'ll see you again next August at the Fairgrounds in Falcon Heights.',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 12),
+          InfoPill(
+            icon: Symbols.location_on_rounded,
+            label: '${FairConstants.appName} • ${DateTime.now().year + 1}',
+            color: FairColors.lakeBlue,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EventCard extends StatelessWidget {
+  const _EventCard({required this.event, this.locationLabel});
+  final FairEvent event;
+  final String? locationLabel;
+
+  Color get _accent =>
+      FairColors.category[event.category] ?? FairColors.lakeBlue;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final timeFmt = DateFormat.jm();
+    return FairCard(
+      categoryColor: _accent,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(event.name, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              InfoPill(
+                icon: Symbols.schedule_rounded,
+                label: '${timeFmt.format(event.start)} – ${timeFmt.format(event.end)}',
+                color: _accent,
+              ),
+              if (locationLabel != null)
+                InfoPill(
+                  icon: Symbols.location_on_rounded,
+                  label: locationLabel!,
+                  color: FairColors.lakeBlue,
+                ),
+              if (event.ticketed)
+                InfoPill(
+                  icon: Symbols.confirmation_number_rounded,
+                  label: event.priceRange ?? 'Ticketed',
+                  color: FairColors.barnRed,
+                ),
+            ],
+          ),
+          if (event.description.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(
+              event.description,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
