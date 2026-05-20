@@ -6,6 +6,8 @@ import '../features/directory/directory_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/map/map_screen.dart';
 import '../features/news/news_screen.dart';
+import '../features/personas/persona_picker_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/today/today_screen.dart';
 import 'fair_shell.dart';
 
@@ -45,6 +47,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/news',
             name: 'news',
             builder: (context, state) => const NewsScreen(),
+          ),
+          GoRoute(
+            path: '/persona',
+            name: 'persona',
+            builder: (context, state) => const PersonaPickerScreen(),
+          ),
+          GoRoute(
+            path: '/settings',
+            name: 'settings',
+            builder: (context, state) => const SettingsScreen(),
           ),
         ],
       ),

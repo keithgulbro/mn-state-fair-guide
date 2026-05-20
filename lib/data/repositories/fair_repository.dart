@@ -51,7 +51,7 @@ class FairRepository {
     );
     final newFoods = await _loadList(
       'assets/data/new_foods_2026.json',
-      'foods',
+      'new_foods',
       NewFood.fromJson,
       fallbackPath: 'assets/data/new_foods_2025.json',
     );
@@ -102,6 +102,10 @@ class FairRepository {
             }
           }
         }
+        // Treat an empty file (e.g. the placeholder 2026 new-foods file
+        // before the official list is published) the same as a missing
+        // file — keep trying the fallback paths until something has data.
+        if (out.isEmpty) continue;
         return out;
       } catch (_) {
         continue;
