@@ -81,5 +81,12 @@ class FairColors {
     'parking': inkSoft,
     'gate': barnRed,
     'transit': lakeBlue,
+    // Extra keys that show up in the bundled buildings dataset so every
+    // pin/polygon picks up a palette color instead of falling back to
+    // an off-brand default.
+    'ride': midwayPink,
+    'stage': lakeBlueDark,
+    'landmark': cornYellowDark,
+    'service': inkSoft,
   };
 }

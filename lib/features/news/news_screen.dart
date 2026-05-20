@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -24,6 +25,11 @@ class NewsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Fair news'),
         backgroundColor: theme.colorScheme.surface,
+        leading: IconButton(
+          tooltip: 'Back to home',
+          icon: const Icon(Symbols.arrow_back_rounded),
+          onPressed: () => context.go('/'),
+        ),
       ),
       body: RefreshIndicator(
         color: theme.colorScheme.primary,

@@ -123,20 +123,26 @@ class AssistantTurnCard extends StatelessWidget {
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          TextButton.icon(
-                            onPressed: onReadAgain,
-                            icon: const Icon(
-                              Symbols.volume_up_rounded,
-                              size: 18,
-                            ),
-                            label: const Text('Read it again'),
-                            style: TextButton.styleFrom(
-                              foregroundColor: scheme.onSurfaceVariant,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
+                          Semantics(
+                            button: true,
+                            label: 'Read the answer out loud again',
+                            child: TextButton.icon(
+                              onPressed: onReadAgain,
+                              icon: const Icon(
+                                Symbols.volume_up_rounded,
+                                size: 18,
                               ),
-                              minimumSize: const Size(0, 36),
+                              label: const Text('Read it again'),
+                              style: TextButton.styleFrom(
+                                foregroundColor: scheme.onSurfaceVariant,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 8,
+                                ),
+                                minimumSize: const Size(0, 48),
+                                tapTargetSize:
+                                    MaterialTapTargetSize.padded,
+                              ),
                             ),
                           ),
                           const Spacer(),

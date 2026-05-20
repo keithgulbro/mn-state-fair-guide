@@ -24,6 +24,14 @@ enum IntentKind {
   newFoods,
   askFairHours,
   smalltalk,
+  /// "Where can I sit down" / "I need a break" — rest/seating guidance.
+  restBreak,
+  /// "I lost my keys / phone / kid" — points to Lost & Found.
+  lostAndFound,
+  /// "Where's the accessible parking?" — points to ADA parking lots.
+  accessibleParking,
+  /// "Where can my kid see baby animals?" — points to Miracle of Birth.
+  babyAnimals,
   unknown,
 }
 
@@ -116,6 +124,10 @@ class IntentEngine {
     // the more general whatsHappening branch.
     if (_isFairHours(text)) return _resolveFairHours();
     if (_isFirstAid(text)) return _resolveFirstAid(origin);
+    if (_isLost(text)) return _resolveLostAndFound(origin);
+    if (_isAccessibleParking(text)) return _resolveAccessibleParking(origin);
+    if (_isBabyAnimals(text)) return _resolveBabyAnimals(origin);
+    if (_isRestBreak(text)) return _resolveRestBreak(origin);
     if (_isBathroom(text)) return _resolveBathroom(origin);
     if (_isNewFoods(text)) return _resolveNewFoods();
     if (_isConcert(text)) return _resolveConcert(text);
@@ -127,6 +139,9 @@ class IntentEngine {
     final foodHit = _resolveFood(text, origin);
     if (foodHit != null) return foodHit;
 
+    final eventHit = _resolveEventByName(text);
+    if (eventHit != null) return eventHit;
+
     final vendorHit = _resolveVendor(text, origin);
     if (vendorHit != null) return vendorHit;
 
@@ -134,6 +149,72 @@ class IntentEngine {
     if (buildingHit != null) return buildingHit;
 
     return IntentResult.unknown(raw);
+  }
+
+  /// Catches "where do I see Bonnie Raitt" / "when is Weird Al" — utterances
+  /// that name a specific performer (or event title) without using any of
+  /// the concert keywords. Scans the events list for a name match.
+  IntentResult? _resolveEventByName(String text) {
+    if (data.events.isEmpty) return null;
+    FairEvent? best;
+    double bestScore = 0.0;
+    for (final e in data.events) {
+      final n = _normalize(e.name);
+      if (n.isEmpty) continue;
+      // Direct phrase match (full event name) is a slam-dunk.
+      if (text.contains(n)) {
+        return _formatConcertHit(e);
+      }
+      // Otherwise try token overlap, requiring at least 2 meaningful tokens
+      // to avoid matching on the word "live" alone.
+      final overlap = _tokenOverlap(text, n);
+      if (overlap >= 2 && overlap > bestScore) {
+        bestScore = overlap;
+        best = e;
+      }
+    }
+    if (best != null) return _formatConcertHit(best);
+    return null;
+  }
+
+  IntentResult _formatConcertHit(FairEvent e) {
+    final building = e.buildingId == null ? null : data.buildingById[e.buildingId];
+    final actions = <AssistantAction>[];
+    if (e.ticketUrl != null) {
+      actions.add(AssistantAction(
+        kind: 'open_url',
+        label: 'Tickets',
+        url: e.ticketUrl,
+      ));
+    }
+    if (building != null) {
+      actions.add(AssistantAction(
+        kind: 'show_on_map',
+        label: 'Show on map',
+        targetId: building.id,
+        location: building.location,
+        title: building.name,
+      ));
+    }
+    final richBuf = StringBuffer('**${e.name}**\n')
+      ..writeln('${_formatMonthDay(e.start)} · ${_formatTime(e.start)}');
+    if (building != null) richBuf.writeln('at ${building.name}');
+    if (e.priceRange != null) richBuf.writeln('\n_Tickets: ${e.priceRange}_');
+    if (e.description.isNotEmpty) {
+      richBuf.writeln('');
+      richBuf.writeln(e.description);
+    }
+    return IntentResult(
+      kind: IntentKind.whensTheConcert,
+      entities: [e],
+      spokenAnswer:
+          '${e.name} is on ${_formatMonthDay(e.start)} at '
+          '${_formatTime(e.start)}'
+          '${building != null ? ', at ${building.name}' : ''}.',
+      richAnswer: richBuf.toString().trimRight(),
+      actions: actions,
+      confidence: 0.9,
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -168,6 +249,28 @@ class IntentEngine {
     r'^(hi|hello|hey|howdy|yo|hiya|good\s*(morning|afternoon|evening))\b',
   );
 
+  /// "Lost my keys / phone / wallet / kid", "I can't find", "where is lost
+  /// and found", etc. We intentionally don't match "lost in a maze" or
+  /// "lost track" — the verb has to come with an object that names a
+  /// belonging.
+  static final RegExp _lostRe = RegExp(
+    r"\b(lost\s+(and\s+found|my|a)|i\s+lost|can'?t\s+find|missing\s+(my|a)|lost\s+(keys?|phone|wallet|purse|bag|kid|child|jacket|hat))\b",
+  );
+
+  static final RegExp _accessibleParkingRe = RegExp(
+    r'\b((accessible|ada|handicap(?:ped)?|disability|disabled)\s*(parking|lot|spot)|wheelchair\s*(parking|spot)|park(ing)?\s*for\s*(disab|wheelchair|ada))\b',
+  );
+
+  /// "Baby animals", "baby calves", "miracle of birth", "newborn".
+  static final RegExp _babyAnimalsRe = RegExp(
+    r'\b(baby\s*(animal|calf|calves|lamb|piglet|chick|goat|cow)s?|miracle\s*of\s*birth|newborn|kids?\s*see\s*(baby|animals?))\b',
+  );
+
+  /// "Where can I sit down", "I need a rest", "tired", "bench".
+  static final RegExp _restBreakRe = RegExp(
+    r"\b(sit\s*down|somewhere\s*to\s*sit|seat(ing)?\s*area|rest\s*(area|spot)|i'?m\s*tired|need\s*a\s*(rest|break|seat|sit)|bench|put\s*my\s*feet\s*up)\b",
+  );
+
   bool _isBathroom(String t) => _bathroomRe.hasMatch(t);
   bool _isFirstAid(String t) => _firstAidRe.hasMatch(t);
   bool _isFairHours(String t) =>
@@ -178,6 +281,10 @@ class IntentEngine {
   bool _isSmalltalk(String t) =>
       _hiRe.hasMatch(t) ||
       RegExp(r'\b(thanks?|thank\s*you|cool|nice|awesome)\b').hasMatch(t);
+  bool _isLost(String t) => _lostRe.hasMatch(t);
+  bool _isAccessibleParking(String t) => _accessibleParkingRe.hasMatch(t);
+  bool _isBabyAnimals(String t) => _babyAnimalsRe.hasMatch(t);
+  bool _isRestBreak(String t) => _restBreakRe.hasMatch(t);
 
   // ---------------------------------------------------------------------------
   // Resolvers
@@ -305,6 +412,215 @@ class IntentEngine {
         ),
       ],
       confidence: 0.9,
+    );
+  }
+
+  IntentResult _resolveLostAndFound(LatLng origin) {
+    // Try to find a building tagged "lost and found"; otherwise route the
+    // user to any info booth as a sensible fallback so they always get
+    // *something* on the map instead of a dead-end.
+    final lostBuildings = _buildingsMatching(
+      categories: const {},
+      keywords: const ['lost and found', 'lost & found', 'lost-and-found'],
+    );
+    final fallback = lostBuildings.isEmpty
+        ? _buildingsMatching(
+            categories: const {'info'},
+            keywords: const ['info booth', 'information'],
+          )
+        : lostBuildings;
+
+    if (fallback.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.lostAndFound,
+        entities: [],
+        spokenAnswer:
+            "Head to any Fair info booth and tell a staffer what you "
+            "lost — they radio Lost and Found. If your child is missing, "
+            "tell any uniformed staff right away.",
+        richAnswer:
+            "Head to any **Fair information booth** and tell a staffer "
+            "what you lost — they'll radio Lost and Found.\n\n"
+            "**If your child is missing, tell any uniformed staff right away.**",
+        confidence: 0.6,
+      );
+    }
+    final sorted = _sortByDistance(fallback, origin);
+    final nearest = sorted.first;
+    final eta = _walkingEta(origin, nearest.location);
+    return IntentResult(
+      kind: IntentKind.lostAndFound,
+      entities: sorted.take(3).toList(),
+      spokenAnswer:
+          'Lost and Found is at ${nearest.name}, about $eta from here. '
+          "If you've lost a child, tell any uniformed staffer right now.",
+      richAnswer: '**Lost & Found:** ${nearest.name}\n\n'
+          '${nearest.description}\n\n_About $eta walk._\n\n'
+          "**If your child is missing, tell any uniformed staffer right away.**",
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: nearest.location,
+          title: nearest.name,
+        ),
+      ],
+      confidence: 0.85,
+    );
+  }
+
+  IntentResult _resolveAccessibleParking(LatLng origin) {
+    final lots = _buildingsMatching(
+      categories: const {'parking'},
+      keywords: const [
+        'accessible parking',
+        'handicap parking',
+        'ada parking',
+      ],
+    ).where((b) => b.wheelchairAccessible).toList();
+
+    if (lots.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.accessibleParking,
+        entities: [],
+        spokenAnswer:
+            "Accessible parking lots are at the Como, Snelling, and Larpenteur "
+            "gates. Show your disability plate or placard at the entrance.",
+        richAnswer:
+            "**Accessible parking** is offered at the Como, Snelling, and "
+            "Larpenteur Ave gates.\n\nShow your disability license plate or "
+            "hanging placard at the entry booth. Free park-and-ride shuttles "
+            "from off-site lots also have lift-equipped buses.",
+        confidence: 0.6,
+      );
+    }
+    final sorted = _sortByDistance(lots, origin);
+    final nearest = sorted.first;
+    return IntentResult(
+      kind: IntentKind.accessibleParking,
+      entities: sorted.take(3).toList(),
+      spokenAnswer:
+          'The closest accessible parking is ${nearest.name}. '
+          'Show your disability plate or placard at the gate.',
+      richAnswer: '**Closest accessible parking:** ${nearest.name}\n\n'
+          '${nearest.description}',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: nearest.location,
+          title: nearest.name,
+        ),
+      ],
+      confidence: 0.9,
+    );
+  }
+
+  IntentResult _resolveBabyAnimals(LatLng origin) {
+    // "Where can my kid see baby animals?" → Miracle of Birth Center is
+    // the canonical answer. Fall back to other livestock buildings if it
+    // isn't in the dataset.
+    final mob = _buildingsMatching(
+      categories: const {},
+      keywords: const ['miracle of birth'],
+    );
+    final pool = mob.isNotEmpty
+        ? mob
+        : _buildingsMatching(
+            categories: const {'livestock'},
+            keywords: const ['cattle', 'barn'],
+          );
+
+    if (pool.isEmpty) return IntentResult.unknown('baby animals');
+    final sorted = _sortByDistance(pool, origin);
+    final nearest = sorted.first;
+    final eta = _walkingEta(origin, nearest.location);
+    return IntentResult(
+      kind: IntentKind.babyAnimals,
+      entities: sorted.take(3).toList(),
+      spokenAnswer:
+          'Head to ${nearest.name} — about $eta walk. You can watch baby '
+          'calves, lambs, goats, and piglets being born.',
+      richAnswer: '**${nearest.name}**\n\n${nearest.description}\n\n'
+          '_About $eta walk._',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: nearest.location,
+          title: nearest.name,
+        ),
+      ],
+      confidence: 0.9,
+    );
+  }
+
+  IntentResult _resolveRestBreak(LatLng origin) {
+    // Look for a quiet / sensory space first; fall back to general info.
+    final quiet = _buildingsMatching(
+      categories: const {},
+      keywords: const ['quiet room', 'sensory', 'calm space'],
+    );
+    if (quiet.isNotEmpty) {
+      final sorted = _sortByDistance(quiet, origin);
+      final nearest = sorted.first;
+      final eta = _walkingEta(origin, nearest.location);
+      return IntentResult(
+        kind: IntentKind.restBreak,
+        entities: sorted.take(2).toList(),
+        spokenAnswer:
+            'Try ${nearest.name}, about $eta from here — it\'s a quiet '
+            'spot to sit down for a bit.',
+        richAnswer: '**${nearest.name}**\n\n${nearest.description}\n\n'
+            '_About $eta walk._\n\n'
+            'Benches are also along most of the main streets and inside '
+            'the bigger exhibit buildings.',
+        actions: [
+          AssistantAction(
+            kind: 'show_on_map',
+            label: 'Show on map',
+            targetId: nearest.id,
+            location: nearest.location,
+            title: nearest.name,
+          ),
+        ],
+        confidence: 0.8,
+      );
+    }
+    return const IntentResult(
+      kind: IntentKind.restBreak,
+      entities: [],
+      spokenAnswer:
+          "Benches line most of the main streets, and the bigger exhibit "
+          "buildings have seating inside. The Leinie Lodge Bandshell lawn "
+          "is a popular spot to sit and listen to music.",
+      richAnswer:
+          "**Spots to sit and rest a minute:**\n"
+          "- Benches along Dan Patch Ave, Carnes Ave, and Judson Ave\n"
+          "- The lawn at the Leinie Lodge Bandshell\n"
+          "- Inside the Education Building, Ag-Hort, and 4-H buildings",
+      confidence: 0.55,
     );
   }
 

@@ -450,12 +450,20 @@ class _RecentChips extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 2),
-                        InkResponse(
-                          radius: 16,
-                          onTap: () => onRemove(q),
-                          child: const Padding(
-                            padding: EdgeInsets.all(4),
-                            child: Icon(Symbols.close_rounded, size: 14),
+                        Semantics(
+                          button: true,
+                          label: 'Remove "$q" from recent searches',
+                          child: SizedBox(
+                            width: 36,
+                            height: 36,
+                            child: InkResponse(
+                              radius: 22,
+                              onTap: () => onRemove(q),
+                              child: const Icon(
+                                Symbols.close_rounded,
+                                size: 16,
+                              ),
+                            ),
                           ),
                         ),
                       ],

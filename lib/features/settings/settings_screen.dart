@@ -27,6 +27,11 @@ class SettingsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Settings'),
         backgroundColor: scheme.surface,
+        leading: IconButton(
+          tooltip: 'Back to home',
+          icon: const Icon(Symbols.arrow_back_rounded),
+          onPressed: () => context.go('/'),
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),

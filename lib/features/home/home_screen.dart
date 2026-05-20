@@ -45,6 +45,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             title: FairConstants.appTagline,
             subtitle: status.heroSubtitle,
             expandedHeight: 220,
+            actions: [
+              IconButton(
+                tooltip: 'Fair news',
+                icon: const Icon(
+                  Symbols.newspaper_rounded,
+                  color: Colors.white,
+                ),
+                onPressed: () => context.go('/news'),
+              ),
+              IconButton(
+                tooltip: 'Settings and help',
+                icon: const Icon(
+                  Symbols.settings_rounded,
+                  color: Colors.white,
+                ),
+                onPressed: () => context.go('/settings'),
+              ),
+            ],
           ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),

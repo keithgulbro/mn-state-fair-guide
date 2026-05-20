@@ -761,6 +761,161 @@
       "description": "Inside the Ag-Hort Building. Giant pumpkins, prize-winning vegetables, and elaborate flower arrangements.",
       "latitude": 44.9785,
       "longitude": -93.1740
+    },
+    {
+      "id": "first-aid-north",
+      "name": "North First Aid Station",
+      "category": "firstaid",
+      "description": "Staffed first aid station with EMTs. If this is an emergency, dial 911 first.",
+      "latitude": 44.9810,
+      "longitude": -93.1697,
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "first-aid-south",
+      "name": "South First Aid Station",
+      "category": "firstaid",
+      "description": "Staffed first aid station near the south end of the grounds. For emergencies, dial 911.",
+      "latitude": 44.9778,
+      "longitude": -93.1700,
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "first-aid-warner",
+      "name": "Warner Coliseum First Aid",
+      "category": "firstaid",
+      "description": "First aid station serving the livestock complex near the Coliseum.",
+      "latitude": 44.9792,
+      "longitude": -93.1720,
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "nursing-mothers-pavilion",
+      "name": "Nursing Mothers' Pavilion",
+      "category": "info",
+      "description": "Quiet, climate-controlled room for nursing parents, with rockers, sinks, and a changing table.",
+      "latitude": 44.9794,
+      "longitude": -93.1700,
+      "wheelchair_accessible": true,
+      "nursing_room": true,
+      "alt_names": ["Nursing room", "Family room"]
+    },
+    {
+      "id": "nursing-room-warner",
+      "name": "Family Restroom near Warner Coliseum",
+      "category": "info",
+      "description": "Family restroom with a nursing space and changing table near the livestock complex.",
+      "latitude": 44.9793,
+      "longitude": -93.1720,
+      "wheelchair_accessible": true,
+      "nursing_room": true,
+      "alt_names": ["Nursing room"]
+    },
+    {
+      "id": "accessible-parking-como",
+      "name": "Accessible Parking (Como Ave Lot)",
+      "category": "parking",
+      "description": "Parking with accessible spaces close to the Como Ave gate. Show your disability plate or placard at entry.",
+      "latitude": 44.9824,
+      "longitude": -93.1735,
+      "wheelchair_accessible": true,
+      "alt_names": ["Accessible parking", "Handicap parking", "ADA parking"]
+    },
+    {
+      "id": "accessible-parking-snelling",
+      "name": "Accessible Parking (Snelling Ave Lot)",
+      "category": "parking",
+      "description": "Parking with accessible spaces near the Snelling Ave gate. Show your disability plate or placard at entry.",
+      "latitude": 44.9779,
+      "longitude": -93.1750,
+      "wheelchair_accessible": true,
+      "alt_names": ["Accessible parking", "Handicap parking", "ADA parking"]
+    },
+    {
+      "id": "wheelchair-rental-west",
+      "name": "Wheelchair & ECV Rental (West End)",
+      "category": "service",
+      "description": "Rent a manual wheelchair or motorized scooter (ECV) for the day. First-come, first-served.",
+      "latitude": 44.9794,
+      "longitude": -93.1735,
+      "wheelchair_accessible": true,
+      "alt_names": ["Wheelchair rental", "Scooter rental", "ECV rental", "Mobility rental"]
+    },
+    {
+      "id": "wheelchair-rental-north",
+      "name": "Wheelchair & ECV Rental (North Gate)",
+      "category": "service",
+      "description": "Rent a manual wheelchair or motorized scooter (ECV) near the North Gate.",
+      "latitude": 44.9817,
+      "longitude": -93.1705,
+      "wheelchair_accessible": true,
+      "alt_names": ["Wheelchair rental", "Scooter rental", "ECV rental", "Mobility rental"]
+    },
+    {
+      "id": "sensory-friendly-room",
+      "name": "Sensory-Friendly Quiet Space",
+      "category": "info",
+      "description": "A calm, low-light room with soft seating for people who need a break from the noise and crowds. Sensory kits available.",
+      "latitude": 44.9794,
+      "longitude": -93.1702,
+      "wheelchair_accessible": true,
+      "alt_names": ["Quiet room", "Sensory room", "Calm space", "Sensory-friendly"]
+    },
+    {
+      "id": "lost-and-found",
+      "name": "Lost & Found",
+      "category": "info",
+      "description": "If you've lost something (keys, phone, kid, hat), this is where it ends up. Open during fair hours.",
+      "latitude": 44.9806,
+      "longitude": -93.1697,
+      "wheelchair_accessible": true,
+      "alt_names": ["Lost and found", "Lost keys", "Lost phone", "Found items"]
+    },
+    {
+      "id": "info-booth-central",
+      "name": "Central Information Booth",
+      "category": "info",
+      "description": "Staffed information booth. Ask about shows, lost-and-found, accessibility, and where to find anything.",
+      "latitude": 44.9794,
+      "longitude": -93.1700,
+      "wheelchair_accessible": true,
+      "alt_names": ["Info booth", "Information desk", "Help desk"]
+    },
+    {
+      "id": "restroom-cosgrove",
+      "name": "Cosgrove Restrooms",
+      "category": "restroom",
+      "description": "Public restrooms on Cosgrove St. near the exhibit buildings. Includes accessible stalls.",
+      "latitude": 44.9789,
+      "longitude": -93.1685,
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "restroom-judson",
+      "name": "Judson Ave Restrooms",
+      "category": "restroom",
+      "description": "Public restrooms on Judson Ave near the livestock complex. Includes accessible stalls.",
+      "latitude": 44.9793,
+      "longitude": -93.1715,
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "restroom-dan-patch",
+      "name": "Dan Patch Ave Restrooms",
+      "category": "restroom",
+      "description": "Public restrooms on Dan Patch Ave near the Grandstand. Includes accessible stalls.",
+      "latitude": 44.9795,
+      "longitude": -93.1705,
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "restroom-carnes",
+      "name": "Carnes Ave Restrooms",
+      "category": "restroom",
+      "description": "Public restrooms on Carnes Ave between the Food Building and the Midway. Includes accessible stalls.",
+      "latitude": 44.9802,
+      "longitude": -93.1715,
+      "wheelchair_accessible": true
     }
   ]
 }
