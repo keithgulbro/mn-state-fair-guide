@@ -48,6 +48,31 @@ FairData _fixture() {
     description: 'Staffed first-aid station with EMTs on duty.',
     location: const LatLng(44.9818, -93.1685),
   );
+  final mob = Building(
+    id: 'miracle-of-birth',
+    name: 'CHS Miracle of Birth Center',
+    category: 'livestock',
+    description:
+        'Watch baby calves, lambs, goats, and piglets being born during the fair.',
+    location: const LatLng(44.9792, -93.1712),
+  );
+  final lostFound = Building(
+    id: 'lost-and-found',
+    name: 'Lost & Found',
+    category: 'info',
+    description: "Where your lost keys and phones end up.",
+    location: const LatLng(44.9806, -93.1697),
+    altNames: const ['Lost and found'],
+  );
+  final adaParking = Building(
+    id: 'accessible-parking-como',
+    name: 'Accessible Parking (Como Lot)',
+    category: 'parking',
+    description: 'ADA parking near the Como Ave gate.',
+    location: const LatLng(44.9824, -93.1735),
+    altNames: const ['Accessible parking', 'ADA parking'],
+    wheelchairAccessible: true,
+  );
 
   final marthasFar = Vendor(
     id: 'sweet-marthas-far',
@@ -127,7 +152,15 @@ FairData _fixture() {
 
   return FairData(
     info: FairInfo.fallback(),
-    buildings: [foodBuilding, cattleBarn, restroom, firstAid],
+    buildings: [
+      foodBuilding,
+      cattleBarn,
+      restroom,
+      firstAid,
+      mob,
+      lostFound,
+      adaParking,
+    ],
     vendors: [marthasFar, marthasNear, grannys],
     events: [concertOpening],
     newFoods: [newFood1, newFood2],
@@ -251,6 +284,60 @@ void main() {
     test('empty utterance is treated as unknown', () {
       final result = engine.resolve('');
       expect(result.kind, IntentKind.unknown);
+    });
+
+    test('"where can my kid see baby animals" routes to Miracle of Birth',
+        () {
+      final result = engine.resolve(
+        'where can my kid see baby animals',
+        userLocation: FairConstants.fairCenter,
+      );
+      expect(result.kind, IntentKind.babyAnimals);
+      final first = result.entities.first as Building;
+      expect(first.id, 'miracle-of-birth');
+    });
+
+    test('"i lost my keys" routes to Lost & Found', () {
+      final result = engine.resolve(
+        'i lost my keys',
+        userLocation: FairConstants.fairCenter,
+      );
+      expect(result.kind, IntentKind.lostAndFound);
+      final first = result.entities.first as Building;
+      expect(first.id, 'lost-and-found');
+    });
+
+    test("\"where's accessible parking\" routes to ADA lot", () {
+      final result = engine.resolve(
+        "where's accessible parking",
+        userLocation: FairConstants.fairCenter,
+      );
+      expect(result.kind, IntentKind.accessibleParking);
+      final first = result.entities.first as Building;
+      expect(first.id, 'accessible-parking-como');
+    });
+
+    test('"where do i see bonnie raitt" resolves to her concert', () {
+      final result = engine.resolve(
+        'where do i see bonnie raitt',
+        userLocation: FairConstants.fairCenter,
+      );
+      expect(result.kind, IntentKind.whensTheConcert);
+      final first = result.entities.first as FairEvent;
+      expect(first.name, contains('Bonnie Raitt'));
+    });
+
+    test('"is the fair open right now" routes to fair hours', () {
+      final result = engine.resolve('is the fair open right now');
+      expect(result.kind, IntentKind.askFairHours);
+    });
+
+    test('"where can i sit down" routes to restBreak', () {
+      final result = engine.resolve(
+        'where can i sit down',
+        userLocation: FairConstants.fairCenter,
+      );
+      expect(result.kind, IntentKind.restBreak);
     });
 
     test('proximity sort changes the winner when user location moves', () {

@@ -437,6 +437,9 @@ class _EmptyState extends StatelessWidget {
     "What's new this year",
     "Concerts tonight",
     "Where's the cattle barn",
+    "Baby animals",
+    "Accessible parking",
+    "I lost my keys",
   ];
 
   @override
@@ -507,12 +510,16 @@ class _EmptyState extends StatelessWidget {
             runSpacing: 8,
             children: [
               for (final s in _suggestions)
-                ActionChip(
-                  label: Text(s),
-                  onPressed: () => onSuggestionTap(s),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999),
-                    side: BorderSide(color: scheme.outlineVariant),
+                Semantics(
+                  button: true,
+                  label: 'Ask: $s',
+                  child: ActionChip(
+                    label: Text(s),
+                    onPressed: () => onSuggestionTap(s),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(999),
+                      side: BorderSide(color: scheme.outlineVariant),
+                    ),
                   ),
                 ),
             ],
