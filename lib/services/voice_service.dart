@@ -75,16 +75,19 @@ class VoiceService {
     SpeechToText? speech,
     FlutterTts? tts,
     bool? platformSupported,
-    Ref? ref,
+    this.ref,
   })  : _speech = speech ?? SpeechToText(),
         _tts = tts ?? FlutterTts(),
-        _platformSupported = platformSupported ?? _defaultPlatformSupported(),
-        _ref = ref;
+        _platformSupported = platformSupported ?? _defaultPlatformSupported();
 
   final SpeechToText _speech;
   final FlutterTts _tts;
   final bool _platformSupported;
-  final Ref? _ref;
+
+  /// Riverpod handle used to push state into [voiceStateProvider]. Stored as
+  /// a public field so subclasses (test fakes, future remote-backend swap)
+  /// can replace behavior without losing the state-publishing path.
+  final Ref? ref;
 
   bool _sttInitTried = false;
   bool _sttInitOk = false;
@@ -158,15 +161,16 @@ class VoiceService {
 
     _setState(const VoiceListening(partialText: ''));
     await _speech.listen(
+      // Tuned for one-shot questions, not long-running dictation. Pause is
+      // generous because fairgoers often hesitate mid-question.
       listenOptions: SpeechListenOptions(
         partialResults: true,
         cancelOnError: true,
         listenMode: ListenMode.dictation,
+        listenFor: const Duration(seconds: 10),
+        pauseFor: const Duration(seconds: 2),
+        localeId: 'en_US',
       ),
-      // Tuned for one-shot questions, not long-running dictation.
-      listenFor: const Duration(seconds: 10),
-      pauseFor: const Duration(seconds: 2),
-      localeId: 'en_US',
       onResult: (SpeechRecognitionResult r) {
         final text = r.recognizedWords;
         final isFinal = r.finalResult;
@@ -236,13 +240,13 @@ class VoiceService {
   // ---------------------------------------------------------------------------
 
   void _setState(VoiceState s) {
-    final r = _ref;
+    final r = ref;
     if (r == null) return;
     r.read(voiceStateProvider.notifier).set(s);
   }
 
   void _ifInState<T extends VoiceState>(void Function(T s) f) {
-    final r = _ref;
+    final r = ref;
     if (r == null) return;
     final cur = r.read(voiceStateProvider);
     if (cur is T) f(cur);
