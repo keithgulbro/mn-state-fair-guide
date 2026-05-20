@@ -1,0 +1,104 @@
+import 'package:latlong2/latlong.dart';
+
+import 'lat_lng_point.dart';
+
+/// A scheduled event: a concert, parade, animal judging, contest, demo,
+/// or "special day" (Seniors Day, Military Appreciation Day, etc).
+class FairEvent {
+  const FairEvent({
+    required this.id,
+    required this.name,
+    required this.category,
+    required this.start,
+    required this.end,
+    required this.description,
+    this.buildingId,
+    this.location,
+    this.locationDescription,
+    this.ticketed = false,
+    this.ticketUrl,
+    this.priceRange,
+    this.imageUrl,
+    this.tags = const [],
+  });
+
+  final String id;
+  final String name;
+
+  /// `concert` | `parade` | `competition` | `judging` | `demo` | `contest`
+  /// | `special_day` | `kids` | `food` | `livestock` | `agriculture`
+  final String category;
+  final DateTime start;
+  final DateTime end;
+  final String description;
+  final String? buildingId;
+  final LatLng? location;
+  final String? locationDescription;
+  final bool ticketed;
+  final String? ticketUrl;
+  final String? priceRange;
+  final String? imageUrl;
+  final List<String> tags;
+
+  Duration get duration => end.difference(start);
+  bool occursOn(DateTime day) {
+    final dayStart = DateTime(day.year, day.month, day.day);
+    final dayEnd = dayStart.add(const Duration(days: 1));
+    return start.isBefore(dayEnd) && end.isAfter(dayStart);
+  }
+
+  bool isLiveAt(DateTime when) =>
+      !when.isBefore(start) && when.isBefore(end);
+
+  factory FairEvent.fromJson(Map<String, dynamic> j) {
+    final start = _parseDateTime(j, 'start', 'start_time');
+    final end = _parseDateTime(j, 'end', 'end_time', fallback: start);
+    final tickStr = (j['free_or_ticketed'] as String?)?.toLowerCase();
+    return FairEvent(
+      id: j['id'] as String,
+      name: j['name'] as String,
+      category: (j['category'] as String?) ?? 'other',
+      start: start,
+      end: end,
+      description: (j['description'] as String?) ?? '',
+      buildingId: (j['building_id'] ?? j['location_building_id']) as String?,
+      location: latLngFromJson(j['location']),
+      locationDescription: j['location_description'] as String?,
+      ticketed: (j['ticketed'] as bool?) ??
+          (tickStr == 'ticketed' || tickStr == 'paid'),
+      ticketUrl: j['ticket_url'] as String?,
+      priceRange: j['ticket_price_range'] as String?,
+      imageUrl: j['image_url'] as String?,
+      tags: (j['tags'] as List?)?.cast<String>() ?? const [],
+    );
+  }
+
+  /// Parses either a full ISO `start`/`end` value or, falling back, the
+  /// `date` + `start_time`/`end_time` (HH:mm) pair used by the scraper.
+  static DateTime _parseDateTime(
+    Map<String, dynamic> j,
+    String isoKey,
+    String timeKey, {
+    DateTime? fallback,
+  }) {
+    final iso = j[isoKey];
+    if (iso is String && iso.contains('T')) {
+      return DateTime.parse(iso).toLocal();
+    }
+    final dateStr = j['date'] as String?;
+    final timeStr = j[timeKey] as String?;
+    if (dateStr != null && timeStr != null) {
+      // Normalise time to HH:mm:ss for DateTime.parse.
+      final t = timeStr.length == 5 ? '$timeStr:00' : timeStr;
+      try {
+        return DateTime.parse('${dateStr}T$t');
+      } catch (_) {}
+    }
+    if (dateStr != null) {
+      try {
+        return DateTime.parse(dateStr);
+      } catch (_) {}
+    }
+    return fallback ?? DateTime(2026, 8, 27, 9);
+  }
+}

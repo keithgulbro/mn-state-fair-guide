@@ -1,0 +1,180 @@
+{
+  "_meta": {
+    "source_urls": [
+      "https://www.mnstatefair.org/animals/",
+      "https://www.mnstatefair.org/animals/cattle/",
+      "https://www.mnstatefair.org/location/cattle-barn/"
+    ],
+    "scrape_date": "2026-05-20",
+    "notes": "Judging dates are approximated from the 2025 competition pattern (4-H first four days, open class middle, FFA/open final four). Official 2026 competition books are usually released in July."
+  },
+  "exhibits": [
+    {
+      "id": "cattle",
+      "animal_type": "cattle",
+      "building_id": "cattle-barn",
+      "description": "See over 1,000 dairy and beef cattle up close. Watch judging happen daily in the Coliseum.",
+      "breeds": ["Angus", "Charolais", "Hereford", "Limousin", "Simmental", "Ayrshire", "Brown Swiss", "Guernsey", "Holstein", "Jersey", "Milking Shorthorn"],
+      "judging_schedule": [
+        {"event": "4-H Beef & Dairy Cattle Show", "dates": ["2026-08-27", "2026-08-28", "2026-08-29", "2026-08-30"]},
+        {"event": "Open Class Dairy Cattle", "dates": ["2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03"]},
+        {"event": "FFA Beef & Dairy / Open Class Beef", "dates": ["2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07"]}
+      ],
+      "fun_facts": [
+        "A dairy cow produces about 8 gallons of milk a day - that's 128 cups!",
+        "The Cattle Barn was built in 1920 and is HUGE: 117,450 square feet.",
+        "Some show cattle weigh over 2,000 pounds.",
+        "Holsteins are the black-and-white cows you see most often. They're top milk producers!"
+      ]
+    },
+    {
+      "id": "horses",
+      "animal_type": "horse",
+      "building_id": "horse-barn",
+      "description": "See draft horses, show horses, and miniature horses. Don't miss the Aisle of Breeds with 25+ horse breeds.",
+      "breeds": ["Clydesdale", "Belgian", "Percheron", "Quarter Horse", "Arabian", "Morgan", "Thoroughbred", "Miniature"],
+      "judging_schedule": [
+        {"event": "Horse Shows in the Coliseum", "dates": ["2026-08-27", "2026-08-28", "2026-08-29", "2026-08-30", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07"]}
+      ],
+      "fun_facts": [
+        "Draft horses can weigh over 2,000 pounds.",
+        "The Horse Barn was built in 1937 by the WPA.",
+        "EquiMania! is a hands-on horse education exhibit inside the Horse Barn.",
+        "Dan Patch, the avenue's namesake, was a world-famous Minnesota harness racer in the early 1900s."
+      ]
+    },
+    {
+      "id": "sheep",
+      "animal_type": "sheep",
+      "building_id": "sheep-poultry-barn",
+      "description": "Tons of fluffy sheep being shown and shorn. Wool demos too!",
+      "breeds": ["Suffolk", "Hampshire", "Dorset", "Romney", "Shetland", "Merino"],
+      "judging_schedule": [
+        {"event": "4-H Sheep Show", "dates": ["2026-08-28", "2026-08-29"]},
+        {"event": "Open Class Sheep Show", "dates": ["2026-09-04", "2026-09-05"]}
+      ],
+      "fun_facts": [
+        "Sheep can recognize up to 50 different faces.",
+        "It takes about 8 pounds of wool to make a sweater.",
+        "Watch live sheep shearing demos for a chance to see how wool is harvested."
+      ]
+    },
+    {
+      "id": "swine",
+      "animal_type": "swine",
+      "building_id": "christensen-pavilion",
+      "description": "Pigs of every size, including the famous Largest Boar on the fairgrounds - sometimes 1,000+ pounds!",
+      "breeds": ["Yorkshire", "Duroc", "Hampshire", "Berkshire", "Chester White", "Poland China"],
+      "judging_schedule": [
+        {"event": "4-H Swine Show", "dates": ["2026-08-29", "2026-08-30"]},
+        {"event": "Open Class Swine Show", "dates": ["2026-09-05", "2026-09-06"]}
+      ],
+      "fun_facts": [
+        "Pigs are smarter than dogs!",
+        "The Largest Boar contest is a fair tradition - winners have weighed over 1,200 pounds.",
+        "Despite the stereotype, pigs are clean animals - they only roll in mud to cool down."
+      ]
+    },
+    {
+      "id": "poultry",
+      "animal_type": "poultry",
+      "building_id": "sheep-poultry-barn",
+      "description": "Chickens, turkeys, ducks, geese, and pheasants. Some breeds look like they're from another planet!",
+      "breeds": ["Plymouth Rock", "Rhode Island Red", "Leghorn", "Silkie", "Polish", "Cochin", "Wyandotte"],
+      "judging_schedule": [
+        {"event": "4-H Poultry Show", "dates": ["2026-08-28"]},
+        {"event": "Open Class Poultry Show", "dates": ["2026-09-04"]}
+      ],
+      "fun_facts": [
+        "Chickens can recognize over 100 faces (people and other chickens!).",
+        "Silkie chickens have fluffy feathers that feel like fur.",
+        "Some breeds lay blue, green, or even pink eggs."
+      ]
+    },
+    {
+      "id": "rabbits",
+      "animal_type": "rabbit",
+      "building_id": "sheep-poultry-barn",
+      "description": "Tons of adorable rabbits in every color and size - from tiny dwarfs to giant Flemish Giants.",
+      "breeds": ["Holland Lop", "Mini Rex", "Netherland Dwarf", "Flemish Giant", "Angora", "Lionhead"],
+      "judging_schedule": [
+        {"event": "4-H Rabbit Show", "dates": ["2026-08-27", "2026-08-28", "2026-08-29", "2026-08-30"]},
+        {"event": "Open Class & FFA Rabbit Show", "dates": ["2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07"]}
+      ],
+      "fun_facts": [
+        "Flemish Giant rabbits can weigh over 20 pounds!",
+        "A rabbit's teeth never stop growing.",
+        "Angora rabbits produce wool that's softer than cashmere."
+      ]
+    },
+    {
+      "id": "goats",
+      "animal_type": "goat",
+      "building_id": "sheep-poultry-barn",
+      "description": "Dairy goats, meat goats, and pygmy goats. Watch the goat milking demos!",
+      "breeds": ["Boer", "Nubian", "Alpine", "LaMancha", "Pygmy", "Nigerian Dwarf"],
+      "judging_schedule": [
+        {"event": "4-H Dairy Goat Show", "dates": ["2026-08-29"]},
+        {"event": "Open Class Goat Show", "dates": ["2026-09-05"]}
+      ],
+      "fun_facts": [
+        "Goats have rectangular pupils that let them see almost 360 degrees.",
+        "Baby goats are called kids and can jump within minutes of being born.",
+        "LaMancha goats have tiny ears - it looks like they have no ears at all!"
+      ]
+    },
+    {
+      "id": "llamas-alpacas",
+      "animal_type": "llama",
+      "building_id": "horse-barn",
+      "description": "Llamas and alpacas in the Horse Barn and Compeer Arena. Don't miss the 4-H Llama Costume Contest!",
+      "breeds": ["Llama", "Suri Alpaca", "Huacaya Alpaca"],
+      "judging_schedule": [
+        {"event": "Llama & Alpaca Show", "dates": ["2026-09-02", "2026-09-03"]},
+        {"event": "4-H Llama Costume Contest", "dates": ["2026-09-02"], "time": "18:00"}
+      ],
+      "fun_facts": [
+        "Llamas and alpacas are cousins - llamas are bigger and used for packing; alpacas are smaller and prized for fiber.",
+        "They hum to communicate!",
+        "Yes, llamas spit - but usually only at each other."
+      ]
+    },
+    {
+      "id": "miracle-of-birth",
+      "animal_type": "newborn",
+      "building_id": "miracle-of-birth-center",
+      "description": "The most magical building on the fairgrounds! Watch calves, lambs, goats, and piglets being born in real time, all 12 days of the fair.",
+      "judging_schedule": [],
+      "fun_facts": [
+        "Hundreds of babies are born here every fair.",
+        "Staffed by FFA students and veterinary volunteers.",
+        "The window into the birthing pens is always packed - get there early for a good view.",
+        "If you're really lucky, you might see a birth - they happen all day and night."
+      ]
+    },
+    {
+      "id": "pets",
+      "animal_type": "pets",
+      "building_id": "pet-pavilions",
+      "description": "Dog shows, cat shows, and other small pet competitions all 12 days.",
+      "judging_schedule": [
+        {"event": "Dog Shows", "dates": ["2026-08-27", "2026-08-28", "2026-08-29", "2026-08-30", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07"]}
+      ],
+      "fun_facts": [
+        "See agility courses, dog dancing, and herding demos.",
+        "Birds of prey shows happen here too."
+      ]
+    },
+    {
+      "id": "aisle-of-breeds",
+      "animal_type": "horse-breeds",
+      "building_id": "horse-barn",
+      "description": "A walk-through inside the Horse Barn featuring more than 25 different horse breeds with educational signs.",
+      "judging_schedule": [],
+      "fun_facts": [
+        "From tiny miniature horses to giant draft horses.",
+        "Free to visit. Educational signs let you read about each breed."
+      ]
+    }
+  ]
+}

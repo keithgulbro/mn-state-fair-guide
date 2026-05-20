@@ -1,0 +1,181 @@
+{
+  "_meta": {
+    "source_urls": [
+      "https://www.mnstatefair.org/guides/accessibility/locations",
+      "https://www.mnstatefair.org/get-here/",
+      "https://www.mnstatefair.org/get-here/free-park-and-ride"
+    ],
+    "scrape_date": "2026-05-20",
+    "notes": "Specific 2026 park-and-ride locations not yet published on official site as of scrape date. 33 lots service the fair via free buses. Coordinates approximated from published street addresses on the fair's grid system."
+  },
+  "gates": [
+    {
+      "id": "north-end-gate-2",
+      "name": "North End Gate #2",
+      "address": "1807 Hoyt Ave",
+      "latitude": 44.9810,
+      "longitude": -93.1720,
+      "type": "entry",
+      "accessible": true,
+      "description": "North gate near the residential neighborhoods on Hoyt Avenue. Bus drop-off for some routes."
+    },
+    {
+      "id": "gate-5",
+      "name": "Gate #5 (Snelling Ave Main Entrance)",
+      "address": "1265 Snelling Ave. N.",
+      "latitude": 44.9787,
+      "longitude": -93.1660,
+      "type": "entry",
+      "accessible": true,
+      "description": "Main entry off Snelling Avenue. Most parking is nearby."
+    },
+    {
+      "id": "gate-7",
+      "name": "Gate #7",
+      "address": "1659 Como Ave",
+      "latitude": 44.9770,
+      "longitude": -93.1700,
+      "type": "entry",
+      "accessible": true,
+      "description": "Como Avenue entrance on the south side of the fairgrounds."
+    },
+    {
+      "id": "loop-gate-9",
+      "name": "Loop Gate #9",
+      "address": "1741 Como Ave",
+      "latitude": 44.9770,
+      "longitude": -93.1710,
+      "type": "entry",
+      "accessible": true,
+      "description": "Como Avenue entrance with bus loop access."
+    },
+    {
+      "id": "gate-16-transit-hub",
+      "name": "Gate #16 Transit Hub (Park & Ride Express)",
+      "address": "1710 Randall Ave",
+      "latitude": 44.9802,
+      "longitude": -93.1707,
+      "type": "transit",
+      "accessible": true,
+      "description": "Main transit hub where free Park & Ride buses, express buses, and Metro Transit buses drop off and pick up fairgoers."
+    },
+    {
+      "id": "uber-lyft-lot",
+      "name": "Uber & Lyft Lot",
+      "address": "1660 Como Ave",
+      "latitude": 44.9770,
+      "longitude": -93.1697,
+      "type": "rideshare",
+      "accessible": true,
+      "description": "Designated drop-off and pick-up area for Uber, Lyft, and taxis off Como Avenue."
+    },
+    {
+      "id": "west-end-gate",
+      "name": "West End Gate (Streetcar Arch)",
+      "latitude": 44.9794,
+      "longitude": -93.1740,
+      "type": "entry",
+      "accessible": true,
+      "description": "West entrance with the ornamental 1934 Streetcar Arch. Great photo spot."
+    }
+  ],
+  "parking": {
+    "on_site_lots": [
+      {
+        "id": "lot-snelling-main",
+        "name": "Snelling Ave Main Lot",
+        "latitude": 44.9787,
+        "longitude": -93.1660,
+        "cost_per_day": 20.00,
+        "accessible_spots": true,
+        "ev_charging": false,
+        "description": "Largest on-site lot. Fills up early on weekends - get here before 9 AM."
+      },
+      {
+        "id": "lot-como-south",
+        "name": "Como Ave South Lots",
+        "latitude": 44.9770,
+        "longitude": -93.1700,
+        "cost_per_day": 20.00,
+        "accessible_spots": true,
+        "description": "South-side lots along Como Avenue."
+      },
+      {
+        "id": "lot-larpenteur-north",
+        "name": "Larpenteur Ave North Lots",
+        "latitude": 44.9820,
+        "longitude": -93.1697,
+        "cost_per_day": 20.00,
+        "accessible_spots": true,
+        "description": "North-side lots along Larpenteur Avenue."
+      },
+      {
+        "id": "lot-machinery-hill",
+        "name": "Machinery Hill Lot",
+        "latitude": 44.9815,
+        "longitude": -93.1725,
+        "cost_per_day": 20.00,
+        "accessible_spots": true,
+        "description": "Northwest lot near Machinery Hill."
+      }
+    ],
+    "accessible_parking": {
+      "available": true,
+      "cost": "Same as standard parking",
+      "locations_url": "https://www.mnstatefair.org/guides/accessibility/parking",
+      "note": "Designated ADA parking is available at most on-site lots. State-issued disability placard or plate required."
+    },
+    "motorcycle_lot": {
+      "location": "Como Avenue near International Institute",
+      "cost": "Fee charged",
+      "latitude": 44.9772,
+      "longitude": -93.1680
+    },
+    "bike_corrals": [
+      {"id": "bike-corral-1", "name": "North Bike Corral", "latitude": 44.9810, "longitude": -93.1720, "cost": 0},
+      {"id": "bike-corral-2", "name": "East Bike Corral (near Gate 5)", "latitude": 44.9787, "longitude": -93.1670, "cost": 0},
+      {"id": "bike-corral-3", "name": "South Bike Corral", "latitude": 44.9770, "longitude": -93.1700, "cost": 0}
+    ]
+  },
+  "park_and_ride": {
+    "cost": 0,
+    "bus_fare": 0,
+    "first_bus_to_fair": "08:00",
+    "last_bus_to_fair_regular": "20:00",
+    "last_bus_to_fair_labor_day": "18:00",
+    "last_bus_from_fair_regular": "23:30",
+    "last_bus_from_fair_labor_day": "21:30",
+    "drop_off_location_id": "gate-16-transit-hub",
+    "total_locations": 33,
+    "url": "https://www.mnstatefair.org/get-here/free-park-and-ride",
+    "sample_lots": [
+      {"name": "Rosedale Center", "city": "Roseville", "approximate_latitude": 45.0089, "approximate_longitude": -93.1716},
+      {"name": "I-35W & County Rd C Park & Ride", "city": "Roseville", "approximate_latitude": 45.0211, "approximate_longitude": -93.1755},
+      {"name": "Har Mar Mall", "city": "Roseville", "approximate_latitude": 45.0011, "approximate_longitude": -93.1572},
+      {"name": "University of Minnesota Lot W", "city": "Minneapolis", "approximate_latitude": 44.9777, "approximate_longitude": -93.2317},
+      {"name": "Sun Ray Shopping Center", "city": "St. Paul", "approximate_latitude": 44.9356, "approximate_longitude": -93.0233},
+      {"name": "Maplewood Mall", "city": "Maplewood", "approximate_latitude": 45.0356, "approximate_longitude": -92.9994},
+      {"name": "Apache Plaza", "city": "St. Anthony", "approximate_latitude": 45.0269, "approximate_longitude": -93.2156},
+      {"name": "Cottage Grove Park & Ride", "city": "Cottage Grove", "approximate_latitude": 44.8278, "approximate_longitude": -92.9436},
+      {"name": "Eagan Park & Ride", "city": "Eagan", "approximate_latitude": 44.8041, "approximate_longitude": -93.1668},
+      {"name": "Burnsville Heart of the City Park & Ride", "city": "Burnsville", "approximate_latitude": 44.7611, "approximate_longitude": -93.2779}
+    ],
+    "note": "Sample lots only - the fair operates approximately 33 lots across the Twin Cities metro. Full lot list and live status is available at the URL listed."
+  },
+  "transit_options": {
+    "metro_transit": {
+      "name": "Metro Transit Express Bus",
+      "cost": "Standard transit fare",
+      "drop_off_location_id": "gate-16-transit-hub",
+      "url": "https://www.metrotransit.org/state-fair"
+    },
+    "uber_lyft": {
+      "drop_off_location_id": "uber-lyft-lot",
+      "note": "Use the designated rideshare lot on Como Ave for fastest pickup."
+    },
+    "taxi": {
+      "drop_off_location_id": "uber-lyft-lot",
+      "note": "Same lot as rideshare."
+    }
+  }
+}

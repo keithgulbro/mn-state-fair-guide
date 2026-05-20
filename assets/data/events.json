@@ -1,0 +1,458 @@
+{
+  "_meta": {
+    "source_urls": [
+      "https://www.mnstatefair.org/grandstand/",
+      "https://www.mprnews.org/story/2025/11/17/minnesota-state-fair-2026-grandstand-stage-show-lineup",
+      "https://www.mnstatefair.org/guides/fair-days",
+      "https://www.mnstatefair.org/get-involved/parade/",
+      "https://www.mnstatefair.org/animals/cattle/"
+    ],
+    "scrape_date": "2026-05-20",
+    "notes": "Grandstand 2026 concert lineup announced Nov 17, 2025. Daily events schedule patterned on 2025 (the 2026 schedule was not yet published as of scrape date — official site says 'has not yet been updated for 2026'). Animal judging dates approximated from the 2025 schedule with date shift; verify against official competition books closer to fair time."
+  },
+  "events": [
+    {
+      "id": "concert-bonnie-raitt",
+      "name": "Bonnie Raitt: Live 2026",
+      "category": "concert",
+      "date": "2026-08-27",
+      "start_time": "19:00",
+      "end_time": "22:30",
+      "location_building_id": "grandstand",
+      "description": "Bonnie Raitt brings her bluesy slide guitar and Grammy-winning vocals to open the 2026 Grandstand season. Special guest: Jon Cleary & The Absolute Monster Gentlemen.",
+      "free_or_ticketed": "ticketed",
+      "ticket_price_range": "$46 - $99.25",
+      "ticket_url": "https://www.etix.com/ticket/p/mnstatefair-bonnie-raitt"
+    },
+    {
+      "id": "concert-weird-al",
+      "name": "\"Weird Al\" Yankovic: Bigger & Weirder 2026 Tour",
+      "category": "concert",
+      "date": "2026-08-28",
+      "start_time": "19:00",
+      "end_time": "22:30",
+      "location_building_id": "grandstand",
+      "description": "Parody-music legend Weird Al brings his Bigger & Weirder Tour to the Grandstand. Special guest: Puddles Pity Party.",
+      "free_or_ticketed": "ticketed",
+      "ticket_price_range": "$54 - $89.25"
+    },
+    {
+      "id": "concert-jimmy-jam-terry-lewis",
+      "name": "Jimmy Jam & Terry Lewis Homecoming: A Celebration of the Minneapolis Sound",
+      "category": "concert",
+      "date": "2026-08-29",
+      "start_time": "19:00",
+      "end_time": "22:30",
+      "location_building_id": "grandstand",
+      "description": "Minneapolis-born hitmakers Jimmy Jam & Terry Lewis come home for a Minneapolis Sound celebration with special guests.",
+      "free_or_ticketed": "ticketed",
+      "ticket_price_range": "$64 - $98.75"
+    },
+    {
+      "id": "concert-sierra-ferrell",
+      "name": "Sierra Ferrell: Heavy Petal Tour (Music On-A-Stick)",
+      "category": "concert",
+      "date": "2026-08-30",
+      "start_time": "19:00",
+      "end_time": "22:30",
+      "location_building_id": "grandstand",
+      "description": "Americana favorite Sierra Ferrell headlines The Current's Music On-A-Stick Show.",
+      "free_or_ticketed": "ticketed",
+      "ticket_price_range": "$46 - $99.25"
+    },
+    {
+      "id": "concert-tommy-james",
+      "name": "Tommy James & The Shondells / Herman's Hermits starring Peter Noone",
+      "category": "concert",
+      "date": "2026-08-31",
+      "start_time": "19:00",
+      "end_time": "22:30",
+      "location_building_id": "grandstand",
+      "description": "Classic '60s hitmakers Tommy James & The Shondells co-headline with Herman's Hermits starring Peter Noone.",
+      "free_or_ticketed": "ticketed",
+      "ticket_price_range": "$33 - $53.75"
+    },
+    {
+      "id": "concert-rod-stewart",
+      "name": "Rod Stewart with Richard Marx",
+      "category": "concert",
+      "date": "2026-09-01",
+      "start_time": "19:00",
+      "end_time": "22:30",
+      "location_building_id": "grandstand",
+      "description": "Rock legend Rod Stewart performs his hits with special guest Richard Marx.",
+      "free_or_ticketed": "ticketed",
+      "ticket_price_range": "$86 - $184.75"
+    },
+    {
+      "id": "concert-ajr",
+      "name": "AJR with Quinn XCII and Avery Cochrane",
+      "category": "concert",
+      "date": "2026-09-02",
+      "start_time": "19:00",
+      "end_time": "22:30",
+      "location_building_id": "grandstand",
+      "description": "Pop trio AJR brings their cinematic indie pop show with special guests Quinn XCII and Avery Cochrane.",
+      "free_or_ticketed": "ticketed",
+      "ticket_price_range": "$49.50 - $105.75"
+    },
+    {
+      "id": "concert-brad-paisley",
+      "name": "Brad Paisley with Avery Anna",
+      "category": "concert",
+      "date": "2026-09-03",
+      "start_time": "19:00",
+      "end_time": "22:30",
+      "location_building_id": "grandstand",
+      "description": "Country star Brad Paisley headlines with special guest Avery Anna. Pit tickets available.",
+      "free_or_ticketed": "ticketed",
+      "ticket_price_range": "$52 - $113.75"
+    },
+    {
+      "id": "concert-hardy",
+      "name": "HARDY with McCoy Moore",
+      "category": "concert",
+      "date": "2026-09-04",
+      "start_time": "19:00",
+      "end_time": "22:30",
+      "location_building_id": "grandstand",
+      "description": "Country-rock star HARDY brings his hard-edged sound to the Grandstand with special guest McCoy Moore.",
+      "free_or_ticketed": "ticketed",
+      "ticket_price_range": "$62 - $133.75"
+    },
+    {
+      "id": "concert-tlc-salt-n-pepa",
+      "name": "TLC and Salt-N-Pepa with En Vogue: IT'S ICONIC",
+      "category": "concert",
+      "date": "2026-09-05",
+      "start_time": "19:00",
+      "end_time": "22:30",
+      "location_building_id": "grandstand",
+      "description": "Three legendary R&B and hip-hop acts on one stage: TLC, Salt-N-Pepa, and En Vogue. IT'S ICONIC.",
+      "free_or_ticketed": "ticketed",
+      "ticket_price_range": "$59 - $127.75"
+    },
+    {
+      "id": "amateur-talent-finals",
+      "name": "Minnesota State Fair Amateur Talent Contest Finals",
+      "category": "competition",
+      "date": "2026-09-06",
+      "start_time": "19:30",
+      "end_time": "22:00",
+      "location_building_id": "grandstand",
+      "description": "The grand finale of Minnesota's biggest amateur talent contest. Free admission to the Grandstand!",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "opening-day",
+      "name": "Opening Day",
+      "category": "special_day",
+      "date": "2026-08-27",
+      "start_time": "07:00",
+      "end_time": "23:00",
+      "description": "The first day of the 2026 Great Minnesota Get-Together! Discount admission promotion available.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "seniors-day-1",
+      "name": "Seniors Day",
+      "category": "special_day",
+      "date": "2026-08-31",
+      "start_time": "07:00",
+      "end_time": "23:00",
+      "description": "Discounted gate admission for ages 65+ ($15 vs $18 regular). Special programming at the Ramberg Center.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "military-appreciation-day",
+      "name": "Military Appreciation Day",
+      "category": "special_day",
+      "date": "2026-09-01",
+      "start_time": "07:00",
+      "end_time": "23:00",
+      "description": "$15 discounted gate admission for active and retired military and veterans and their spouses. Special ceremony at Dan Patch Park.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "kids-day-1",
+      "name": "Kids Day",
+      "category": "special_day",
+      "date": "2026-09-02",
+      "start_time": "07:00",
+      "end_time": "23:00",
+      "description": "Discounted gate admission for ages 5-12 ($15 vs $18 regular). Special activities for kids at multiple stages.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "seniors-day-2",
+      "name": "Seniors Day (2nd)",
+      "category": "special_day",
+      "date": "2026-09-03",
+      "start_time": "07:00",
+      "end_time": "23:00",
+      "description": "Second Seniors Day. Discounted gate admission for ages 65+.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "labor-day-kids-day",
+      "name": "Labor Day / Kids Day",
+      "category": "special_day",
+      "date": "2026-09-07",
+      "start_time": "07:00",
+      "end_time": "21:00",
+      "description": "Final day of the fair! Shorter hours (closes 9 PM). Discounted gate admission for kids 5-12.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-08-27",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-08-27",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily 14-block parade with marching bands, floats, animals, royalty, and specialty units. Starts near the Haunted House, goes north on Cosgrove, west on Randall, south on Underwood.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-08-28",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-08-28",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily parade through the fairgrounds. Different marching bands each day.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-08-29",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-08-29",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily parade with bands, floats, and royalty.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-08-30",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-08-30",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily parade through the fairgrounds.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-08-31",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-08-31",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily parade through the fairgrounds.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-09-01",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-09-01",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily parade with marching bands.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-09-02",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-09-02",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily parade with marching bands.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-09-03",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-09-03",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily parade.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-09-04",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-09-04",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily parade.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-09-05",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-09-05",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily parade.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-09-06",
+      "name": "Daily Parade",
+      "category": "parade",
+      "date": "2026-09-06",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "Daily parade.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "daily-parade-09-07",
+      "name": "Final Daily Parade (Labor Day)",
+      "category": "parade",
+      "date": "2026-09-07",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "The last parade of the 2026 fair.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "marching-band-competition",
+      "name": "Marching Band Competition",
+      "category": "competition",
+      "date": "2026-08-27",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "description": "High school marching bands from across Minnesota compete throughout the 12-day fair via the daily parade route. Winners announced at end of fair.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "princess-kay-butter",
+      "name": "Princess Kay of the Milky Way Butter Sculpting",
+      "category": "demo",
+      "date": "2026-08-27",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch Princess Kay and her court get carved out of 90-pound blocks of butter in the rotating refrigerated display case at the Dairy Building.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "4h-beef-cattle-show",
+      "name": "4-H Beef Cattle Show",
+      "category": "competition",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "16:00",
+      "location_building_id": "cattle-barn",
+      "description": "First days of the fair feature 4-H youth showing beef cattle. Ribbons awarded.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "4h-dairy-cattle-show",
+      "name": "4-H Dairy Cattle Show",
+      "category": "competition",
+      "date": "2026-08-28",
+      "start_time": "09:00",
+      "end_time": "16:00",
+      "location_building_id": "cattle-barn",
+      "description": "4-H dairy cattle judging. See young Minnesotans show off their hard-working dairy cows.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "open-class-dairy",
+      "name": "Open Class Dairy Cattle Show",
+      "category": "competition",
+      "date": "2026-08-31",
+      "start_time": "09:00",
+      "end_time": "16:00",
+      "location_building_id": "cattle-barn",
+      "description": "Middle days of the fair: open-class adult dairy cattle competitions. Holsteins, Jerseys, Guernseys, Brown Swiss, and more.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "ffa-beef-cattle",
+      "name": "FFA Beef Cattle & Open Class Beef Show",
+      "category": "competition",
+      "date": "2026-09-04",
+      "start_time": "09:00",
+      "end_time": "16:00",
+      "location_building_id": "cattle-barn",
+      "description": "Final days of the fair: FFA youth and open class beef cattle competitions.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "llama-costume-contest",
+      "name": "4-H Llama Costume Contest",
+      "category": "competition",
+      "date": "2026-09-02",
+      "start_time": "18:00",
+      "end_time": "20:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Adorable contest where 4-H kids dress up their llamas in costumes. Crowd favorite!",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "horse-show-daily",
+      "name": "Horse Shows in the Coliseum",
+      "category": "competition",
+      "date": "2026-08-27",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Horse shows throughout the fair: hunters, jumpers, draft horses, and more. Schedule varies by day.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "amateur-talent-prelims",
+      "name": "Amateur Talent Contest Preliminaries",
+      "category": "competition",
+      "date": "2026-08-27",
+      "start_time": "11:00",
+      "end_time": "16:00",
+      "location_building_id": "leinie-lodge-bandshell",
+      "description": "Daily preliminary rounds of Minnesota's biggest amateur talent contest at the bandshell.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "crop-art-judging",
+      "name": "Crop Art Display & Awards",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "location_building_id": "agriculture-horticulture-building",
+      "description": "View Minnesota's famous crop art - portraits and pictures made entirely out of seeds and grains. Awards announced on opening weekend.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "fine-arts-opening",
+      "name": "Fine Arts Exhibition",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "location_building_id": "fine-arts-center",
+      "description": "Minnesota's largest juried art show with paintings, sculpture, photography, and digital art.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "kickoff-to-summer",
+      "name": "Kickoff to Summer at the Fair",
+      "category": "special_event",
+      "date": "2026-05-21",
+      "start_time": "11:00",
+      "end_time": "19:00",
+      "description": "4-day preview event with 40+ food vendors, rides, and live music. Runs May 21-24, 2026.",
+      "free_or_ticketed": "ticketed",
+      "ticket_url": "https://www.etix.com/ticket/p/67155318/"
+    }
+  ]
+}
