@@ -347,10 +347,10 @@ class _NewFoodsCarousel extends StatelessWidget {
           return SizedBox(
             width: 240,
             child: FairCard.tappable(
-              onTap: () {},
+              onTap: () => context.go('/directory'),
               categoryColor: f.color,
               semanticLabel:
-                  '${f.name} from ${f.vendor}, ${f.price}${f.onAStick ? ', on a stick' : ''}',
+                  '${f.name} from ${f.vendor}, ${f.price}${f.onAStick ? ', on a stick' : ''}. Tap to browse new foods.',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -474,7 +474,7 @@ class _EventsList extends StatelessWidget {
           final color =
               FairColors.category[e.category] ?? FairColors.barnRed;
           return FairCard.tappable(
-            onTap: () {},
+            onTap: () => context.go('/today'),
             leadingIcon: e.icon,
             leadingIconColor: color,
             categoryColor: color,
