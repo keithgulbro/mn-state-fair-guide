@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/constants/fair_constants.dart';
 import '../../core/theme/fair_colors.dart';
 import '../../core/widgets/widgets.dart';
+import '../../data/models/event.dart';
+import '../../data/models/new_food.dart';
+import '../../data/models/vendor.dart';
+import '../../data/repositories/fair_repository.dart';
+import '../personas/persona.dart';
+import '../personas/persona_notifier.dart';
 
 /// The home screen — the first thing fairgoers see when they open the app.
 ///
@@ -287,226 +294,345 @@ class _QuickActionData {
 // New foods carousel
 // ---------------------------------------------------------------------------
 
-class _NewFoodsCarousel extends StatelessWidget {
+class _NewFoodsCarousel extends ConsumerWidget {
   const _NewFoodsCarousel();
 
-  static const _foods = <_NewFoodPreview>[
-    _NewFoodPreview(
-      name: 'Walleye Mac Bites',
-      vendor: 'Giggles\' Campfire Grill',
-      price: '\$9',
-      onAStick: false,
-      icon: Symbols.set_meal_rounded,
-      color: FairColors.lakeBlue,
-    ),
-    _NewFoodPreview(
-      name: 'Honey-Lavender Lemonade',
-      vendor: 'Minnesota Honey Producers',
-      price: '\$7',
-      onAStick: false,
-      icon: Symbols.local_drink_rounded,
-      color: FairColors.cornYellowDark,
-    ),
-    _NewFoodPreview(
-      name: 'Mini Donut Sundae',
-      vendor: 'Mini Donut Family',
-      price: '\$10',
-      onAStick: false,
-      icon: Symbols.icecream_rounded,
-      color: FairColors.midwayPink,
-    ),
-    _NewFoodPreview(
-      name: 'Bison Brat on a Stick',
-      vendor: 'Giggles\' Campfire Grill',
-      price: '\$11',
-      onAStick: true,
-      icon: Symbols.outdoor_grill_rounded,
-      color: FairColors.barnRed,
-    ),
-    _NewFoodPreview(
-      name: 'Sweet Corn Tamale',
-      vendor: 'Tejas Express',
-      price: '\$8',
-      onAStick: false,
-      icon: Symbols.local_pizza_rounded,
-      color: FairColors.pineGreen,
-    ),
-  ];
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final dataAsync = ref.watch(fairDataProvider);
+    final persona = ref.watch(personaProvider);
+
     return SizedBox(
-      height: 188,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        itemCount: _foods.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 12),
-        itemBuilder: (context, i) {
-          final f = _foods[i];
-          return SizedBox(
-            width: 240,
-            child: FairCard.tappable(
-              onTap: () => context.go('/directory'),
-              categoryColor: f.color,
-              semanticLabel:
-                  '${f.name} from ${f.vendor}, ${f.price}${f.onAStick ? ', on a stick' : ''}. Tap to browse new foods.',
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    height: 56,
-                    width: 56,
-                    decoration: BoxDecoration(
-                      color: f.color.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Icon(f.icon, size: 32, color: f.color),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    f.name,
-                    style: Theme.of(context).textTheme.titleMedium,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    f.vendor,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color:
-                              Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 4,
-                    children: [
-                      InfoPill(
-                        icon: Symbols.attach_money_rounded,
-                        label: f.price,
-                        color: FairColors.pineGreen,
-                      ),
-                      const InfoPill(
-                        icon: Symbols.new_releases_rounded,
-                        label: 'New 2026',
-                        color: FairColors.barnRed,
-                      ),
-                      if (f.onAStick)
-                        const InfoPill(
-                          icon: Symbols.kebab_dining_rounded,
-                          label: 'On a stick',
-                          color: FairColors.cornYellowDark,
-                        ),
-                    ],
-                  ),
-                ],
+      height: 200,
+      child: dataAsync.when(
+        loading: _skeleton,
+        error: (_, _) => _skeleton(),
+        data: (data) {
+          final foods = _selectFoods(data.newFoods, persona);
+          if (foods.isEmpty) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: EmptyState(
+                icon: Symbols.restaurant_menu_rounded,
+                title: 'Coming soon',
+                message:
+                    'The 2026 new-foods list lands later this summer. Check back.',
+                padding: EdgeInsets.zero,
               ),
-            ),
+            );
+          }
+          return ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            itemCount: foods.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
+            itemBuilder: (context, i) {
+              final f = foods[i];
+              final vendor = data.vendorById[f.vendorId];
+              return _NewFoodCard(food: f, vendor: vendor);
+            },
           );
         },
       ),
     );
   }
+
+  Widget _skeleton() => ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        itemCount: 4,
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
+        itemBuilder: (_, _) => const SizedBox(width: 240, child: SkeletonCard()),
+      );
+
+  /// Up to 8 new foods, with persona-driven biasing. Foodie sees everything;
+  /// family deprioritizes alcohol-tagged items; teen prefers on-a-stick +
+  /// sweet; livestock persona sees just a couple so the section stays brief.
+  static List<NewFood> _selectFoods(List<NewFood> all, Persona? persona) {
+    if (all.isEmpty) return const [];
+    Iterable<NewFood> ranked = all;
+    final tagsAvoid = <String>{};
+    final tagsBoost = <String>{};
+    var limit = 8;
+    switch (persona?.id) {
+      case 'family':
+        tagsAvoid.add('alcohol');
+        break;
+      case 'teen':
+        tagsBoost.addAll({'on_a_stick', 'sweet', 'new_2025', 'iconic'});
+        break;
+      case 'livestock':
+        limit = 4;
+        break;
+      case 'accessibility':
+        tagsAvoid.add('alcohol');
+        limit = 6;
+        break;
+      default:
+        break;
+    }
+    if (tagsAvoid.isNotEmpty) {
+      ranked = ranked.where(
+          (f) => !f.tags.any(tagsAvoid.contains));
+    }
+    final list = ranked.toList();
+    if (tagsBoost.isNotEmpty) {
+      list.sort((a, b) {
+        final aHit = a.tags.any(tagsBoost.contains) ? 1 : 0;
+        final bHit = b.tags.any(tagsBoost.contains) ? 1 : 0;
+        return bHit - aHit;
+      });
+    }
+    return list.take(limit).toList(growable: false);
+  }
 }
 
-class _NewFoodPreview {
-  const _NewFoodPreview({
-    required this.name,
-    required this.vendor,
-    required this.price,
-    required this.onAStick,
-    required this.icon,
-    required this.color,
-  });
-  final String name;
-  final String vendor;
-  final String price;
-  final bool onAStick;
-  final IconData icon;
-  final Color color;
+class _NewFoodCard extends StatelessWidget {
+  const _NewFoodCard({required this.food, required this.vendor});
+  final NewFood food;
+  final Vendor? vendor;
+
+  static const _icons = <String, IconData>{
+    'on_a_stick': Symbols.kebab_dining_rounded,
+    'sweet': Symbols.icecream_rounded,
+    'fried': Symbols.outdoor_grill_rounded,
+    'dairy': Symbols.local_drink_rounded,
+    'spicy': Symbols.local_fire_department_rounded,
+    'cheese': Symbols.local_pizza_rounded,
+  };
+
+  IconData get _icon {
+    for (final t in food.tags) {
+      if (_icons.containsKey(t)) return _icons[t]!;
+    }
+    return Symbols.restaurant_rounded;
+  }
+
+  Color get _color {
+    if (food.tags.contains('sweet')) return FairColors.midwayPink;
+    if (food.tags.contains('on_a_stick')) return FairColors.cornYellowDark;
+    if (food.tags.contains('cheese')) return FairColors.cornYellow;
+    if (food.tags.contains('dairy')) return FairColors.lakeBlue;
+    return FairColors.barnRed;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final vendorName = vendor?.name ?? 'See the menu';
+    return SizedBox(
+      width: 240,
+      child: FairCard.tappable(
+        onTap: () => context.go('/directory'),
+        categoryColor: _color,
+        semanticLabel:
+            '${food.name} from $vendorName${food.priceCents != null ? ', ${food.formattedPrice}' : ''}. Tap to browse new foods.',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              height: 52,
+              width: 52,
+              decoration: BoxDecoration(
+                color: _color.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(_icon, size: 28, color: _color),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              food.name,
+              style: theme.textTheme.titleMedium,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 2),
+            Text(
+              vendorName,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: scheme.onSurfaceVariant),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                if (food.priceCents != null)
+                  InfoPill(
+                    icon: Symbols.attach_money_rounded,
+                    label: food.formattedPrice,
+                    color: FairColors.pineGreen,
+                  ),
+                InfoPill(
+                  icon: Symbols.new_releases_rounded,
+                  label: 'New ${food.year}',
+                  color: FairColors.barnRed,
+                ),
+                if (food.tags.contains('on_a_stick'))
+                  const InfoPill(
+                    icon: Symbols.kebab_dining_rounded,
+                    label: 'On a stick',
+                    color: FairColors.cornYellowDark,
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------
 // Don't miss today / Coming up
 // ---------------------------------------------------------------------------
 
-class _EventsList extends StatelessWidget {
+class _EventsList extends ConsumerWidget {
   const _EventsList();
 
-  static const _events = <_EventPreview>[
-    _EventPreview(
-      title: 'Bonnie Raitt: Live 2026',
-      where: 'Grandstand',
-      when: 'Aug 27 · 7:00 PM',
-      category: 'concert',
-      icon: Symbols.music_note_rounded,
-    ),
-    _EventPreview(
-      title: 'Llama & Alpaca Costume Contest',
-      where: 'Compeer Arena',
-      when: 'Sep 1 · 1:00 PM',
-      category: 'livestock',
-      icon: Symbols.pets_rounded,
-    ),
-    _EventPreview(
-      title: 'CHS Miracle of Birth Center',
-      where: 'Lee & Rose Warner Coliseum',
-      when: 'Daily · 9 AM – 9 PM',
-      category: 'exhibit',
-      icon: Symbols.cruelty_free_rounded,
-    ),
-  ];
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final dataAsync = ref.watch(fairDataProvider);
+    final persona = ref.watch(personaProvider);
+    return dataAsync.when(
+      loading: () => const SliverPadding(
+        padding: EdgeInsets.symmetric(horizontal: 20),
+        sliver: SliverToBoxAdapter(
+          child: Column(
+            children: [
+              SkeletonListItem(),
+              SizedBox(height: 10),
+              SkeletonListItem(),
+            ],
+          ),
+        ),
+      ),
+      error: (_, _) => const SliverToBoxAdapter(child: SizedBox.shrink()),
+      data: (data) {
+        final events = _selectEvents(data, persona);
+        if (events.isEmpty) {
+          return SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            sliver: SliverToBoxAdapter(
+              child: EmptyState(
+                icon: Symbols.event_rounded,
+                title: 'No events to highlight yet',
+                message: 'Once the 2026 schedule fills in, picks land here.',
+                padding: EdgeInsets.zero,
+              ),
+            ),
+          );
+        }
+        return SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          sliver: SliverList.separated(
+            itemCount: events.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
+            itemBuilder: (context, i) {
+              final e = events[i];
+              final building = e.buildingId == null
+                  ? null
+                  : data.buildingById[e.buildingId];
+              return _EventRow(event: e, locationLabel: building?.name);
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  /// Selects up to 3 upcoming events to highlight on the home digest.
+  ///
+  /// Order:
+  ///   1. Anything happening today (during the fair).
+  ///   2. Soonest events in the future.
+  /// Persona biasing: pin one persona-aligned event to the top when
+  /// possible (e.g. livestock persona sees a judging event first).
+  static List<FairEvent> _selectEvents(FairData data, Persona? persona) {
+    final now = DateTime.now();
+    final upcoming = data.events.where((e) => !e.end.isBefore(now)).toList()
+      ..sort((a, b) => a.start.compareTo(b.start));
+    if (upcoming.isEmpty) return const [];
+
+    if (persona == null) return upcoming.take(3).toList(growable: false);
+
+    final featured = persona.featuredCategories.toSet();
+    final skip = persona.skipsByDefault.toSet();
+    final filtered =
+        upcoming.where((e) => !skip.contains(e.category)).toList();
+
+    // Promote one persona-aligned event to the top if we have one.
+    final headlineIdx =
+        filtered.indexWhere((e) => featured.contains(e.category));
+    if (headlineIdx > 0) {
+      final headline = filtered.removeAt(headlineIdx);
+      filtered.insert(0, headline);
+    }
+    return filtered.take(3).toList(growable: false);
+  }
+}
+
+class _EventRow extends StatelessWidget {
+  const _EventRow({required this.event, this.locationLabel});
+  final FairEvent event;
+  final String? locationLabel;
+
+  static const _categoryIcons = <String, IconData>{
+    'concert': Symbols.music_note_rounded,
+    'livestock': Symbols.pets_rounded,
+    'judging': Symbols.workspace_premium_rounded,
+    'competition': Symbols.workspace_premium_rounded,
+    'parade': Symbols.celebration_rounded,
+    'demo': Symbols.school_rounded,
+    'special_day': Symbols.calendar_today_rounded,
+    'kids': Symbols.child_care_rounded,
+    'food': Symbols.restaurant_rounded,
+    'agriculture': Symbols.eco_rounded,
+    'exhibit': Symbols.museum_rounded,
+  };
+
+  IconData get _icon =>
+      _categoryIcons[event.category] ?? Symbols.event_rounded;
+
+  Color get _color =>
+      FairColors.category[event.category] ?? FairColors.lakeBlue;
+
+  String get _whenLabel {
+    final now = DateTime.now();
+    final isToday = event.start.year == now.year &&
+        event.start.month == now.month &&
+        event.start.day == now.day;
+    final dateLabel = isToday ? 'Today' : DateFormat.MMMd().format(event.start);
+    final timeLabel = DateFormat.jm().format(event.start);
+    return '$dateLabel · $timeLabel';
+  }
 
   @override
   Widget build(BuildContext context) {
-    return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      sliver: SliverList.separated(
-        itemCount: _events.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 10),
-        itemBuilder: (context, i) {
-          final e = _events[i];
-          final color =
-              FairColors.category[e.category] ?? FairColors.barnRed;
-          return FairCard.tappable(
-            onTap: () => context.go('/today'),
-            leadingIcon: e.icon,
-            leadingIconColor: color,
-            categoryColor: color,
-            title: e.title,
-            subtitle: '${e.where} • ${e.when}',
-            trailing: Icon(
-              Symbols.chevron_right_rounded,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-            semanticLabel:
-                '${e.title}, ${e.where}, ${e.when}. Double tap for details.',
-          );
-        },
+    final scheme = Theme.of(context).colorScheme;
+    return FairCard.tappable(
+      onTap: () => context.go('/today'),
+      leadingIcon: _icon,
+      leadingIconColor: _color,
+      categoryColor: _color,
+      title: event.name,
+      subtitle: locationLabel == null
+          ? _whenLabel
+          : '$locationLabel • $_whenLabel',
+      trailing: Icon(
+        Symbols.chevron_right_rounded,
+        color: scheme.onSurfaceVariant,
       ),
+      semanticLabel:
+          '${event.name}, ${locationLabel ?? "fairgrounds"}, $_whenLabel.',
     );
   }
 }
 
-class _EventPreview {
-  const _EventPreview({
-    required this.title,
-    required this.where,
-    required this.when,
-    required this.category,
-    required this.icon,
-  });
-  final String title;
-  final String where;
-  final String when;
-  final String category;
-  final IconData icon;
-}
 
 // ---------------------------------------------------------------------------
 // Footer
