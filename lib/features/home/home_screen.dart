@@ -429,46 +429,11 @@ class _StatusCard extends StatelessWidget {
 // Quick actions grid (2×2)
 // ---------------------------------------------------------------------------
 
-class _QuickActionsGrid extends StatelessWidget {
+class _QuickActionsGrid extends ConsumerWidget {
   @override
-  Widget build(BuildContext context) {
-    final actions = <_QuickActionData>[
-      _QuickActionData(
-        icon: Symbols.restaurant_rounded,
-        title: 'Find food',
-        subtitle: 'Cheese curds, mini donuts, scotch eggs — all of it.',
-        color: FairColors.barnRed,
-        route: '/directory',
-      ),
-      _QuickActionData(
-        icon: Symbols.map_rounded,
-        title: 'Open the map',
-        subtitle: 'See where you are and what\'s nearby.',
-        color: FairColors.lakeBlue,
-        route: '/map',
-      ),
-      _QuickActionData(
-        icon: Symbols.event_rounded,
-        title: 'What\'s happening',
-        subtitle: 'Concerts, parades, and animal judging today.',
-        color: FairColors.pineGreen,
-        route: '/today',
-      ),
-      _QuickActionData(
-        icon: Symbols.assistant_rounded,
-        title: 'Ask the guide',
-        subtitle: 'Type or say what you\'re looking for.',
-        color: FairColors.cornYellowDark,
-        route: '/ask',
-      ),
-      _QuickActionData(
-        icon: Symbols.travel_explore_rounded,
-        title: 'Plan your visit',
-        subtitle: 'Tickets, parking, transit, gates, & directions.',
-        color: FairColors.midwayPink,
-        route: '/plan',
-      ),
-    ];
+  Widget build(BuildContext context, WidgetRef ref) {
+    final persona = ref.watch(personaProvider);
+    final actions = _actionsForPersona(persona);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -498,6 +463,92 @@ class _QuickActionsGrid extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+/// Persona-shaped shortcuts. Same 5 baseline actions for everyone, but the
+/// ORDER + which 4 surface at the top of the wrap pivots so each persona
+/// sees the relevant tile first. Personas don't HIDE actions — they just
+/// promote the right ones; the rest still scroll into view.
+List<_QuickActionData> _actionsForPersona(Persona? persona) {
+  final findFood = _QuickActionData(
+    icon: Symbols.restaurant_rounded,
+    title: 'Find food',
+    subtitle: 'Cheese curds, mini donuts, scotch eggs — all of it.',
+    color: FairColors.barnRed,
+    route: '/directory',
+  );
+  final openMap = _QuickActionData(
+    icon: Symbols.map_rounded,
+    title: 'Open the map',
+    subtitle: 'See where you are and what\'s nearby.',
+    color: FairColors.lakeBlue,
+    route: '/map',
+  );
+  final today = _QuickActionData(
+    icon: Symbols.event_rounded,
+    title: 'What\'s happening',
+    subtitle: 'Concerts, parades, and animal judging today.',
+    color: FairColors.pineGreen,
+    route: '/today',
+  );
+  final ask = _QuickActionData(
+    icon: Symbols.assistant_rounded,
+    title: 'Ask the guide',
+    subtitle: 'Type or say what you\'re looking for.',
+    color: FairColors.cornYellowDark,
+    route: '/ask',
+  );
+  final plan = _QuickActionData(
+    icon: Symbols.travel_explore_rounded,
+    title: 'Plan your visit',
+    subtitle: 'Tickets, parking, transit, gates, & directions.',
+    color: FairColors.midwayPink,
+    route: '/plan',
+  );
+  // Persona-tuned slots replace `findFood` / `today` in the lead-off pair
+  // so the first thing a Family / Music / Livestock visitor sees is the
+  // thing they came for.
+  switch (persona?.id) {
+    case 'family':
+      // Parents care about logistics first.
+      return [
+        _QuickActionData(
+          icon: Symbols.wc_rounded,
+          title: 'Nearest essentials',
+          subtitle: 'Restrooms, nursing rooms, first aid.',
+          color: FairColors.midwayPink,
+          route: '/map',
+        ),
+        today,
+        ask,
+        findFood,
+        plan,
+      ];
+    case 'foodie':
+      return [findFood, openMap, ask, today, plan];
+    case 'music':
+      return [today, openMap, ask, findFood, plan];
+    case 'livestock':
+      return [today, openMap, findFood, ask, plan];
+    case 'accessibility':
+      return [
+        plan,
+        _QuickActionData(
+          icon: Symbols.accessible_rounded,
+          title: 'Accessible map',
+          subtitle: 'Routes, accessible parking, quiet rooms.',
+          color: FairColors.pineGreen,
+          route: '/map',
+        ),
+        ask,
+        today,
+        findFood,
+      ];
+    case 'teen':
+      return [openMap, ask, findFood, today, plan];
+    default:
+      return [findFood, openMap, today, ask, plan];
   }
 }
 
