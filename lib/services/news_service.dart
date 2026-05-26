@@ -69,16 +69,64 @@ class NewsService {
       }
     }
 
+    // RSS feeds (especially "search-style" URLs) often return outlets'
+    // FULL feed if the search parameter is ignored. Filter for items that
+    // actually mention the Fair before we let them on the screen — otherwise
+    // a Fair app shows random crime stories.
+    final relevant = results.where(_isFairRelevant).toList();
+
     // Bundled seed (curated stories) — always merge in so the screen has
     // useful content even when networks are offline (the user is likely on
     // crowded fair Wi-Fi or weak LTE).
-    results.addAll(await _loadSeed());
+    relevant.addAll(await _loadSeed());
 
-    final deduped = _dedupe(results);
+    final deduped = _dedupe(relevant);
     deduped.sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
 
     await _writeCache(prefs, deduped);
     return deduped;
+  }
+
+  /// A news item is "Fair-relevant" if its title or summary mentions any of
+  /// these keywords (case-insensitive). The Official Fair source bypasses
+  /// the filter (everything they publish is on-topic by definition).
+  static const _fairKeywords = <String>{
+    'state fair',
+    'great minnesota',
+    'fairgrounds',
+    'grandstand',
+    'skyride',
+    'midway',
+    'kidway',
+    'dairy building',
+    'cattle barn',
+    'crop art',
+    'princess kay',
+    'sweet martha',
+    'pronto pup',
+    'cheese curd',
+    'mini donut',
+    'butter sculpture',
+    'mn state fair',
+    'fair food',
+    '4-h building',
+    'falcon heights',
+    'snelling',
+    'machinery hill',
+  };
+
+  static bool _isFairRelevant(NewsItem n) {
+    // Official-source items always allowed.
+    if (n.source.toLowerCase().contains('state fair') ||
+        n.tag == 'official') {
+      return true;
+    }
+    final haystack =
+        '${n.title.toLowerCase()} ${n.summary.toLowerCase()}';
+    for (final kw in _fairKeywords) {
+      if (haystack.contains(kw)) return true;
+    }
+    return false;
   }
 
   // ---- helpers ---------------------------------------------------------
