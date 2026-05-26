@@ -247,6 +247,13 @@ class _QuickActionsGrid extends StatelessWidget {
         color: FairColors.cornYellowDark,
         route: '/ask',
       ),
+      _QuickActionData(
+        icon: Symbols.travel_explore_rounded,
+        title: 'Plan your visit',
+        subtitle: 'Tickets, parking, transit, gates, & directions.',
+        color: FairColors.midwayPink,
+        route: '/plan',
+      ),
     ];
 
     return LayoutBuilder(
@@ -265,7 +272,12 @@ class _QuickActionsGrid extends StatelessWidget {
                   title: a.title,
                   subtitle: a.subtitle,
                   color: a.color,
-                  onTap: () => context.go(a.route),
+                  // /plan, /news, /persona, /settings are non-tab screens —
+                  // push so the back button has somewhere to pop to. Tabs
+                  // get .go so re-tapping doesn't grow the stack.
+                  onTap: () => _isStackedRoute(a.route)
+                      ? context.push(a.route)
+                      : context.go(a.route),
                 ),
               ),
           ],
@@ -274,6 +286,11 @@ class _QuickActionsGrid extends StatelessWidget {
     );
   }
 }
+
+/// Routes that are NOT in the bottom-nav tab stack — they need `push` so
+/// the Material back button knows what to pop to.
+bool _isStackedRoute(String r) =>
+    r == '/plan' || r == '/news' || r == '/settings' || r == '/persona';
 
 class _QuickActionData {
   const _QuickActionData({

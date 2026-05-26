@@ -15,6 +15,7 @@ import '../../data/models/event.dart';
 import '../../data/models/new_food.dart';
 import '../../data/models/vendor.dart';
 import '../../data/repositories/fair_repository.dart';
+import '../map/map_focus.dart';
 import '../search/search_index.dart';
 import 'favorites.dart';
 
@@ -162,7 +163,10 @@ class _BuildingBody {
             child: FairButton.primary(
               label: 'Show on map',
               icon: Symbols.map_rounded,
-              onPressed: () => GoRouter.of(context).go('/map'),
+              onPressed: () {
+                ref.read(mapFocusProvider.notifier).focusBuilding(building);
+                GoRouter.of(context).go('/map');
+              },
             ),
           ),
           const SizedBox(width: 12),
@@ -288,7 +292,10 @@ class _VendorBody {
             child: FairButton.primary(
               label: 'Show on map',
               icon: Symbols.map_rounded,
-              onPressed: () => GoRouter.of(context).go('/map'),
+              onPressed: () {
+                ref.read(mapFocusProvider.notifier).focusVendor(vendor);
+                GoRouter.of(context).go('/map');
+              },
             ),
           ),
           const SizedBox(width: 12),
@@ -535,7 +542,10 @@ class _NewFoodBody {
         FairButton.primary(
           label: 'Find the vendor',
           icon: Symbols.map_rounded,
-          onPressed: () => GoRouter.of(context).go('/map'),
+          onPressed: () {
+            ref.read(mapFocusProvider.notifier).focusVendor(vendor);
+            GoRouter.of(context).go('/map');
+          },
         ),
       ] else
         FairCard.flat(
@@ -607,7 +617,12 @@ class _MenuItemBody {
       FairButton.primary(
         label: 'Show on map',
         icon: Symbols.map_rounded,
-        onPressed: () => GoRouter.of(context).go('/map'),
+        onPressed: () {
+          if (vendor != null) {
+            ref.read(mapFocusProvider.notifier).focusVendor(vendor);
+          }
+          GoRouter.of(context).go('/map');
+        },
       ),
     ];
   }

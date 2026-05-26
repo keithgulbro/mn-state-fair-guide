@@ -3,12 +3,14 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/fair_colors.dart';
 import '../../data/models/building.dart';
+import '../../data/models/event.dart';
 import '../../data/models/vendor.dart';
 import '../../data/repositories/fair_repository.dart';
 import 'category_filter.dart';
@@ -39,6 +41,10 @@ class BuildingDetailSheet extends ConsumerWidget {
     final nearby = fairAsync.maybeWhen(
       data: (d) => _nearestVendors(d.vendors, building.location, limit: 5),
       orElse: () => const <Vendor>[],
+    );
+    final happeningHere = fairAsync.maybeWhen(
+      data: (d) => _eventsHereSoon(d.events, building.id),
+      orElse: () => const <FairEvent>[],
     );
 
     return _SheetSurface(
@@ -85,15 +91,18 @@ class BuildingDetailSheet extends ConsumerWidget {
             ),
             const SizedBox(height: 18),
           ],
-          _MetaRow(
-            icon: Symbols.accessible_rounded,
-            label: building.wheelchairAccessible
-                ? 'Wheelchair accessible'
-                : 'Limited accessibility',
-            tone: building.wheelchairAccessible
-                ? _MetaTone.positive
-                : _MetaTone.warning,
-          ),
+          if (building.wheelchairAccessible == true)
+            const _MetaRow(
+              icon: Symbols.accessible_rounded,
+              label: 'Wheelchair accessible',
+              tone: _MetaTone.positive,
+            )
+          else if (building.wheelchairAccessible == false)
+            const _MetaRow(
+              icon: Symbols.accessible_forward_rounded,
+              label: 'Limited accessibility',
+              tone: _MetaTone.warning,
+            ),
           if (building.nursingRoom)
             const _MetaRow(
               icon: Symbols.child_friendly_rounded,
@@ -130,6 +139,17 @@ class BuildingDetailSheet extends ConsumerWidget {
                   cat.color.computeLuminance() < 0.5 ? Colors.white : FairColors.ink,
             ),
           ),
+          if (happeningHere.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            Text(
+              'Happening here',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            for (final e in happeningHere) _EventRow(event: e),
+          ],
           if (nearby.isNotEmpty) ...[
             const SizedBox(height: 24),
             Text(
@@ -167,6 +187,100 @@ class BuildingDetailSheet extends ConsumerWidget {
     } catch (_) {
       // Silently swallow — failing to launch shouldn't crash the sheet.
     }
+  }
+}
+
+/// Pull up to 5 events happening at this building today or later. Used by
+/// the building sheet so a fairgoer tapping the Cattle Barn sees "Open
+/// Class Dairy judging 1:00 PM today" before they decide whether to walk in.
+List<FairEvent> _eventsHereSoon(
+  List<FairEvent> all,
+  String buildingId, {
+  int limit = 5,
+}) {
+  final now = DateTime.now();
+  final upcoming = <FairEvent>[];
+  for (final e in all) {
+    if (e.buildingId != buildingId) continue;
+    if (e.end.isBefore(now)) continue;
+    upcoming.add(e);
+  }
+  upcoming.sort((a, b) => a.start.compareTo(b.start));
+  return upcoming.take(limit).toList(growable: false);
+}
+
+class _EventRow extends StatelessWidget {
+  const _EventRow({required this.event});
+  final FairEvent event;
+
+  String get _whenLabel {
+    final now = DateTime.now();
+    final isToday = event.start.year == now.year &&
+        event.start.month == now.month &&
+        event.start.day == now.day;
+    final time = DateFormat.jm().format(event.start);
+    if (event.isLiveAt(now)) {
+      final endsAt = DateFormat.jm().format(event.end);
+      return 'Now → $endsAt';
+    }
+    if (isToday) return 'Today · $time';
+    return '${DateFormat.MMMd().format(event.start)} · $time';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final color = FairColors.category[event.category] ?? FairColors.lakeBlue;
+    final isLive = event.isLiveAt(DateTime.now());
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainer,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: scheme.outlineVariant),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 8,
+              height: 36,
+              decoration: BoxDecoration(
+                color: isLive ? FairColors.success : color,
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    event.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    _whenLabel,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: isLive ? FairColors.success : scheme.onSurfaceVariant,
+                      fontWeight: isLive ? FontWeight.w700 : FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

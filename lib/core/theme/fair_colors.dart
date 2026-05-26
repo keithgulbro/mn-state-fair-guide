@@ -61,6 +61,29 @@ class FairColors {
   static const Color danger = Color(0xFFB42E26);
   static const Color info = Color(0xFF1F4E79);
 
+  // ── Tailwind-style aliases kept as ergonomic shortcuts ──
+  //
+  // Code added since the original palette landed leans on `brand` and a
+  // slate ramp; we keep them as named pointers rather than refactor 40+
+  // callsites. Slates are derived to be near-perceptually-uniform between
+  // hayline and ink, hand-tuned for AA contrast on cream + paper.
+  static const Color brand = barnRed;
+  static const Color brandDark = barnRedDark;
+  static const Color brandLight = barnRedLight;
+
+  static const Color amber = cornYellowDark;
+  static const Color amberSoft = butter;
+
+  static const Color slate100 = Color(0xFFF1F5F9);
+  static const Color slate200 = Color(0xFFE2E8F0);
+  static const Color slate300 = Color(0xFFCBD5E1);
+  static const Color slate400 = Color(0xFF94A3B8);
+  static const Color slate500 = Color(0xFF64748B);
+  static const Color slate600 = Color(0xFF475569);
+  static const Color slate700 = Color(0xFF334155);
+  static const Color slate800 = Color(0xFF1E293B);
+  static const Color slate900 = Color(0xFF0F172A);
+
   // Category accent map (used for chips, pins, icons across the app)
   static const Map<String, Color> category = {
     'food': barnRed,

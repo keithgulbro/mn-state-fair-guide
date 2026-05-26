@@ -18,6 +18,7 @@ import '../../data/repositories/fair_repository.dart';
 import '../../services/location_service.dart';
 import 'building_detail_sheet.dart';
 import 'category_filter.dart';
+import 'map_focus.dart';
 import 'map_pin.dart';
 import 'vendor_detail_sheet.dart';
 
@@ -37,10 +38,42 @@ class _MapScreenState extends ConsumerState<MapScreen>
   double _zoom = FairConstants.defaultZoom;
   AnimationController? _flyAnim;
 
+  /// Currently FOCUSED pin — used to render a persistent halo + label and
+  /// (with the user's location) a dashed walking-directions polyline.
+  /// Survives sheet dismissal so the user keeps seeing what they picked.
+  Vendor? _focusedVendor;
+  Building? _focusedBuilding;
+
+  String? get _focusedId => _focusedVendor?.id ?? _focusedBuilding?.id;
+  LatLng? get _focusedPoint =>
+      _focusedVendor?.location ?? _focusedBuilding?.location;
+  String? get _focusedName => _focusedVendor?.name ?? _focusedBuilding?.name;
+
   @override
   void initState() {
     super.initState();
     _controller = MapController();
+    // After first frame, sync any cross-screen focus (e.g. user tapped
+    // "Show on map" from Directory) into local state and fly to it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final f = ref.read(mapFocusProvider);
+      if (f.vendor != null) {
+        setState(() => _focusedVendor = f.vendor);
+        _flyTo(f.vendor!.location, 17.8);
+      } else if (f.building != null) {
+        setState(() => _focusedBuilding = f.building);
+        _flyTo(f.building!.location, 17.8);
+      }
+    });
+  }
+
+  void _clearFocus() {
+    setState(() {
+      _focusedVendor = null;
+      _focusedBuilding = null;
+    });
+    ref.read(mapFocusProvider.notifier).clear();
   }
 
   @override
@@ -122,6 +155,10 @@ class _MapScreenState extends ConsumerState<MapScreen>
   }
 
   void _showBuildingSheet(Building b) {
+    setState(() {
+      _focusedBuilding = b;
+      _focusedVendor = null;
+    });
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -144,9 +181,14 @@ class _MapScreenState extends ConsumerState<MapScreen>
         ),
       ),
     );
+    // Focus persists past sheet close — user dismisses via focus chip.
   }
 
   void _showVendorSheet(Vendor v) {
+    setState(() {
+      _focusedVendor = v;
+      _focusedBuilding = null;
+    });
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -210,6 +252,25 @@ class _MapScreenState extends ConsumerState<MapScreen>
     final positionAsync = ref.watch(currentPositionProvider);
     final userPos = positionAsync.asData?.value;
 
+    // Cross-screen focus pushes (Directory → Map, Ask → Map, etc.).
+    ref.listen<MapFocus>(mapFocusProvider, (prev, next) {
+      if (next.isEmpty) return;
+      if (next.vendor != null && next.vendor?.id != _focusedVendor?.id) {
+        setState(() {
+          _focusedVendor = next.vendor;
+          _focusedBuilding = null;
+        });
+        _flyTo(next.vendor!.location, 17.8);
+      } else if (next.building != null &&
+          next.building?.id != _focusedBuilding?.id) {
+        setState(() {
+          _focusedBuilding = next.building;
+          _focusedVendor = null;
+        });
+        _flyTo(next.building!.location, 17.8);
+      }
+    });
+
     return Scaffold(
       body: Stack(
         children: [
@@ -221,10 +282,35 @@ class _MapScreenState extends ConsumerState<MapScreen>
             buildings: fairAsync.asData?.value.buildings ?? const [],
             vendors: fairAsync.asData?.value.vendors ?? const [],
             visibleCategories: filter,
+            selectedId: _focusedId,
+            focusedName: _focusedName,
+            walkingFrom: userPos,
+            walkingTo: _focusedPoint,
             showUserDot: userPos != null && _isInsideFair(userPos),
             onBuildingTap: _showBuildingSheet,
             onVendorTap: _showVendorSheet,
           ),
+
+          // Sticky focus chip — walking ETA + clear button.
+          if (_focusedPoint != null)
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                  child: _FocusChip(
+                    name: _focusedName ?? '',
+                    target: _focusedPoint!,
+                    userPos: userPos,
+                    onShowOnMap: () => _flyTo(_focusedPoint!, 17.8),
+                    onClear: _clearFocus,
+                  ),
+                ),
+              ),
+            ),
 
           // OSM attribution — required by the OSM tile policy.
           const _Attribution(),
@@ -286,6 +372,10 @@ class _MapCanvas extends StatelessWidget {
     required this.buildings,
     required this.vendors,
     required this.visibleCategories,
+    required this.selectedId,
+    required this.focusedName,
+    required this.walkingFrom,
+    required this.walkingTo,
     required this.showUserDot,
     required this.onBuildingTap,
     required this.onVendorTap,
@@ -297,6 +387,10 @@ class _MapCanvas extends StatelessWidget {
   final List<Building> buildings;
   final List<Vendor> vendors;
   final Set<String> visibleCategories;
+  final String? selectedId;
+  final String? focusedName;
+  final LatLng? walkingFrom;
+  final LatLng? walkingTo;
   final bool showUserDot;
   final ValueChanged<Building> onBuildingTap;
   final ValueChanged<Vendor> onVendorTap;
@@ -393,17 +487,36 @@ class _MapCanvas extends StatelessWidget {
           ],
         ),
 
+        // Walking-route polyline (user → focused target). Drawn behind
+        // pins so labels stay legible.
+        if (walkingFrom != null && walkingTo != null)
+          PolylineLayer(
+            polylines: [
+              Polyline(
+                points: [walkingFrom!, walkingTo!],
+                strokeWidth: 4.5,
+                color: FairColors.brand,
+                borderStrokeWidth: 2,
+                borderColor: Colors.white,
+                pattern: StrokePattern.dashed(segments: const [10, 8]),
+              ),
+            ],
+          ),
+
         // Building pins.
         MarkerLayer(
           markers: [
             for (final b in visibleBuildings)
               Marker(
                 point: b.location,
-                width: 44,
-                height: 44,
-                alignment: Alignment.center,
+                width: selectedId == b.id ? 140 : 44,
+                height: selectedId == b.id ? 62 : 44,
+                alignment: selectedId == b.id
+                    ? const Alignment(0, -0.48)
+                    : Alignment.center,
                 child: _BuildingMarker(
                   building: b,
+                  selected: selectedId == b.id,
                   onTap: () => onBuildingTap(b),
                 ),
               ),
@@ -416,11 +529,15 @@ class _MapCanvas extends StatelessWidget {
             for (final v in visibleVendors)
               Marker(
                 point: v.location,
-                width: 34,
-                height: 34,
-                alignment: Alignment.center,
+                width: selectedId == v.id ? 140 : 44,
+                height: selectedId == v.id ? 62 : 44,
+                alignment: selectedId == v.id
+                    ? const Alignment(0, -0.48)
+                    : Alignment.center,
                 child: _VendorMarker(
                   vendor: v,
+                  selected: selectedId == v.id,
+                  focusedLabel: selectedId == v.id ? _shortLabel(v.name) : null,
                   onTap: () => onVendorTap(v),
                 ),
               ),
@@ -447,20 +564,31 @@ class _MapCanvas extends StatelessWidget {
 }
 
 class _BuildingMarker extends StatelessWidget {
-  const _BuildingMarker({required this.building, required this.onTap});
+  const _BuildingMarker({
+    required this.building,
+    required this.onTap,
+    this.selected = false,
+  });
   final Building building;
   final VoidCallback onTap;
+  final bool selected;
   @override
   Widget build(BuildContext context) {
     final cat = categoryFor(building.category);
     return Semantics(
       button: true,
+      selected: selected,
       label: '${building.name}, ${cat.label}',
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Center(
-          child: MapPin(color: cat.color, icon: cat.icon),
+          child: MapPin(
+            color: cat.color,
+            icon: cat.icon,
+            emphasised: selected,
+            label: selected ? _shortLabel(building.name) : null,
+          ),
         ),
       ),
     );
@@ -468,14 +596,22 @@ class _BuildingMarker extends StatelessWidget {
 }
 
 class _VendorMarker extends StatelessWidget {
-  const _VendorMarker({required this.vendor, required this.onTap});
+  const _VendorMarker({
+    required this.vendor,
+    required this.onTap,
+    this.selected = false,
+    this.focusedLabel,
+  });
   final Vendor vendor;
   final VoidCallback onTap;
+  final bool selected;
+  final String? focusedLabel;
   @override
   Widget build(BuildContext context) {
     final cat = categoryFor(vendor.category);
     return Semantics(
       button: true,
+      selected: selected,
       label: '${vendor.name}, ${cat.label}',
       child: GestureDetector(
         onTap: onTap,
@@ -484,8 +620,9 @@ class _VendorMarker extends StatelessWidget {
           child: MapPin(
             color: cat.color,
             icon: cat.icon,
-            compact: true,
-            emphasised: _isSignatureVendor(vendor),
+            compact: !selected,
+            emphasised: selected || _isSignatureVendor(vendor),
+            label: focusedLabel,
           ),
         ),
       ),
@@ -856,4 +993,135 @@ bool _isSignatureVendor(Vendor v) {
     if (lk == 'signature' || lk == 'iconic' || lk == 'must-try') return true;
   }
   return false;
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Focus chip — sticky top banner with walking ETA + clear button.
+// ─────────────────────────────────────────────────────────────────────────
+
+/// Walking pace. 1.34 m/s is median; we bump down to 1.1 m/s (~4 km/h) to
+/// budget for crowds + intersections on the grounds.
+const double _kFairWalkingMetersPerSecond = 1.1;
+
+class _FocusChip extends StatelessWidget {
+  const _FocusChip({
+    required this.name,
+    required this.target,
+    required this.userPos,
+    required this.onShowOnMap,
+    required this.onClear,
+  });
+
+  final String name;
+  final LatLng target;
+  final LatLng? userPos;
+  final VoidCallback onShowOnMap;
+  final VoidCallback onClear;
+
+  String _formatDistance(double m) {
+    if (m < 100) return '${m.round()} m';
+    if (m < 1000) return '${(m / 10).round() * 10} m';
+    final mi = m / 1609.344;
+    return mi >= 10 ? '${mi.toStringAsFixed(0)} mi' : '${mi.toStringAsFixed(1)} mi';
+  }
+
+  String _formatEta(double m) {
+    final mins = (m / _kFairWalkingMetersPerSecond / 60).round();
+    if (mins < 1) return '< 1 min walk';
+    if (mins < 60) return '~$mins min walk';
+    final h = mins ~/ 60;
+    final r = mins % 60;
+    return r == 0 ? '~$h hr walk' : '~${h}h ${r}m walk';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final hasPos = userPos != null;
+    final dist = hasPos ? _haversine(userPos!, target) : null;
+    final etaLine = hasPos
+        ? '${_formatDistance(dist!)}  ·  ${_formatEta(dist)}'
+        : 'Tap a pin or share location for walking directions';
+    return Material(
+      elevation: 6,
+      shadowColor: Colors.black.withValues(alpha: 0.18),
+      borderRadius: BorderRadius.circular(16),
+      color: scheme.surface,
+      child: InkWell(
+        onTap: onShowOnMap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: scheme.outlineVariant),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: FairColors.brand.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  hasPos
+                      ? Symbols.directions_walk_rounded
+                      : Symbols.place_rounded,
+                  color: FairColors.brand,
+                  size: 22,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      etaLine,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Show on map',
+                visualDensity: VisualDensity.compact,
+                onPressed: onShowOnMap,
+                icon: const Icon(
+                  Symbols.center_focus_strong_rounded,
+                  color: FairColors.brand,
+                ),
+              ),
+              IconButton(
+                tooltip: 'Clear focus',
+                visualDensity: VisualDensity.compact,
+                onPressed: onClear,
+                icon: Icon(
+                  Symbols.close_rounded,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
