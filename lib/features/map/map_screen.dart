@@ -16,6 +16,7 @@ import '../../data/models/building.dart';
 import '../../data/models/vendor.dart';
 import '../../data/repositories/fair_repository.dart';
 import '../../services/location_service.dart';
+import '../directory/favorites.dart';
 import 'building_detail_sheet.dart';
 import 'category_filter.dart';
 import 'map_focus.dart';
@@ -44,6 +45,13 @@ class _MapScreenState extends ConsumerState<MapScreen>
   Vendor? _focusedVendor;
   Building? _focusedBuilding;
 
+  /// Active food crawl: an ordered list of vendors the user wants to walk
+  /// between in sequence. When non-null and length ≥ 2, the canvas paints
+  /// a dashed brand-colored polyline connecting them and numbers each
+  /// stop. Single-target focus and crawl are orthogonal — a tap on a
+  /// numbered badge promotes that stop to single-target focus.
+  List<Vendor>? _crawl;
+
   String? get _focusedId => _focusedVendor?.id ?? _focusedBuilding?.id;
   LatLng? get _focusedPoint =>
       _focusedVendor?.location ?? _focusedBuilding?.location;
@@ -65,6 +73,10 @@ class _MapScreenState extends ConsumerState<MapScreen>
         setState(() => _focusedBuilding = f.building);
         _flyTo(f.building!.location, 17.8);
       }
+      if (f.hasCrawl) {
+        setState(() => _crawl = f.crawl);
+        _flyToCrawl(f.crawl!);
+      }
     });
   }
 
@@ -72,8 +84,32 @@ class _MapScreenState extends ConsumerState<MapScreen>
     setState(() {
       _focusedVendor = null;
       _focusedBuilding = null;
+      _crawl = null;
     });
     ref.read(mapFocusProvider.notifier).clear();
+  }
+
+  /// Fly the camera to a reasonable centroid for [stops]. Cheap mean of
+  /// the points; if the crawl is wide we step zoom out a notch so the
+  /// connecting polyline is visible without extra fitting machinery.
+  void _flyToCrawl(List<Vendor> stops) {
+    if (stops.isEmpty) return;
+    var lat = 0.0;
+    var lng = 0.0;
+    for (final v in stops) {
+      lat += v.location.latitude;
+      lng += v.location.longitude;
+    }
+    final center = LatLng(lat / stops.length, lng / stops.length);
+    // Crude spread heuristic — anything beyond a few hundred meters
+    // wants a slightly wider view than a single-pin focus.
+    var maxDist = 0.0;
+    for (final v in stops) {
+      final d = _haversine(center, v.location);
+      if (d > maxDist) maxDist = d;
+    }
+    final zoom = maxDist > 250 ? 16.6 : (maxDist > 120 ? 17.2 : 17.6);
+    _flyTo(center, zoom);
   }
 
   @override
@@ -269,6 +305,16 @@ class _MapScreenState extends ConsumerState<MapScreen>
         });
         _flyTo(next.building!.location, 17.8);
       }
+      // Crawl is independent of single-target focus — both can coexist
+      // (e.g. crawl visible while user taps a single stop).
+      final nextIds = next.crawl?.map((v) => v.id).join(',');
+      final prevIds = _crawl?.map((v) => v.id).join(',');
+      if (next.hasCrawl && nextIds != prevIds) {
+        setState(() => _crawl = next.crawl);
+        _flyToCrawl(next.crawl!);
+      } else if (!next.hasCrawl && _crawl != null) {
+        setState(() => _crawl = null);
+      }
     });
 
     return Scaffold(
@@ -287,6 +333,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
             walkingFrom: userPos,
             walkingTo: _focusedPoint,
             showUserDot: userPos != null && _isInsideFair(userPos),
+            crawl: _crawl,
             onBuildingTap: _showBuildingSheet,
             onVendorTap: _showVendorSheet,
           ),
@@ -385,9 +432,61 @@ class _MapScreenState extends ConsumerState<MapScreen>
               ),
             ),
           ),
+
+          // Foodie persona entrypoint (bottom-CENTER). Reads the user's
+          // favorited vendors and wires them into an ordered food crawl
+          // that the canvas paints as a numbered polyline. Hidden once a
+          // crawl is active — the user clears via the focus chip.
+          if (_crawl == null)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 28,
+              child: SafeArea(
+                minimum: const EdgeInsets.only(bottom: 8),
+                child: Center(
+                  child: _PlanCrawlPill(
+                    onTap: () => _planCrawl(
+                      fairAsync.asData?.value,
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
+  }
+
+  /// Pull starred vendors out of [favoritesProvider], resolve them via
+  /// [FairData.vendorById], and start a crawl of up to 8 stops. Favorite
+  /// ids are namespaced `kind:id` strings (see `favorites.dart`); we
+  /// keep only the `vendor:` rows and strip the prefix to look up the
+  /// Vendor object. Fewer than 2 hits → friendly snack instead of a
+  /// half-empty polyline.
+  void _planCrawl(FairData? fair) {
+    if (fair == null) {
+      _showSnack('Map data is still loading — try again in a moment.');
+      return;
+    }
+    final favorites = ref.read(favoritesProvider);
+    const prefix = 'vendor:';
+    final stops = <Vendor>[];
+    final seen = <String>{};
+    for (final id in favorites) {
+      if (!id.startsWith(prefix)) continue;
+      final vid = id.substring(prefix.length);
+      final v = fair.vendorById[vid];
+      if (v == null) continue;
+      if (!seen.add(v.id)) continue;
+      stops.add(v);
+      if (stops.length >= 8) break;
+    }
+    if (stops.length < 2) {
+      _showSnack('Star vendors as favorites to plan a crawl.');
+      return;
+    }
+    ref.read(mapFocusProvider.notifier).startCrawl(stops);
   }
 
   /// Find the nearest building matching one of the parent-essential
@@ -462,6 +561,7 @@ class _MapCanvas extends StatelessWidget {
     required this.walkingFrom,
     required this.walkingTo,
     required this.showUserDot,
+    required this.crawl,
     required this.onBuildingTap,
     required this.onVendorTap,
   });
@@ -477,6 +577,12 @@ class _MapCanvas extends StatelessWidget {
   final LatLng? walkingFrom;
   final LatLng? walkingTo;
   final bool showUserDot;
+
+  /// When non-null and length >= 2, paints a numbered, dashed polyline
+  /// through these vendors in order. Each numbered badge promotes that
+  /// stop to single-target focus on tap (which surfaces the vendor sheet
+  /// via the parent's [onVendorTap]).
+  final List<Vendor>? crawl;
   final ValueChanged<Building> onBuildingTap;
   final ValueChanged<Vendor> onVendorTap;
 
@@ -588,6 +694,25 @@ class _MapCanvas extends StatelessWidget {
             ],
           ),
 
+        // Food-crawl polyline — dashed brand-colored route connecting
+        // every starred vendor in chosen order. Drawn after the
+        // single-target walking line so a crawl-in-progress visually
+        // dominates. Same dashed pattern keeps the map's "walking
+        // directions" language consistent across both flows.
+        if (crawl != null && crawl!.length >= 2)
+          PolylineLayer(
+            polylines: [
+              Polyline(
+                points: [for (final v in crawl!) v.location],
+                strokeWidth: 4.5,
+                color: FairColors.brand,
+                borderStrokeWidth: 2,
+                borderColor: Colors.white,
+                pattern: StrokePattern.dashed(segments: const [10, 8]),
+              ),
+            ],
+          ),
+
         // Building pins.
         MarkerLayer(
           markers: [
@@ -642,6 +767,27 @@ class _MapCanvas extends StatelessWidget {
             ),
             alignPositionOnUpdate: fmlm.AlignOnUpdate.never,
             alignDirectionOnUpdate: fmlm.AlignOnUpdate.never,
+          ),
+
+        // Crawl numbered badges — drawn last so a 1/2/3/… halo sits on
+        // top of any vendor pin at the same point. Tapping a badge
+        // promotes that stop to single-target focus via [onVendorTap].
+        if (crawl != null && crawl!.length >= 2)
+          MarkerLayer(
+            markers: [
+              for (var i = 0; i < crawl!.length; i++)
+                Marker(
+                  point: crawl![i].location,
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
+                  child: _CrawlBadge(
+                    index: i + 1,
+                    vendor: crawl![i],
+                    onTap: () => onVendorTap(crawl![i]),
+                  ),
+                ),
+            ],
           ),
       ],
     );
@@ -1262,8 +1408,121 @@ class _EssentialsFabStack extends StatelessWidget {
   }
 }
 
+// ─────────────────────────────────────────────────────────────────────────
+// Food-crawl planner — entrypoint + numbered map badge.
+//
+// The pill sits at bottom-center so it's reachable with a thumb without
+// colliding with the right-side _ControlStack or the left-side
+// _EssentialsFabStack. The badge is what the canvas paints on each stop
+// of an active crawl — a brand-coloured circle with the stop number,
+// tappable to promote that vendor to single-target focus.
+// ─────────────────────────────────────────────────────────────────────────
+
+class _PlanCrawlPill extends StatelessWidget {
+  const _PlanCrawlPill({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      label: 'Plan a food crawl from your favorites',
+      child: Tooltip(
+        message: 'Plan a food crawl from your favorites',
+        child: Material(
+          color: FairColors.brand,
+          elevation: 6,
+          shadowColor: Colors.black.withValues(alpha: 0.28),
+          borderRadius: BorderRadius.circular(999),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(999),
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              padding: const EdgeInsets.fromLTRB(14, 10, 18, 10),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Symbols.route_rounded,
+                    color: Colors.white,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Plan a crawl',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.2,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CrawlBadge extends StatelessWidget {
+  const _CrawlBadge({
+    required this.index,
+    required this.vendor,
+    required this.onTap,
+  });
+
+  final int index;
+  final Vendor vendor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'Crawl stop $index: ${vendor.name}',
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Center(
+          child: Container(
+            width: 28,
+            height: 28,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: FairColors.brand,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 2.5),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.28),
+                  blurRadius: 4,
+                  offset: const Offset(0, 1.5),
+                ),
+              ],
+            ),
+            child: Text(
+              '$index',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                height: 1.0,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A short inline-labeled pill FAB. Brand-accented border + icon, white
-/// fill, ≥40dp tap height. Wraps Tooltip + Semantics for screen readers.
+/// fill, >=40dp tap height. Wraps Tooltip + Semantics for screen readers.
 class _EssentialPillFab extends StatelessWidget {
   const _EssentialPillFab({
     required this.icon,
