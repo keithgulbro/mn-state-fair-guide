@@ -32,7 +32,7 @@ class _FakeVoiceService extends VoiceService {
   Future<void> stopListening() async {}
 
   @override
-  Future<void> speak(String text) async {
+  Future<void> speak(String text, {bool cancelPrevious = true}) async {
     spoken.add(text);
   }
 }

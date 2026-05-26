@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/theme/fair_colors.dart';
@@ -9,26 +10,53 @@ import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/fair_card.dart';
 import '../../core/widgets/search_bar_field.dart';
 import '../../core/widgets/section_header.dart';
+import '../../data/models/building.dart';
+import '../../data/models/event.dart';
+import '../../data/models/new_food.dart';
+import '../../data/models/vendor.dart';
 import '../../data/repositories/fair_repository.dart';
+import '../../services/location_service.dart';
+import '../personas/persona_notifier.dart';
+import '../search/popular_searches.dart';
 import '../search/quick_filters.dart';
 import '../search/recent_searches.dart';
 import '../search/search_index.dart';
 import 'detail_screen.dart';
 import 'favorites.dart';
 
-/// State of the directory screen — query string + selected quick filter id.
-/// Kept in a tiny StateProvider so the search bar, filter row, and result
-/// list can all listen without prop-drilling.
+/// How the result list is ordered.
+///
+/// [DirectorySort.relevance] — the search-index's blended fuzzy score.
+/// [DirectorySort.nearMe]    — ascending haversine distance from the
+///                              live GPS fix (see [currentPositionProvider]).
+///                              Only selectable when a fix is available;
+///                              otherwise the menu surfaces it with a
+///                              tooltip and a disabled state.
+enum DirectorySort { relevance, nearMe }
+
+/// State of the directory screen — query string + selected quick filter id
+/// + sort mode. Kept in a tiny StateProvider so the search bar, filter row,
+/// and result list can all listen without prop-drilling.
 class _DirectoryUiState {
-  const _DirectoryUiState({this.query = '', this.filterId});
+  const _DirectoryUiState({
+    this.query = '',
+    this.filterId,
+    this.sort = DirectorySort.relevance,
+  });
   final String query;
   final String? filterId;
+  final DirectorySort sort;
 
-  _DirectoryUiState copyWith({String? query, Object? filterId = _sentinel}) =>
+  _DirectoryUiState copyWith({
+    String? query,
+    Object? filterId = _sentinel,
+    DirectorySort? sort,
+  }) =>
       _DirectoryUiState(
         query: query ?? this.query,
         filterId:
             identical(filterId, _sentinel) ? this.filterId : filterId as String?,
+        sort: sort ?? this.sort,
       );
 
   static const Object _sentinel = Object();
@@ -123,6 +151,14 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
                 style: theme.textTheme.titleLarge,
               ),
               toolbarHeight: 56,
+              actions: [
+                _SortMenuButton(
+                  current: ui.sort,
+                  onChanged: (next) => ref
+                      .read(_directoryUiProvider.notifier)
+                      .update((s) => s.copyWith(sort: next)),
+                ),
+              ],
             ),
             SliverToBoxAdapter(
               child: Padding(
@@ -209,7 +245,18 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
         ? ui.query.trim()
         : (filter?.query ?? '');
     final kinds = filter?.kinds;
-    final results = index.search(query, kinds: kinds, limit: 60);
+    final indexHits = index.search(query, kinds: kinds, limit: 60);
+    // Some chips ("Rides", "New in 2026") OR-merge categorical/tag
+    // matches on top of the fuzzy index so they never return an empty
+    // page when the index alone falls short. _mergeHits dedupes by id.
+    final auxHits = filter != null && filter.usesAuxiliaryScan
+        ? _auxiliaryHits(filter, data)
+        : const <SearchHit>[];
+    final merged = _mergeHits(indexHits, auxHits);
+    // Apply the user's chosen sort. _applySort falls back to relevance
+    // whenever "Near me" is selected but no GPS fix is available.
+    final userPos = ref.watch(currentPositionProvider).valueOrNull;
+    final results = _applySort(merged, ui.sort, data, userPos);
 
     // Announce result-count changes for screen readers (Semantics liveRegion).
     final countText = _resultCountText(results.length, query);
@@ -280,6 +327,13 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
 
   List<Widget> _buildIdleSlivers(BuildContext context) {
     final recent = ref.watch(recentSearchesProvider);
+    final persona = ref.watch(personaProvider);
+    // Persona-aware "Most asked" — falls back to the universal trending
+    // list when no persona is picked yet (first-run state).
+    final popular = PopularSearches.forPersona(persona);
+    final popularSubtitle = persona == null
+        ? 'What other fairgoers are looking for.'
+        : 'Tuned to your "${persona.label}" lens.';
     return [
       if (recent.isNotEmpty) ...[
         SliverToBoxAdapter(
@@ -300,6 +354,19 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
         ),
         const SliverToBoxAdapter(child: SizedBox(height: 8)),
       ],
+      SliverToBoxAdapter(
+        child: SectionHeader(
+          title: 'Most asked',
+          subtitle: popularSubtitle,
+        ),
+      ),
+      SliverToBoxAdapter(
+        child: _PopularChips(
+          items: popular,
+          onTap: _runRecent,
+        ),
+      ),
+      const SliverToBoxAdapter(child: SizedBox(height: 8)),
       const SliverToBoxAdapter(
         child: SectionHeader(
           title: 'Browse by category',
@@ -388,6 +455,8 @@ class _QuickFilterRow extends StatelessWidget {
         return 'concert';
       case 'animals':
         return 'livestock';
+      case 'rides':
+        return 'midway';
       case 'drinks':
         return 'drink';
       case 'restrooms':
@@ -762,4 +831,321 @@ class _ResultRow extends ConsumerWidget {
     // Map screen will wire deeplinks later; for now we just route there.
     GoRouter.of(context).go('/map');
   }
+}
+
+// ---------------------------------------------------------------------------
+// Popular searches (persona-aware "trending" strip)
+// ---------------------------------------------------------------------------
+
+class _PopularChips extends StatelessWidget {
+  const _PopularChips({required this.items, required this.onTap});
+  final List<PopularSearch> items;
+  final void Function(String query) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final s in items)
+            Tooltip(
+              message: s.why,
+              child: Semantics(
+                button: true,
+                label: 'Search for ${s.phrase}',
+                child: Material(
+                  color: scheme.surfaceContainer,
+                  borderRadius: BorderRadius.circular(999),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(999),
+                    onTap: () => onTap(s.phrase),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: scheme.outlineVariant),
+                      ),
+                      padding: const EdgeInsets.fromLTRB(10, 7, 12, 7),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.trending_up_rounded,
+                            size: 14,
+                            color: FairColors.brand,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            s.phrase,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: FairColors.slate900,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sort menu — relevance / near me
+// ---------------------------------------------------------------------------
+
+class _SortMenuButton extends ConsumerWidget {
+  const _SortMenuButton({required this.current, required this.onChanged});
+  final DirectorySort current;
+  final ValueChanged<DirectorySort> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // We watch the live position so the menu can grey out "Near me" the
+    // moment GPS goes away (e.g. user revokes permission mid-session).
+    final posAsync = ref.watch(currentPositionProvider);
+    final hasFix = posAsync.valueOrNull != null;
+    final scheme = Theme.of(context).colorScheme;
+    final disabledColor = scheme.onSurfaceVariant.withValues(alpha: 0.45);
+
+    return PopupMenuButton<DirectorySort>(
+      tooltip: 'Sort results',
+      icon: Icon(
+        Symbols.sort_rounded,
+        semanticLabel:
+            'Sort: ${current == DirectorySort.nearMe ? 'Near me' : 'Relevance'}',
+      ),
+      onSelected: (next) {
+        // Guard the disabled state in onSelected too — PopupMenuItem with
+        // enabled:false already blocks taps, but defence in depth.
+        if (next == DirectorySort.nearMe && !hasFix) return;
+        onChanged(next);
+      },
+      itemBuilder: (context) => [
+        CheckedPopupMenuItem(
+          value: DirectorySort.relevance,
+          checked: current == DirectorySort.relevance,
+          child: const Text('Relevance'),
+        ),
+        PopupMenuItem(
+          value: DirectorySort.nearMe,
+          enabled: hasFix,
+          child: Tooltip(
+            message: hasFix
+                ? 'Closest to you first'
+                : "Turn on location to sort by distance.",
+            child: Row(
+              children: [
+                Icon(
+                  current == DirectorySort.nearMe
+                      ? Symbols.check_rounded
+                      : Symbols.near_me_rounded,
+                  size: 18,
+                  color: hasFix ? null : disabledColor,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  'Near me',
+                  style: TextStyle(color: hasFix ? null : disabledColor),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Auxiliary scan + sort helpers
+// ---------------------------------------------------------------------------
+
+/// Scans the raw data set for buildings/vendors/menu items that match the
+/// chip's category/tag filters. Synthesises [SearchHit]s for each match so
+/// the merge step can dedupe with the fuzzy-index results by hit id.
+///
+/// Used by chips like "Rides" and "New in 2026" where the search index
+/// alone can't express the desired OR-of-categories filter.
+List<SearchHit> _auxiliaryHits(QuickFilter filter, FairData data) {
+  final out = <SearchHit>[];
+
+  final buildingCats = filter.buildingCategoryAny;
+  if (buildingCats != null) {
+    for (final b in data.buildings) {
+      if (buildingCats.contains(b.category)) {
+        out.add(_buildingHit(b));
+      }
+    }
+  }
+
+  final vendorCats = filter.vendorCategoryAny;
+  final nearBldgs = filter.vendorNearestBuildingAny;
+  if (vendorCats != null || nearBldgs != null) {
+    for (final v in data.vendors) {
+      final byCat = vendorCats != null && vendorCats.contains(v.category);
+      final byNear = nearBldgs != null &&
+          v.nearestBuildingId != null &&
+          nearBldgs.contains(v.nearestBuildingId);
+      if (byCat || byNear) out.add(_vendorHit(v));
+    }
+  }
+
+  final tagAny = filter.menuItemTagAny;
+  if (tagAny != null) {
+    for (final v in data.vendors) {
+      for (final m in v.menu) {
+        if (m.tags.any(tagAny.contains)) {
+          out.add(_menuHit(v, m));
+        }
+      }
+    }
+  }
+
+  return out;
+}
+
+/// Dedupes by hit id, preserving the order of [primary] first so the
+/// fuzzy index's score-ranked top hits stay on top.
+List<SearchHit> _mergeHits(List<SearchHit> primary, List<SearchHit> extras) {
+  if (extras.isEmpty) return primary;
+  final seen = <String>{for (final h in primary) h.id};
+  final out = <SearchHit>[...primary];
+  for (final h in extras) {
+    if (seen.add(h.id)) out.add(h);
+  }
+  return out;
+}
+
+/// Applies the user-selected sort to [hits]. Falls back silently to
+/// relevance order when "Near me" is selected but no fix is available
+/// — the menu prevents that state, but defence in depth.
+List<SearchHit> _applySort(
+  List<SearchHit> hits,
+  DirectorySort sort,
+  FairData data,
+  LatLng? userPos,
+) {
+  if (sort != DirectorySort.nearMe || userPos == null) return hits;
+  final dist = const Distance();
+  // Locatable hits sort by haversine distance; un-locatable (e.g. a menu
+  // item with no anchor vendor) sink to the bottom in their original
+  // relative order.
+  final indexed = <_RankedHit>[];
+  for (var i = 0; i < hits.length; i++) {
+    final h = hits[i];
+    final pos = _positionFor(h, data);
+    indexed.add(_RankedHit(
+      hit: h,
+      origIndex: i,
+      distanceMeters: pos == null ? null : dist.as(LengthUnit.Meter, userPos, pos),
+    ));
+  }
+  indexed.sort((a, b) {
+    final da = a.distanceMeters;
+    final db = b.distanceMeters;
+    if (da == null && db == null) return a.origIndex.compareTo(b.origIndex);
+    if (da == null) return 1;
+    if (db == null) return -1;
+    return da.compareTo(db);
+  });
+  return indexed.map((r) => r.hit).toList(growable: false);
+}
+
+/// Resolves a hit to a fairgrounds anchor point. Walks the payload type
+/// graph — events may resolve via their `buildingId`, new-foods and menu
+/// items via their vendor.
+LatLng? _positionFor(SearchHit h, FairData data) {
+  final p = h.payload;
+  if (p is Building) return p.location;
+  if (p is Vendor) return p.location;
+  if (p is FairEvent) {
+    if (p.location != null) return p.location;
+    final b = p.buildingId == null ? null : data.buildingById[p.buildingId];
+    return b?.location;
+  }
+  if (p is NewFood) {
+    final v = data.vendorById[p.vendorId];
+    return v?.location;
+  }
+  if (p is MenuItem) {
+    final vid = h.vendorId;
+    if (vid == null) return null;
+    return data.vendorById[vid]?.location;
+  }
+  return null;
+}
+
+class _RankedHit {
+  _RankedHit({
+    required this.hit,
+    required this.origIndex,
+    required this.distanceMeters,
+  });
+  final SearchHit hit;
+  final int origIndex;
+  final double? distanceMeters;
+}
+
+// --- ad-hoc SearchHit factories used by the auxiliary scan ---------------
+
+SearchHit _buildingHit(Building b) {
+  return SearchHit(
+    id: 'building:${b.id}',
+    kind: SearchHitKind.building,
+    title: b.name,
+    subtitle: b.description.isEmpty
+        ? _humanCategoryFallback(b.category)
+        : '${_humanCategoryFallback(b.category)} — ${b.description.split(RegExp(r'(?<=\.)\s')).first}',
+    categoryKey: b.category,
+    score: 0,
+    payload: b,
+  );
+}
+
+SearchHit _vendorHit(Vendor v) {
+  final parts = <String>[];
+  if (v.signatureItem != null && v.signatureItem!.isNotEmpty) {
+    parts.add('Try the ${v.signatureItem}');
+  }
+  if (v.locationDescription.isNotEmpty) parts.add(v.locationDescription);
+  return SearchHit(
+    id: 'vendor:${v.id}',
+    kind: SearchHitKind.vendor,
+    title: v.name,
+    subtitle: parts.isEmpty ? null : parts.join(' • '),
+    categoryKey: v.category == 'drink' ? 'drink' : 'food',
+    score: 0,
+    payload: v,
+    vendorId: v.id,
+  );
+}
+
+SearchHit _menuHit(Vendor v, MenuItem m) {
+  final slug = m.name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
+  return SearchHit(
+    id: 'menu:${v.id}:$slug',
+    kind: SearchHitKind.menuItem,
+    title: m.name,
+    subtitle: 'at ${v.name}'
+        '${v.locationDescription.isNotEmpty ? ' — ${v.locationDescription}' : ''}',
+    categoryKey: v.category == 'drink' ? 'drink' : 'food',
+    score: 0,
+    payload: m,
+    vendorId: v.id,
+  );
+}
+
+String _humanCategoryFallback(String key) {
+  if (key.isEmpty) return '';
+  return key[0].toUpperCase() + key.substring(1);
 }
