@@ -354,10 +354,95 @@ class _MapScreenState extends ConsumerState<MapScreen>
               ),
             ),
           ),
+
+          // Parent-friendly quick essentials (bottom-LEFT). One-tap "find
+          // nearest restroom / nursing room / first aid" so harried parents
+          // never have to scroll through a list while juggling kids.
+          Positioned(
+            left: 12,
+            bottom: 24,
+            child: SafeArea(
+              minimum: const EdgeInsets.only(bottom: 8),
+              child: _EssentialsFabStack(
+                onRestroom: () => _findNearestEssential(
+                  kind: _EssentialKind.restroom,
+                  buildings:
+                      fairAsync.asData?.value.buildings ?? const [],
+                  userPos: userPos,
+                ),
+                onNursing: () => _findNearestEssential(
+                  kind: _EssentialKind.nursing,
+                  buildings:
+                      fairAsync.asData?.value.buildings ?? const [],
+                  userPos: userPos,
+                ),
+                onFirstAid: () => _findNearestEssential(
+                  kind: _EssentialKind.firstAid,
+                  buildings:
+                      fairAsync.asData?.value.buildings ?? const [],
+                  userPos: userPos,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
+
+  /// Find the nearest building matching one of the parent-essential
+  /// categories (restroom / nursing / first aid), focus it, and fly there.
+  /// Falls back to the fair centre as the reference point when the user's
+  /// location isn't known. Shows a friendly snack if nothing matches.
+  void _findNearestEssential({
+    required _EssentialKind kind,
+    required List<Building> buildings,
+    required LatLng? userPos,
+  }) {
+    bool matches(Building b) {
+      final n = b.name.toLowerCase();
+      final altLower = b.altNames.map((a) => a.toLowerCase()).toList();
+      switch (kind) {
+        case _EssentialKind.restroom:
+          return b.category == 'restroom' || n.contains('restroom');
+        case _EssentialKind.nursing:
+          return b.nursingRoom ||
+              n.contains('nursing') ||
+              altLower.any((a) => a.contains('nursing'));
+        case _EssentialKind.firstAid:
+          return b.category == 'firstaid' ||
+              n.contains('first aid') ||
+              n.contains('medical') ||
+              n.contains('aid station');
+      }
+    }
+
+    final candidates = [for (final b in buildings) if (matches(b)) b];
+    if (candidates.isEmpty) {
+      _showSnack("Couldn't find a nearby ${kind.friendlyLabel}.");
+      return;
+    }
+    final ref = userPos ?? FairConstants.fairCenter;
+    candidates.sort((a, b) =>
+        _haversine(ref, a.location).compareTo(_haversine(ref, b.location)));
+    final nearest = candidates.first;
+    setState(() {
+      _focusedBuilding = nearest;
+      _focusedVendor = null;
+    });
+    _flyTo(nearest.location, 18.0);
+  }
+}
+
+/// Tag for the three quick-essential categories rendered on the FAB stack.
+enum _EssentialKind { restroom, nursing, firstAid }
+
+extension _EssentialKindX on _EssentialKind {
+  String get friendlyLabel => switch (this) {
+        _EssentialKind.restroom => 'restroom',
+        _EssentialKind.nursing => 'nursing room',
+        _EssentialKind.firstAid => 'first aid station',
+      };
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -1119,6 +1204,128 @@ class _FocusChip extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Quick-essentials FAB stack (bottom-LEFT).
+//
+// Three small inline-labeled pill FABs so a parent juggling kids can
+// surface the nearest restroom / nursing room / first-aid station with a
+// single tap. Sits on the opposite corner from the existing zoom/filter
+// _ControlStack so the right-thumb cluster is untouched.
+// ─────────────────────────────────────────────────────────────────────────
+
+class _EssentialsFabStack extends StatelessWidget {
+  const _EssentialsFabStack({
+    required this.onRestroom,
+    required this.onNursing,
+    required this.onFirstAid,
+  });
+
+  final VoidCallback onRestroom;
+  final VoidCallback onNursing;
+  final VoidCallback onFirstAid;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _EssentialPillFab(
+          icon: Symbols.wc_rounded,
+          label: 'Restroom',
+          tooltip: 'Find nearest restroom',
+          onTap: onRestroom,
+        ),
+        const SizedBox(height: 8),
+        _EssentialPillFab(
+          icon: Symbols.child_care_rounded,
+          label: 'Nursing',
+          tooltip: 'Find nearest nursing room',
+          onTap: onNursing,
+        ),
+        const SizedBox(height: 8),
+        _EssentialPillFab(
+          icon: Symbols.medical_services_rounded,
+          label: 'First aid',
+          tooltip: 'Find nearest first aid station',
+          onTap: onFirstAid,
+        ),
+      ],
+    );
+  }
+}
+
+/// A short inline-labeled pill FAB. Brand-accented border + icon, white
+/// fill, ≥40dp tap height. Wraps Tooltip + Semantics for screen readers.
+class _EssentialPillFab extends StatelessWidget {
+  const _EssentialPillFab({
+    required this.icon,
+    required this.label,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      label: tooltip,
+      child: Tooltip(
+        message: tooltip,
+        child: Material(
+          color: theme.colorScheme.surface,
+          elevation: 4,
+          shadowColor: Colors.black.withValues(alpha: 0.22),
+          borderRadius: BorderRadius.circular(999),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(999),
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 40),
+              padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(
+                  color: FairColors.brand.withValues(alpha: 0.35),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 24,
+                    height: 24,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: FairColors.brand.withValues(alpha: 0.14),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(icon, color: FairColors.brand, size: 16),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    label,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: FairColors.brand,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),
