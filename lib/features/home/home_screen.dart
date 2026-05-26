@@ -749,12 +749,14 @@ class _FairStatus {
             'Missed something? Browse the directory to see what we had this year.',
       );
     }
-    // During fair.
+    // During fair. Per assets/data/fair_info.json: general admission is
+    // 7 AM – 9 PM; most buildings open 9 AM – 9 PM; fairgrounds stay
+    // open until 11 PM. The 10 PM headline was a fact-bug.
     return const _FairStatus(
       duringFair: true,
       daysUntil: 0,
       headline: 'Open today',
-      subline: '9:00 AM – 10:00 PM',
+      subline: '7:00 AM – 9:00 PM  ·  Buildings 9 AM – 9 PM',
       heroSubtitle: 'Today at the Great Minnesota Get-Together.',
       bannerCopy:
           'Heads up: the Skyride closes 30 minutes before park close.',

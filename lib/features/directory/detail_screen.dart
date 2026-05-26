@@ -139,11 +139,17 @@ class _BuildingBody {
             label: _humanCategory(building.category),
             category: building.category,
           ),
-          if (building.wheelchairAccessible)
+          if (building.wheelchairAccessible == true)
             const CategoryChip(
               label: 'Accessible',
               icon: Symbols.accessible_rounded,
               color: FairColors.success,
+            )
+          else if (building.wheelchairAccessible == false)
+            const CategoryChip(
+              label: 'Limited access',
+              icon: Symbols.accessible_forward_rounded,
+              color: FairColors.warning,
             ),
           if (building.nursingRoom)
             const CategoryChip(

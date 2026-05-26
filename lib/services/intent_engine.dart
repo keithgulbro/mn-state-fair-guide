@@ -484,7 +484,7 @@ class IntentEngine {
         'handicap parking',
         'ada parking',
       ],
-    ).where((b) => b.wheelchairAccessible).toList();
+    ).where((b) => b.wheelchairAccessible == true).toList();
 
     if (lots.isEmpty) {
       return const IntentResult(

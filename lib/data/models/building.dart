@@ -15,7 +15,7 @@ class Building {
     this.altNames = const [],
     this.amenities = const [],
     this.imageUrl,
-    this.wheelchairAccessible = true,
+    this.wheelchairAccessible,
     this.nursingRoom = false,
   });
 
@@ -32,7 +32,12 @@ class Building {
   final List<String> altNames;
   final List<String> amenities;
   final String? imageUrl;
-  final bool wheelchairAccessible;
+
+  /// `true` if confirmed-accessible, `false` if known to have access issues,
+  /// `null` if undetermined. Distinguishing absent-data from confirmed-true
+  /// keeps the building sheet honest — otherwise every untagged building
+  /// renders a green "Wheelchair accessible" badge that isn't backed by data.
+  final bool? wheelchairAccessible;
   final bool nursingRoom;
 
   /// Concatenated text used by the fuzzy search index.
@@ -61,7 +66,7 @@ class Building {
           const [],
       amenities: (j['amenities'] as List?)?.cast<String>() ?? const [],
       imageUrl: j['image_url'] as String?,
-      wheelchairAccessible: (j['wheelchair_accessible'] as bool?) ?? true,
+      wheelchairAccessible: j['wheelchair_accessible'] as bool?,
       nursingRoom: (j['nursing_room'] as bool?) ?? false,
     );
   }
