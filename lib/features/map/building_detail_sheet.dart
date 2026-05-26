@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -45,6 +46,10 @@ class BuildingDetailSheet extends ConsumerWidget {
     final happeningHere = fairAsync.maybeWhen(
       data: (d) => _eventsHereSoon(d.events, building.id),
       orElse: () => const <FairEvent>[],
+    );
+    final livestock = fairAsync.maybeWhen(
+      data: (d) => d.livestockByBuildingId[building.id],
+      orElse: () => null,
     );
 
     return _SheetSurface(
@@ -149,6 +154,31 @@ class BuildingDetailSheet extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             for (final e in happeningHere) _EventRow(event: e),
+          ],
+          if (livestock != null && livestock.breeds.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            Text(
+              'Breeds shown here',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final b in livestock.breeds)
+                  _BreedChip(label: b, color: cat.color),
+              ],
+            ),
+          ],
+          if (livestock != null && livestock.funFacts.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            _FunFactTile(
+              facts: livestock.funFacts,
+              accent: cat.color,
+            ),
           ],
           if (nearby.isNotEmpty) ...[
             const SizedBox(height: 24),
@@ -481,6 +511,163 @@ class _VendorRow extends StatelessWidget {
                 Icon(
                   Symbols.chevron_right_rounded,
                   color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Small pill listing one breed shown at this barn. Distinct from `_Pill`
+/// (which is reused for category and amenity badges) so the breed wrap can
+/// stay tight even with 10+ entries.
+class _BreedChip extends StatelessWidget {
+  const _BreedChip({required this.label, required this.color});
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: color.withValues(alpha: 0.25)),
+      ),
+      child: Text(
+        label,
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: color.computeLuminance() < 0.45 ? color : FairColors.ink,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+}
+
+/// "Did you know?" tile that rotates through the exhibit's [funFacts] —
+/// auto-advances every 6s and also advances on tap so a curious fairgoer
+/// can fly through them. Stateful so the timer survives sheet rebuilds.
+class _FunFactTile extends StatefulWidget {
+  const _FunFactTile({required this.facts, required this.accent});
+  final List<String> facts;
+  final Color accent;
+
+  @override
+  State<_FunFactTile> createState() => _FunFactTileState();
+}
+
+class _FunFactTileState extends State<_FunFactTile> {
+  int _index = 0;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _startTimer();
+  }
+
+  @override
+  void didUpdateWidget(covariant _FunFactTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.facts != widget.facts) {
+      _index = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _startTimer() {
+    _timer?.cancel();
+    if (widget.facts.length <= 1) return;
+    _timer = Timer.periodic(const Duration(seconds: 6), (_) => _advance());
+  }
+
+  void _advance() {
+    if (!mounted || widget.facts.isEmpty) return;
+    setState(() {
+      _index = (_index + 1) % widget.facts.length;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final fact = widget.facts[_index.clamp(0, widget.facts.length - 1)];
+    return Semantics(
+      label: 'Did you know? $fact',
+      button: widget.facts.length > 1,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: widget.facts.length > 1
+              ? () {
+                  _advance();
+                  _startTimer();
+                }
+              : null,
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: widget.accent.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: widget.accent.withValues(alpha: 0.25)),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Symbols.lightbulb_rounded,
+                  size: 22,
+                  color: widget.accent,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Did you know?',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: widget.accent.computeLuminance() < 0.45
+                              ? widget.accent
+                              : FairColors.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        child: Text(
+                          fact,
+                          key: ValueKey<int>(_index),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            height: 1.4,
+                            color: theme.colorScheme.onSurface,
+                          ),
+                        ),
+                      ),
+                      if (widget.facts.length > 1) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          '${_index + 1} of ${widget.facts.length} · tap for more',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
               ],
             ),

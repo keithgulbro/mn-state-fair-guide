@@ -11,6 +11,7 @@ import '../../data/models/event.dart';
 import '../../data/models/new_food.dart';
 import '../../data/models/vendor.dart';
 import '../../data/repositories/fair_repository.dart';
+import '../map/map_focus.dart';
 import '../personas/persona.dart';
 import '../personas/persona_notifier.dart';
 
@@ -85,6 +86,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         setState(() => _announcementVisible = false),
                   ),
                 ],
+                const _TonightAtGrandstandTile(),
                 const SizedBox(height: 24),
                 Text(
                   'What can I help you with?',
@@ -134,6 +136,218 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// Tonight at the Grandstand tile
+// ---------------------------------------------------------------------------
+
+/// Surfaces the next/today Grandstand concert near the top of the home feed.
+///
+/// Why this exists: the music persona reported the Grandstand-photo hero
+/// route to parking, and tonight's headliner was buried under New Foods.
+/// This tile pulls tonight's concert (or the next upcoming one) to the top
+/// for personas that explicitly want it — music, first-time fairgoers, and
+/// the default (no-persona) state. Other personas (foodie, family, teen,
+/// livestock, accessibility) deliberately don't see it, to keep their home
+/// digest on-topic.
+///
+/// Selection rule:
+///   1. The next concert that is happening *today* and hasn't ended yet
+///      (`now` is before `end`), OR
+///   2. If nothing today qualifies, the soonest upcoming concert.
+/// Hides entirely if neither is found.
+class _TonightAtGrandstandTile extends ConsumerWidget {
+  const _TonightAtGrandstandTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final persona = ref.watch(personaProvider);
+    if (!_isRelevantPersona(persona)) return const SizedBox.shrink();
+
+    final dataAsync = ref.watch(fairDataProvider);
+    final data = dataAsync.valueOrNull;
+    if (data == null) return const SizedBox.shrink();
+
+    final now = DateTime.now();
+    final pick = _pickConcert(data.events, now);
+    if (pick == null) return const SizedBox.shrink();
+
+    final isToday = pick.start.year == now.year &&
+        pick.start.month == now.month &&
+        pick.start.day == now.day;
+    final eyebrow = isToday ? 'TONIGHT' : 'COMING UP';
+
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final accent = FairColors.lakeBlueDark;
+
+    final timeLabel = isToday
+        ? DateFormat.jm().format(pick.start)
+        : '${DateFormat.MMMd().format(pick.start)} · '
+            '${DateFormat.jm().format(pick.start)}';
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: FairCard.tappable(
+        onTap: () => _focusGrandstand(context, ref, data),
+        categoryColor: accent,
+        semanticLabel:
+            '$eyebrow at the Grandstand: ${pick.name}, $timeLabel. '
+            'Tap to find the Grandstand on the map.',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    Symbols.music_note_rounded,
+                    size: 24,
+                    color: accent,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '$eyebrow AT THE GRANDSTAND',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: accent,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        pick.name,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                InfoPill(
+                  icon: Symbols.schedule_rounded,
+                  label: timeLabel,
+                  color: accent,
+                ),
+                if (pick.priceRange != null && pick.priceRange!.isNotEmpty)
+                  InfoPill(
+                    icon: Symbols.confirmation_number_rounded,
+                    label: pick.priceRange!,
+                    color: FairColors.barnRed,
+                  )
+                else if (!pick.ticketed)
+                  const InfoPill(
+                    icon: Symbols.celebration_rounded,
+                    label: 'Free',
+                    color: FairColors.pineGreen,
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Icon(
+                  Symbols.directions_walk_rounded,
+                  size: 18,
+                  color: scheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  'Find the Grandstand',
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: accent,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const Spacer(),
+                Icon(
+                  Symbols.chevron_right_rounded,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Tile is shown only to personas that explicitly care about Grandstand
+  /// concerts: music lovers, first-time fairgoers, and the unset (default)
+  /// persona. Foodie/family/teen/livestock/accessibility skip it.
+  static bool _isRelevantPersona(Persona? p) {
+    if (p == null) return true;
+    return p.id == Persona.music.id || p.id == Persona.explorer.id;
+  }
+
+  /// Picks the concert to spotlight:
+  ///   1. The earliest concert that is happening today and hasn't ended.
+  ///   2. Otherwise, the soonest upcoming concert.
+  static FairEvent? _pickConcert(List<FairEvent> events, DateTime now) {
+    final concerts = events.where((e) => e.category == 'concert').toList()
+      ..sort((a, b) => a.start.compareTo(b.start));
+    if (concerts.isEmpty) return null;
+
+    final todayPick = concerts.firstWhere(
+      (e) =>
+          e.start.year == now.year &&
+          e.start.month == now.month &&
+          e.start.day == now.day &&
+          now.isBefore(e.end),
+      orElse: () => _sentinel,
+    );
+    if (!identical(todayPick, _sentinel)) return todayPick;
+
+    final upcoming = concerts.firstWhere(
+      (e) => e.start.isAfter(now),
+      orElse: () => _sentinel,
+    );
+    if (!identical(upcoming, _sentinel)) return upcoming;
+    return null;
+  }
+
+  static void _focusGrandstand(
+      BuildContext context, WidgetRef ref, FairData data) {
+    final grandstand = data.buildingById['grandstand'];
+    if (grandstand != null) {
+      ref.read(mapFocusProvider.notifier).focusBuilding(grandstand);
+    }
+    context.go('/map');
+  }
+}
+
+/// Sentinel used by `firstWhere` to distinguish "no match" from a real
+/// FairEvent without resorting to nullable iterables.
+final FairEvent _sentinel = FairEvent(
+  id: '__none__',
+  name: '',
+  category: '',
+  start: DateTime.fromMillisecondsSinceEpoch(0),
+  end: DateTime.fromMillisecondsSinceEpoch(0),
+  description: '',
+);
 
 // ---------------------------------------------------------------------------
 // Status card

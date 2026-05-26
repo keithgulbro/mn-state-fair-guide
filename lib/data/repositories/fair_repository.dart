@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/building.dart';
 import '../models/event.dart';
 import '../models/fair_info.dart';
+import '../models/livestock_exhibit.dart';
 import '../models/new_food.dart';
 import '../models/vendor.dart';
 
@@ -55,12 +56,18 @@ class FairRepository {
       NewFood.fromJson,
       fallbackPath: 'assets/data/new_foods_2025.json',
     );
+    final livestockExhibits = await _loadList(
+      'assets/data/livestock.json',
+      'exhibits',
+      LivestockExhibit.fromJson,
+    );
     final data = FairData(
       info: info,
       buildings: buildings,
       vendors: vendors,
       events: events,
       newFoods: newFoods,
+      livestockExhibits: livestockExhibits,
     );
     _cache = data;
     return data;
@@ -124,17 +131,29 @@ class FairData {
     required this.vendors,
     required this.events,
     required this.newFoods,
+    this.livestockExhibits = const [],
   })  : buildingById = {for (final b in buildings) b.id: b},
-        vendorById = {for (final v in vendors) v.id: v};
+        vendorById = {for (final v in vendors) v.id: v},
+        livestockByBuildingId = {
+          for (final l in livestockExhibits)
+            if (l.buildingId.isNotEmpty) l.buildingId: l,
+        };
 
   final FairInfo info;
   final List<Building> buildings;
   final List<Vendor> vendors;
   final List<FairEvent> events;
   final List<NewFood> newFoods;
+  final List<LivestockExhibit> livestockExhibits;
 
   final Map<String, Building> buildingById;
   final Map<String, Vendor> vendorById;
+
+  /// Indexed by building id — note multiple exhibits can share a building
+  /// (e.g. the Sheep & Poultry Barn houses sheep, poultry, rabbits, goats).
+  /// This map keeps only the last-loaded exhibit per building; UI code that
+  /// wants every exhibit at a building should filter [livestockExhibits].
+  final Map<String, LivestockExhibit> livestockByBuildingId;
 
   Iterable<FairEvent> eventsOn(DateTime day) =>
       events.where((e) => e.occursOn(day));
