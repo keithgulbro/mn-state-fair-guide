@@ -1,37 +1,125 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Per-user UI / accessibility preferences persisted via SharedPreferences.
-///
-/// Each preference is a separate provider so a widget only rebuilds when
-/// the specific knob it watches changes (rather than the whole bag).
-class AppPreferences {
-  AppPreferences(this._prefs);
-  final SharedPreferences _prefs;
+import '../personas/persona_notifier.dart' show sharedPreferencesProvider;
 
-  // Keys
+/// Snapshot of per-user UI / accessibility preferences. Immutable so widgets
+/// that watch [appPreferencesProvider] rebuild via reference equality when any
+/// knob changes.
+class AppPreferences {
+  const AppPreferences({
+    this.textScale = 1.0,
+    this.reduceMotion = false,
+    this.highContrast = false,
+    this.alwaysAutoSpeak = false,
+  });
+
+  /// Body-copy multiplier. Clamped 0.85–1.6 by the notifier on write.
+  final double textScale;
+
+  /// If true, the app suppresses non-essential animations (carousels, hero
+  /// transitions, large parallax) and propagates `disableAnimations` to
+  /// MediaQuery so Flutter's own animations shorten.
+  final bool reduceMotion;
+
+  /// If true, themes tighten outlines and bump foreground text to pure
+  /// black/white for sharper edges.
+  final bool highContrast;
+
+  /// If true, the AI assistant speaks every answer aloud whether the user
+  /// spoke or typed the question. Defaults to off (only spoken when user
+  /// used voice input) to avoid surprising people in public.
+  final bool alwaysAutoSpeak;
+
+  AppPreferences copyWith({
+    double? textScale,
+    bool? reduceMotion,
+    bool? highContrast,
+    bool? alwaysAutoSpeak,
+  }) {
+    return AppPreferences(
+      textScale: textScale ?? this.textScale,
+      reduceMotion: reduceMotion ?? this.reduceMotion,
+      highContrast: highContrast ?? this.highContrast,
+      alwaysAutoSpeak: alwaysAutoSpeak ?? this.alwaysAutoSpeak,
+    );
+  }
+}
+
+/// Persists the accessibility / display knobs via SharedPreferences. Mirrors
+/// the pattern in [PersonaNotifier] — restore on construction, write on each
+/// setter so the next cold start picks the values up.
+class AppPreferencesNotifier extends StateNotifier<AppPreferences> {
+  AppPreferencesNotifier(this._prefs) : super(const AppPreferences()) {
+    _restore();
+  }
+
+  // Storage keys
   static const _kTextScale = 'pref_text_scale';
   static const _kReduceMotion = 'pref_reduce_motion';
   static const _kHighContrast = 'pref_high_contrast';
   static const _kAutoSpeak = 'pref_auto_speak';
 
-  double get textScale => _prefs.getDouble(_kTextScale) ?? 1.0;
-  Future<void> setTextScale(double v) => _prefs.setDouble(_kTextScale, v);
+  // Clamp bounds — kept here so UI sliders can reference them and stay in
+  // sync with what we'll actually persist.
+  static const double minTextScale = 0.85;
+  static const double maxTextScale = 1.6;
 
-  bool get reduceMotion => _prefs.getBool(_kReduceMotion) ?? false;
-  Future<void> setReduceMotion(bool v) => _prefs.setBool(_kReduceMotion, v);
+  final SharedPreferences _prefs;
 
-  bool get highContrast => _prefs.getBool(_kHighContrast) ?? false;
-  Future<void> setHighContrast(bool v) => _prefs.setBool(_kHighContrast, v);
+  void _restore() {
+    state = AppPreferences(
+      textScale: _clampScale(_prefs.getDouble(_kTextScale) ?? 1.0),
+      reduceMotion: _prefs.getBool(_kReduceMotion) ?? false,
+      highContrast: _prefs.getBool(_kHighContrast) ?? false,
+      alwaysAutoSpeak: _prefs.getBool(_kAutoSpeak) ?? false,
+    );
+  }
 
-  /// If true, the AI assistant speaks every answer aloud whether the user
-  /// spoke or typed the question. Defaults to off (only spoken when user
-  /// used voice input) to avoid surprising people in public.
-  bool get alwaysAutoSpeak => _prefs.getBool(_kAutoSpeak) ?? false;
-  Future<void> setAlwaysAutoSpeak(bool v) => _prefs.setBool(_kAutoSpeak, v);
+  Future<void> setTextScale(double v) async {
+    final clamped = _clampScale(v);
+    state = state.copyWith(textScale: clamped);
+    await _prefs.setDouble(_kTextScale, clamped);
+  }
+
+  Future<void> setReduceMotion(bool v) async {
+    state = state.copyWith(reduceMotion: v);
+    await _prefs.setBool(_kReduceMotion, v);
+  }
+
+  Future<void> setHighContrast(bool v) async {
+    state = state.copyWith(highContrast: v);
+    await _prefs.setBool(_kHighContrast, v);
+  }
+
+  Future<void> setAlwaysAutoSpeak(bool v) async {
+    state = state.copyWith(alwaysAutoSpeak: v);
+    await _prefs.setBool(_kAutoSpeak, v);
+  }
+
+  static double _clampScale(double v) =>
+      v.clamp(minTextScale, maxTextScale).toDouble();
 }
 
-final appPreferencesProvider = FutureProvider<AppPreferences>((ref) async {
-  final prefs = await SharedPreferences.getInstance();
-  return AppPreferences(prefs);
+/// Stand-in used during first-frame hydration (before SharedPreferences
+/// resolves). Reads return defaults; writes are dropped on the floor and the
+/// real notifier replaces this once prefs land.
+class _DummyPrefs implements SharedPreferences {
+  @override
+  double? getDouble(String key) => null;
+  @override
+  bool? getBool(String key) => null;
+  @override
+  Future<bool> setDouble(String key, double value) async => true;
+  @override
+  Future<bool> setBool(String key, bool value) async => true;
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+final appPreferencesProvider =
+    StateNotifierProvider<AppPreferencesNotifier, AppPreferences>((ref) {
+  final prefsAsync = ref.watch(sharedPreferencesProvider);
+  final prefs = prefsAsync.valueOrNull;
+  return AppPreferencesNotifier(prefs ?? _DummyPrefs());
 });

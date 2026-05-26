@@ -9,10 +9,11 @@ import '../../core/theme/fair_colors.dart';
 import '../../core/widgets/widgets.dart';
 import '../personas/persona.dart';
 import '../personas/persona_notifier.dart';
+import 'preferences.dart';
 
 /// Accessibility + preferences hub. Surfaces the persona, lets users
-/// open the picker, and links out to the official site, accessibility
-/// services page, and lost-and-found info.
+/// open the picker, exposes display/motion/contrast knobs, and links out to
+/// the official site, accessibility services page, and lost-and-found info.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -28,9 +29,16 @@ class SettingsScreen extends ConsumerWidget {
         title: const Text('Settings'),
         backgroundColor: scheme.surface,
         leading: IconButton(
-          tooltip: 'Back to home',
+          tooltip: 'Back',
           icon: const Icon(Symbols.arrow_back_rounded),
-          onPressed: () => context.go('/'),
+          onPressed: () {
+            final router = GoRouter.of(context);
+            if (router.canPop()) {
+              router.pop();
+            } else {
+              router.go('/');
+            }
+          },
         ),
       ),
       body: ListView(
@@ -42,6 +50,13 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           _PersonaRow(persona: persona),
+          const SizedBox(height: 24),
+          SectionHeader(
+            title: 'Display & motion',
+            subtitle: 'Make the app easier on your eyes and ears.',
+          ),
+          const SizedBox(height: 8),
+          const _DisplayAndMotionGroup(),
           const SizedBox(height: 24),
           SectionHeader(
             title: 'Help',
@@ -111,6 +126,179 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                 ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Grouped tile container for the four accessibility knobs. Watches the
+/// preferences notifier so each flip / drag updates immediately and persists
+/// to SharedPreferences.
+class _DisplayAndMotionGroup extends ConsumerWidget {
+  const _DisplayAndMotionGroup();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final prefs = ref.watch(appPreferencesProvider);
+    final notifier = ref.read(appPreferencesProvider.notifier);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: scheme.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          _TextSizeRow(
+            value: prefs.textScale,
+            onChanged: notifier.setTextScale,
+          ),
+          Divider(height: 1, color: scheme.outlineVariant),
+          SwitchListTile(
+            secondary: const Icon(Symbols.motion_blur_rounded),
+            title: const Text('Reduce motion'),
+            subtitle: const Text(
+                'Calmer transitions — no carousels auto-advancing.'),
+            value: prefs.reduceMotion,
+            onChanged: notifier.setReduceMotion,
+          ),
+          Divider(height: 1, color: scheme.outlineVariant),
+          SwitchListTile(
+            secondary: const Icon(Symbols.contrast_rounded),
+            title: const Text('High contrast'),
+            subtitle:
+                const Text('Sharper outlines and stronger text colors.'),
+            value: prefs.highContrast,
+            onChanged: notifier.setHighContrast,
+          ),
+          Divider(height: 1, color: scheme.outlineVariant),
+          SwitchListTile(
+            secondary: const Icon(Symbols.volume_up_rounded),
+            title: const Text('Always read answers aloud'),
+            subtitle: const Text(
+                'AI assistant speaks every reply, even when you type.'),
+            value: prefs.alwaysAutoSpeak,
+            onChanged: notifier.setAlwaysAutoSpeak,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Slider row for text scale + a tappable preview chip that renders sample
+/// copy at the chosen multiplier so people can feel the change before
+/// committing. Snaps to 0.05 increments between [AppPreferencesNotifier]'s
+/// min/max bounds.
+class _TextSizeRow extends StatefulWidget {
+  const _TextSizeRow({required this.value, required this.onChanged});
+  final double value;
+  final ValueChanged<double> onChanged;
+
+  @override
+  State<_TextSizeRow> createState() => _TextSizeRowState();
+}
+
+class _TextSizeRowState extends State<_TextSizeRow> {
+  bool _previewActive = false;
+
+  static const _min = AppPreferencesNotifier.minTextScale;
+  static const _max = AppPreferencesNotifier.maxTextScale;
+  // 0.85 → 1.60 in 0.05 steps = 15 divisions.
+  static const _divisions = 15;
+
+  double _snap(double v) {
+    const step = 0.05;
+    final snapped = (v / step).round() * step;
+    return double.parse(snapped.toStringAsFixed(2));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final percent = (widget.value * 100).round();
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Symbols.format_size_rounded,
+                  color: scheme.onSurfaceVariant),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text('Text size', style: theme.textTheme.titleMedium),
+              ),
+              Text(
+                '$percent%',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ],
+          ),
+          Slider(
+            value: widget.value.clamp(_min, _max),
+            min: _min,
+            max: _max,
+            divisions: _divisions,
+            label: '$percent%',
+            onChanged: (v) => widget.onChanged(_snap(v)),
+          ),
+          const SizedBox(height: 4),
+          Semantics(
+            button: true,
+            label: 'Tap to preview text at $percent percent',
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: () =>
+                  setState(() => _previewActive = !_previewActive),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 14, vertical: 12),
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHigh,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: scheme.outlineVariant),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      _previewActive
+                          ? Symbols.visibility_rounded
+                          : Symbols.touch_app_rounded,
+                      size: 20,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        _previewActive
+                            ? 'Mini donuts, sweet corn, blue ribbons.'
+                            : 'Tap to preview',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontSize: (theme.textTheme.bodyMedium?.fontSize ??
+                                  14) *
+                              widget.value,
+                          height: 1.3,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

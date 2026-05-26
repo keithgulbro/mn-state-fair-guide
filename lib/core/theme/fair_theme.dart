@@ -7,11 +7,27 @@ import 'fair_typography.dart';
 class FairTheme {
   FairTheme._();
 
-  static ThemeData light() => _build(Brightness.light);
-  static ThemeData dark() => _build(Brightness.dark);
+  static ThemeData light({bool highContrast = false}) =>
+      _build(Brightness.light, highContrast: highContrast);
+  static ThemeData dark({bool highContrast = false}) =>
+      _build(Brightness.dark, highContrast: highContrast);
 
-  static ThemeData _build(Brightness brightness) {
+  static ThemeData _build(Brightness brightness, {bool highContrast = false}) {
     final isDark = brightness == Brightness.dark;
+    // High-contrast: bump body text to pure black/white and tighten the two
+    // outline tokens up to onSurface so card edges, dividers, and input
+    // borders read crisply against backgrounds.
+    final onSurfaceBase = isDark ? Colors.white : FairColors.ink;
+    final onSurface = highContrast
+        ? (isDark ? Colors.white : Colors.black)
+        : onSurfaceBase;
+    final outline = highContrast
+        ? onSurface
+        : (isDark ? FairColors.nightLine : FairColors.hayline);
+    final outlineVariant = highContrast
+        ? onSurface
+        : (isDark ? const Color(0xFF20262E) : const Color(0xFFEAE2CB));
+
     final scheme = ColorScheme(
       brightness: brightness,
       primary: FairColors.barnRed,
@@ -32,7 +48,7 @@ class FairTheme {
       error: FairColors.danger,
       onError: Colors.white,
       surface: isDark ? FairColors.nightSky : FairColors.cream,
-      onSurface: isDark ? Colors.white : FairColors.ink,
+      onSurface: onSurface,
       surfaceContainerLowest:
           isDark ? const Color(0xFF0B0E12) : FairColors.paper,
       surfaceContainerLow:
@@ -42,11 +58,11 @@ class FairTheme {
           isDark ? const Color(0xFF1F252E) : const Color(0xFFF5EFE0),
       surfaceContainerHighest:
           isDark ? const Color(0xFF263038) : const Color(0xFFEFE6CE),
-      onSurfaceVariant:
-          isDark ? const Color(0xFFCBD3DD) : FairColors.inkSoft,
-      outline: isDark ? FairColors.nightLine : FairColors.hayline,
-      outlineVariant:
-          isDark ? const Color(0xFF20262E) : const Color(0xFFEAE2CB),
+      onSurfaceVariant: highContrast
+          ? onSurface
+          : (isDark ? const Color(0xFFCBD3DD) : FairColors.inkSoft),
+      outline: outline,
+      outlineVariant: outlineVariant,
       shadow: Colors.black,
       scrim: Colors.black54,
       inverseSurface: isDark ? FairColors.cream : FairColors.nightSky,
