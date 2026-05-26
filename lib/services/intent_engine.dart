@@ -32,6 +32,21 @@ enum IntentKind {
   accessibleParking,
   /// "Where can my kid see baby animals?" — points to Miracle of Birth.
   babyAnimals,
+  /// "Where's the closest changing table?" / "diaper" / "family restroom".
+  /// Returns family restrooms (typically tagged with a nursing space).
+  changingTable,
+  /// "Where's a nursing room?" / "lactation" / "nurse my baby" — routes
+  /// to a building with [Building.nursingRoom] == true.
+  nursingRoom,
+  /// "Water fountain" / "water bottle filler" / "drinking water" — surfaces
+  /// known refill locations across the grounds.
+  waterFountain,
+  /// "Where's an ATM?" / "cash machine" / "I need cash" — buildings with
+  /// category == 'atm'.
+  atmNearby,
+  /// "Best ride for a 4-year-old" / "kidway" / "toddler rides" — surfaces
+  /// the Kidway anchor plus a short list of pint-sized rides.
+  kidwayRide,
   unknown,
 }
 
@@ -128,6 +143,14 @@ class IntentEngine {
     if (_isAccessibleParking(text)) return _resolveAccessibleParking(origin);
     if (_isBabyAnimals(text)) return _resolveBabyAnimals(origin);
     if (_isRestBreak(text)) return _resolveRestBreak(origin);
+    // Family / accessibility intents are more specific than the generic
+    // bathroom branch — keep them above it so "changing table" doesn't
+    // get swallowed by the "restroom" pattern.
+    if (_isChangingTable(text)) return _resolveChangingTable(origin);
+    if (_isNursingRoom(text)) return _resolveNursingRoom(origin);
+    if (_isWaterFountain(text)) return _resolveWaterFountain(origin);
+    if (_isAtm(text)) return _resolveAtm(origin);
+    if (_isKidwayRide(text)) return _resolveKidwayRide(origin);
     if (_isBathroom(text)) return _resolveBathroom(origin);
     if (_isNewFoods(text)) return _resolveNewFoods();
     if (_isConcert(text)) return _resolveConcert(text);
@@ -271,6 +294,41 @@ class IntentEngine {
     r"\b(sit\s*down|somewhere\s*to\s*sit|seat(ing)?\s*area|rest\s*(area|spot)|i'?m\s*tired|need\s*a\s*(rest|break|seat|sit)|bench|put\s*my\s*feet\s*up)\b",
   );
 
+  /// "Changing table", "diaper", "family restroom", "changing station" —
+  /// caregivers needing a flat surface to change a baby. Family restrooms
+  /// double as the canonical answer here.
+  static final RegExp _changingTableRe = RegExp(
+    r'\b(changing\s*(table|station|room)|diaper(?:\s*change)?|family\s*(restroom|bathroom))\b',
+  );
+
+  /// "Nursing room", "lactation room", "nurse my baby", "breastfeed".
+  /// We deliberately don't match the bare verb "nurse" — it collides with
+  /// the first-aid "nurse" keyword.
+  static final RegExp _nursingRoomRe = RegExp(
+    r"\b(nursing\s*(room|space|mother|pavilion)|lactation(?:\s*room)?|nurse\s*my\s*baby|breast\s*feed|breastfeed(?:ing)?|pump(?:ing)?\s*room)\b",
+  );
+
+  /// "Water fountain", "water bottle filler", "drinking water", "refill
+  /// my water", "thirsty".
+  static final RegExp _waterFountainRe = RegExp(
+    r"\b(water\s*(fountain|bottle|refill|filler|station)|drinking\s*(water|fountain)|bottle\s*fill|refill\s*(my\s*)?(water|bottle))\b",
+  );
+
+  /// "ATM", "cash machine", "need cash", "where can i get cash". We avoid
+  /// matching the standalone word "cash" because it shows up in vendor
+  /// names ("cash only") and food chatter.
+  static final RegExp _atmRe = RegExp(
+    r'\b(atm|cash\s*machine|cashpoint|cash\s*(point|stop)|need\s*cash|get\s*cash|withdraw\s*(money|cash))\b',
+  );
+
+  /// "Kidway", "rides for a 4-year-old", "toddler rides", "kid rides",
+  /// "little kids rides". We treat anything that combines an age cue
+  /// ("4 year old", "toddler", "preschool") with the word "ride" as a
+  /// match too.
+  static final RegExp _kidwayRideRe = RegExp(
+    r'\b(kidway|toddler\s*rides?|kid(?:die)?\s*rides?|rides?\s*for\s*(a\s*)?(toddler|preschool|little\s*kid|kid|child|\d+\s*[-\s]*year[-\s]*old)|best\s*rides?\s*for\s*(a\s*)?(4|four|3|three|five|5)\s*[-\s]*year[-\s]*old|little\s*kids?\s*rides?)\b',
+  );
+
   bool _isBathroom(String t) => _bathroomRe.hasMatch(t);
   bool _isFirstAid(String t) => _firstAidRe.hasMatch(t);
   bool _isFairHours(String t) =>
@@ -285,6 +343,11 @@ class IntentEngine {
   bool _isAccessibleParking(String t) => _accessibleParkingRe.hasMatch(t);
   bool _isBabyAnimals(String t) => _babyAnimalsRe.hasMatch(t);
   bool _isRestBreak(String t) => _restBreakRe.hasMatch(t);
+  bool _isChangingTable(String t) => _changingTableRe.hasMatch(t);
+  bool _isNursingRoom(String t) => _nursingRoomRe.hasMatch(t);
+  bool _isWaterFountain(String t) => _waterFountainRe.hasMatch(t);
+  bool _isAtm(String t) => _atmRe.hasMatch(t);
+  bool _isKidwayRide(String t) => _kidwayRideRe.hasMatch(t);
 
   // ---------------------------------------------------------------------------
   // Resolvers
@@ -621,6 +684,329 @@ class IntentEngine {
           "- The lawn at the Leinie Lodge Bandshell\n"
           "- Inside the Education Building, Ag-Hort, and 4-H buildings",
       confidence: 0.55,
+    );
+  }
+
+  /// "Where's a changing table?" / "diaper" / "family restroom". Prefer
+  /// restroom-category buildings whose alt-names or descriptions mention
+  /// "changing" or "family restroom"; if the data doesn't expose any,
+  /// fall back to the Family Restroom near Warner Coliseum (a known
+  /// nursing-room building that also has a changing table).
+  IntentResult _resolveChangingTable(LatLng origin) {
+    // First-pass: any restroom whose haystack mentions a changing surface.
+    final restroomMatches = data.buildings.where((b) {
+      final cat = b.category.toLowerCase();
+      if (cat != 'restroom') return false;
+      final hay = b.searchHaystack;
+      return hay.contains('changing') ||
+          hay.contains('family restroom') ||
+          hay.contains('diaper');
+    }).toList();
+
+    // Second-pass: any building that explicitly mentions a changing table
+    // or family restroom (covers the "Family Restroom near Warner" entry
+    // and the Nursing Mothers' Pavilion, both of which are info-category).
+    final descriptionMatches = data.buildings.where((b) {
+      final hay = b.searchHaystack;
+      return hay.contains('changing table') ||
+          hay.contains('changing station') ||
+          hay.contains('family restroom');
+    }).toList();
+
+    // Combine, dedupe by id.
+    final seen = <String>{};
+    final pool = <Building>[];
+    for (final b in [...restroomMatches, ...descriptionMatches]) {
+      if (seen.add(b.id)) pool.add(b);
+    }
+
+    // Fallback: the Family Restroom near Warner (known id) — keeps the
+    // intent useful even when restroom data hasn't been tagged yet.
+    if (pool.isEmpty) {
+      final warner = data.buildingById['nursing-room-warner'];
+      if (warner != null) pool.add(warner);
+    }
+
+    if (pool.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.changingTable,
+        entities: [],
+        spokenAnswer:
+            "I don't have a changing table specifically tagged yet — most "
+            "family restrooms across the fair have one. Try the nearest "
+            "info booth and they'll point you to the closest.",
+        richAnswer:
+            "I don't have a changing-table location tagged yet. **Most "
+            "family restrooms** at the fair have one — stop at any info "
+            "booth and a staffer can point you to the closest.",
+        confidence: 0.5,
+      );
+    }
+
+    final sorted = _sortByDistance(pool, origin);
+    final nearest = sorted.first;
+    final eta = _walkingEta(origin, nearest.location);
+    final single = sorted.length == 1;
+    return IntentResult(
+      kind: IntentKind.changingTable,
+      entities: sorted.take(3).toList(),
+      spokenAnswer:
+          'The closest changing table is at ${nearest.name}, about $eta '
+          'from here.',
+      richAnswer: '**Closest changing table:** ${nearest.name}\n\n'
+          '${nearest.description}\n\n_About $eta walk._',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: nearest.location,
+          title: nearest.name,
+        ),
+      ],
+      // Tag confidence by signal strength: a direct restroom tag is the
+      // cleanest hit; the Warner fallback gets a mid-tier score.
+      confidence: single ? 0.7 : 0.9,
+    );
+  }
+
+  /// "Nursing room" / "lactation" / "nurse my baby" — uses the
+  /// [Building.nursingRoom] bool flag rather than a category match.
+  IntentResult _resolveNursingRoom(LatLng origin) {
+    final pool = data.buildings.where((b) => b.nursingRoom).toList();
+    if (pool.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.nursingRoom,
+        entities: [],
+        spokenAnswer:
+            "I don't have a nursing room tagged in the data yet. The Nursing "
+            "Mothers' Pavilion off Cooper Street usually has private rooms "
+            "with rockers — stop at any info booth for the closest.",
+        richAnswer:
+            "I don't have a nursing room tagged in the data yet. The "
+            "**Nursing Mothers' Pavilion** off Cooper Street usually has "
+            "private rooms with rockers. Any info booth can point you to "
+            "the closest.",
+        confidence: 0.45,
+      );
+    }
+    final sorted = _sortByDistance(pool, origin);
+    final nearest = sorted.first;
+    final eta = _walkingEta(origin, nearest.location);
+    return IntentResult(
+      kind: IntentKind.nursingRoom,
+      entities: sorted.take(3).toList(),
+      spokenAnswer:
+          'The closest nursing room is at ${nearest.name}, about $eta '
+          'from here.',
+      richAnswer: '**Closest nursing room:** ${nearest.name}\n\n'
+          '${nearest.description}\n\n_About $eta walk._',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: nearest.location,
+          title: nearest.name,
+        ),
+      ],
+      confidence: 0.9,
+    );
+  }
+
+  /// "Water fountain" / "drinking water" / "refill my bottle". The fair's
+  /// refill program isn't yet in `buildings.json`, so we surface a static
+  /// list of well-known landmarks where refill stations live. If a future
+  /// data update tags refill stations as buildings (category `water` or
+  /// amenity), this resolver should be extended to prefer those.
+  IntentResult _resolveWaterFountain(LatLng origin) {
+    // Look first for any building whose haystack mentions water refill —
+    // a forward-compatible hook for when the data ships.
+    final dataMatches = data.buildings.where((b) {
+      final hay = b.searchHaystack;
+      return hay.contains('water bottle') ||
+          hay.contains('water refill') ||
+          hay.contains('bottle filler') ||
+          hay.contains('refill station');
+    }).toList();
+
+    if (dataMatches.isNotEmpty) {
+      final sorted = _sortByDistance(dataMatches, origin);
+      final nearest = sorted.first;
+      final eta = _walkingEta(origin, nearest.location);
+      return IntentResult(
+        kind: IntentKind.waterFountain,
+        entities: sorted.take(3).toList(),
+        spokenAnswer:
+            'The closest water refill is at ${nearest.name}, about $eta '
+            'from here. Bring an empty bottle — refills are free.',
+        richAnswer: '**Closest water refill:** ${nearest.name}\n\n'
+            '${nearest.description}\n\n_About $eta walk._',
+        actions: [
+          AssistantAction(
+            kind: 'show_on_map',
+            label: 'Show on map',
+            targetId: nearest.id,
+            location: nearest.location,
+            title: nearest.name,
+          ),
+        ],
+        confidence: 0.85,
+      );
+    }
+
+    // Fallback: named, well-known refill spots. Lower confidence since
+    // we're going from memory, not from a row in the dataset.
+    return const IntentResult(
+      kind: IntentKind.waterFountain,
+      entities: [],
+      spokenAnswer:
+          'Free water-bottle refill stations are scattered across the '
+          'grounds — bring an empty bottle. The DNR Building, Eco '
+          'Experience, and the Agriculture-Horticulture Building all have '
+          'them. Most restrooms also have drinking fountains.',
+      richAnswer: '**Free water-bottle refill stations** (bring an empty '
+          'bottle):\n'
+          '- **DNR Building** — refill station near the pond entrance\n'
+          '- **Eco Experience** — by the front entry\n'
+          '- **Agriculture-Horticulture Building** — back hallway\n'
+          '- **Education Building** — between the restrooms\n'
+          '- **4-H Building** — near the food window\n\n'
+          'Most restrooms also have drinking fountains in the corridor.',
+      confidence: 0.6,
+    );
+  }
+
+  /// "ATM" / "cash machine" — buildings with category `atm`.
+  IntentResult _resolveAtm(LatLng origin) {
+    final atms = _buildingsMatching(
+      categories: const {'atm'},
+      keywords: const ['atm', 'cash machine'],
+    );
+    if (atms.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.atmNearby,
+        entities: [],
+        spokenAnswer:
+            "I don't see ATM locations in the data yet. There are ATMs at "
+            "every gate plaza and inside most major buildings — look for "
+            "the green ATM signs.",
+        richAnswer:
+            "I don't have ATM locations tagged in the data yet. There are "
+            "ATMs at **every gate plaza** and inside most major buildings — "
+            "look for the green ATM signs.",
+        confidence: 0.5,
+      );
+    }
+    final sorted = _sortByDistance(atms, origin);
+    final nearest = sorted.first;
+    final eta = _walkingEta(origin, nearest.location);
+    return IntentResult(
+      kind: IntentKind.atmNearby,
+      entities: sorted.take(3).toList(),
+      spokenAnswer:
+          'The closest ATM is at ${nearest.name}, about $eta from here.',
+      richAnswer: '**Closest ATM:** ${nearest.name}\n\n'
+          '${nearest.description}\n\n_About $eta walk._',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: nearest.location,
+          title: nearest.name,
+        ),
+      ],
+      confidence: 0.9,
+    );
+  }
+
+  /// "Best ride for a 4-year-old" / "kidway" / "toddler rides". Routes to
+  /// the Kidway zone (a single named building) and lists a short menu of
+  /// pint-sized rides. Rides themselves aren't in [FairData.buildings]
+  /// (they live in `rides_attractions.json`, loaded separately), so we
+  /// hand-curate the list here — small surface area, low maintenance.
+  IntentResult _resolveKidwayRide(LatLng origin) {
+    final kidway = data.buildingById['kidway'] ??
+        _buildingsMatching(
+          categories: const {'kidway'},
+          keywords: const ['kidway'],
+        ).firstOrNull;
+
+    // A short menu of well-known Kidway rides. Pulled from
+    // `assets/data/rides_attractions.json` — kept in-line so the engine
+    // doesn't have to wire up a second data source for a one-shot list.
+    const rides = <String>[
+      'Jumbo (Flying Elephant Ride)',
+      'Hampton Space Age',
+      'Kidway Mini Coaster',
+      'Kidway Antique Cars',
+      'Kidway Train',
+    ];
+
+    if (kidway == null) {
+      return const IntentResult(
+        kind: IntentKind.kidwayRide,
+        entities: [],
+        spokenAnswer:
+            "For a 4-year-old, head to the Kidway — pint-sized rides like "
+            "the flying elephants, mini coaster, and antique cars are all "
+            "right there. It's on Underwood Street between Lee and Carnes.",
+        richAnswer: '**Kidway** is the pint-sized carnival for the youngest '
+            'fairgoers. Good picks for a 4-year-old:\n'
+            '- Jumbo (Flying Elephant Ride)\n'
+            '- Hampton Space Age\n'
+            '- Kidway Antique Cars\n'
+            '- Kidway Train',
+        confidence: 0.7,
+      );
+    }
+    final eta = _walkingEta(origin, kidway.location);
+    final richBuf = StringBuffer('**Best picks at the Kidway** '
+            '(about $eta walk):\n')
+        ..writeAll(rides.map((r) => '- $r\n'));
+    return IntentResult(
+      kind: IntentKind.kidwayRide,
+      entities: [kidway],
+      spokenAnswer:
+          'For a 4-year-old, head to the Kidway — about $eta walk. The '
+          'flying elephants, mini coaster, and antique cars are all good '
+          'first rides.',
+      richAnswer: richBuf.toString().trimRight(),
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: kidway.id,
+          location: kidway.location,
+          title: kidway.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: kidway.location,
+          title: kidway.name,
+        ),
+      ],
+      confidence: 0.85,
     );
   }
 

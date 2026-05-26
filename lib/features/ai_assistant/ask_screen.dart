@@ -13,6 +13,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/theme/fair_colors.dart';
 import '../../services/intent_engine.dart';
 import '../../services/voice_service.dart';
+import '../personas/persona.dart';
+import '../personas/persona_notifier.dart';
 import 'conversation_notifier.dart';
 import 'widgets/assistant_turn_card.dart';
 import 'widgets/voice_button.dart';
@@ -265,6 +267,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
     final turns = ref.watch(conversationProvider);
     final voiceState = ref.watch(voiceStateProvider);
     final ttsEnabled = ref.watch(ttsEnabledProvider);
+    final persona = ref.watch(personaProvider);
 
     final mode = switch (voiceState) {
       VoiceListening() => VoiceButtonMode.listening,
@@ -301,6 +304,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
                       voiceMode: mode,
                       onMicTap: _onMicTap,
                       unavailableReason: unavailableReason,
+                      persona: persona,
                     )
                   : ListView.separated(
                       controller: _scrollCtl,
@@ -423,6 +427,7 @@ class _EmptyState extends StatelessWidget {
     required this.voiceMode,
     required this.onMicTap,
     required this.unavailableReason,
+    required this.persona,
   });
 
   final String partial;
@@ -430,7 +435,11 @@ class _EmptyState extends StatelessWidget {
   final VoiceButtonMode voiceMode;
   final VoidCallback onMicTap;
   final String? unavailableReason;
+  final Persona? persona;
 
+  /// Baseline suggestions shown to every user. These are intentionally
+  /// kept in the same order so the `Closest cookies` / `Where's the
+  /// cattle barn` test fixtures keep matching.
   static const _suggestions = [
     "Closest cookies",
     "Bathroom near me",
@@ -441,6 +450,60 @@ class _EmptyState extends StatelessWidget {
     "Accessible parking",
     "I lost my keys",
   ];
+
+  /// Persona-tailored prompts to prepend to the chip wrap. Each persona
+  /// gets a short, high-signal phrase that reflects how that group tends
+  /// to use the assistant first. Empty list (or null persona) means we
+  /// fall straight through to the baseline suggestions.
+  static const Map<String, List<String>> _personaSuggestions = {
+    'family': [
+      "Where's the closest changing table?",
+      'Nursing room',
+      'Best ride for a 4-year-old',
+    ],
+    'accessibility': [
+      "Where's the closest accessible restroom?",
+      'Quiet room',
+      'Accessible parking',
+    ],
+    'teen': [
+      'Tilt-a-Whirl',
+      'New foods 2026',
+    ],
+    'music': [
+      "What concert is tonight?",
+      'Bandshell',
+    ],
+    'foodie': [
+      "What's new this year",
+      'Closest cheese curds',
+    ],
+    'livestock': [
+      'Cattle Barn',
+      'Miracle of Birth Center',
+    ],
+    'explorer': [
+      "Where do I start?",
+      'Must-do foods',
+    ],
+  };
+
+  List<String> _orderedSuggestions() {
+    final personaList = persona == null
+        ? const <String>[]
+        : _personaSuggestions[persona!.id] ?? const <String>[];
+    if (personaList.isEmpty) return _suggestions;
+    // De-dupe while preserving order: persona prompts come first, then
+    // the baseline ones (skipping any that exactly duplicate a persona
+    // prompt — case-insensitive).
+    final seen = <String>{};
+    final out = <String>[];
+    for (final s in [...personaList, ..._suggestions]) {
+      final key = s.toLowerCase();
+      if (seen.add(key)) out.add(s);
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -509,7 +572,7 @@ class _EmptyState extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final s in _suggestions)
+              for (final s in _orderedSuggestions())
                 Semantics(
                   button: true,
                   label: 'Ask: $s',

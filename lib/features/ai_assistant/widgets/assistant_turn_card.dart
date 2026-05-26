@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/theme/fair_colors.dart';
+import '../../../data/models/building.dart';
 import '../../../services/intent_engine.dart';
+import '../../map/map_focus.dart';
 import '../conversation_notifier.dart';
 
 /// A single chat exchange: the user's question + the assistant's answer
@@ -15,7 +19,7 @@ import '../conversation_notifier.dart';
 ///     accent so it reads as the focal moment of the exchange.
 ///   - A confidence indicator badges the card when the engine flagged a
 ///     low-confidence answer.
-class AssistantTurnCard extends StatelessWidget {
+class AssistantTurnCard extends ConsumerWidget {
   const AssistantTurnCard({
     super.key,
     required this.turn,
@@ -28,11 +32,20 @@ class AssistantTurnCard extends StatelessWidget {
   final VoidCallback onReadAgain;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final result = turn.result;
     final lowConfidence = result.confidence < 0.3;
+
+    // When the assistant resolved a *single* building, we render a
+    // dedicated "Show on map" follow-up button that hands off through
+    // [MapFocusNotifier]. This gives the map screen the full Building
+    // object (footprint, alt names, accessibility flags) instead of just
+    // an id, so it can draw the polygon + halo immediately on arrival.
+    final buildings = result.entities.whereType<Building>().toList();
+    final Building? singleBuilding =
+        buildings.length == 1 ? buildings.first : null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -109,13 +122,23 @@ class AssistantTurnCard extends StatelessWidget {
                           ),
                         ],
                       ),
-                      if (result.actions.isNotEmpty) ...[
+                      if (singleBuilding != null) ...[
+                        const SizedBox(height: 12),
+                        _ShowOnMapFollowUp(
+                          building: singleBuilding,
+                          onTap: () =>
+                              _handoffToMap(context, ref, singleBuilding),
+                        ),
+                      ],
+                      if (_visibleActions(result.actions, singleBuilding)
+                          .isNotEmpty) ...[
                         const SizedBox(height: 12),
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            for (final a in result.actions)
+                            for (final a in _visibleActions(
+                                result.actions, singleBuilding))
                               _actionChip(context, a),
                           ],
                         ),
@@ -165,6 +188,23 @@ class AssistantTurnCard extends StatelessWidget {
     );
   }
 
+  /// Filter the engine-supplied actions for what the UI should still
+  /// render as chips. When a single building gets its own follow-up
+  /// button, suppress the duplicate `show_on_map` chip so we don't ship
+  /// two buttons labeled "Show on map".
+  List<AssistantAction> _visibleActions(
+    List<AssistantAction> actions,
+    Building? singleBuilding,
+  ) {
+    if (singleBuilding == null) return actions;
+    return actions.where((a) => a.kind != 'show_on_map').toList();
+  }
+
+  void _handoffToMap(BuildContext context, WidgetRef ref, Building b) {
+    ref.read(mapFocusProvider.notifier).focusBuilding(b);
+    context.go('/map');
+  }
+
   Widget _actionChip(BuildContext context, AssistantAction a) {
     final scheme = Theme.of(context).colorScheme;
     IconData icon;
@@ -199,6 +239,46 @@ class AssistantTurnCard extends StatelessWidget {
     final m = d.minute.toString().padLeft(2, '0');
     final ap = d.hour >= 12 ? 'PM' : 'AM';
     return '$h:$m $ap';
+  }
+}
+
+/// The dedicated "Show on map" CTA rendered for single-building answers.
+/// Unlike the generic action chip, this one hands the full [Building]
+/// object to [MapFocusNotifier] before navigating, so the map screen can
+/// draw the polygon + halo + walking polyline immediately on arrival.
+class _ShowOnMapFollowUp extends StatelessWidget {
+  const _ShowOnMapFollowUp({
+    required this.building,
+    required this.onTap,
+  });
+
+  final Building building;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      label: 'Show ${building.name} on the map',
+      child: SizedBox(
+        width: double.infinity,
+        child: FilledButton.tonalIcon(
+          onPressed: onTap,
+          icon: const Icon(Symbols.map_rounded, size: 20),
+          label: const Text('Show on map'),
+          style: FilledButton.styleFrom(
+            backgroundColor: FairColors.barnRed.withValues(alpha: 0.12),
+            foregroundColor: scheme.onSurface,
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            alignment: Alignment.centerLeft,
+          ),
+        ),
+      ),
+    );
   }
 }
 
