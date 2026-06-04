@@ -24,7 +24,7 @@ class FairButton extends StatelessWidget {
     this.semanticLabel,
   });
 
-  /// Default CTA. Filled, barn-red, white text.
+  /// Default CTA. Filled, harvest-amber, white text.
   factory FairButton.primary({
     Key? key,
     required String label,
@@ -45,7 +45,7 @@ class FairButton extends StatelessWidget {
         semanticLabel: semanticLabel,
       );
 
-  /// Lake-blue alternate, used as the "second choice" CTA.
+  /// Harvest-amber outlined alternate, used as the "second choice" CTA.
   factory FairButton.secondary({
     Key? key,
     required String label,
@@ -132,8 +132,10 @@ class FairButton extends StatelessWidget {
         bg = scheme.primary;
         fg = scheme.onPrimary;
       case FairButtonVariant.secondary:
-        bg = FairColors.lakeBlue;
-        fg = Colors.white;
+        // Outlined: transparent fill, harvest-amber stroke and text.
+        bg = Colors.transparent;
+        fg = FairColors.harvestAmber;
+        borderColor = FairColors.harvestAmber;
       case FairButtonVariant.ghost:
         bg = Colors.transparent;
         fg = scheme.onSurface;
@@ -172,6 +174,7 @@ class FairButton extends StatelessWidget {
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: fg,
                     fontWeight: FontWeight.w700,
+                    letterSpacing: 0.3,
                   ),
                 ),
               ),
@@ -187,7 +190,7 @@ class FairButton extends StatelessWidget {
         width: expand ? double.infinity : null,
         child: Material(
           color: bg,
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: borderColor == null ? BorderRadius.circular(999) : null,
           shape: borderColor != null
               ? RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(999),

@@ -20,6 +20,7 @@ class FairEvent {
     this.priceRange,
     this.imageUrl,
     this.tags = const [],
+    this.sensoryTags = const [],
   });
 
   final String id;
@@ -39,6 +40,20 @@ class FairEvent {
   final String? priceRange;
   final String? imageUrl;
   final List<String> tags;
+
+  /// Sensory-load preview, surfaced on event rows so noise-sensitive,
+  /// strobe-sensitive, or crowd-averse fairgoers can skip an event before
+  /// committing. Canonical values:
+  ///
+  ///   * `noise`  — sustained loud audio (concerts, the parade)
+  ///   * `strobe` — flashing or rapidly-changing lights
+  ///   * `crowd`  — high crowd density expected
+  ///   * `smoke`  — fog / haze / smoke machines
+  ///   * `pyro`   — pyrotechnics, fireworks, on-stage flames
+  ///
+  /// Unknown values are tolerated by the UI (rendered as-is, lowercased)
+  /// so future tags can roll out without an app update.
+  final List<String> sensoryTags;
 
   Duration get duration => end.difference(start);
   bool occursOn(DateTime day) {
@@ -70,6 +85,7 @@ class FairEvent {
       priceRange: j['ticket_price_range'] as String?,
       imageUrl: j['image_url'] as String?,
       tags: (j['tags'] as List?)?.cast<String>() ?? const [],
+      sensoryTags: (j['sensory_tags'] as List?)?.cast<String>() ?? const [],
     );
   }
 

@@ -13,8 +13,8 @@
       "id": "north-end-gate-2",
       "name": "North End Gate #2",
       "address": "1807 Hoyt Ave",
-      "latitude": 44.9810,
-      "longitude": -93.1720,
+      "latitude": 44.981,
+      "longitude": -93.172,
       "type": "entry",
       "accessible": true,
       "description": "North gate near the residential neighborhoods on Hoyt Avenue. Bus drop-off for some routes."
@@ -24,7 +24,7 @@
       "name": "Gate #5 (Snelling Ave Main Entrance)",
       "address": "1265 Snelling Ave. N.",
       "latitude": 44.9787,
-      "longitude": -93.1660,
+      "longitude": -93.166,
       "type": "entry",
       "accessible": true,
       "description": "Main entry off Snelling Avenue. Most parking is nearby."
@@ -33,8 +33,8 @@
       "id": "gate-7",
       "name": "Gate #7",
       "address": "1659 Como Ave",
-      "latitude": 44.9770,
-      "longitude": -93.1700,
+      "latitude": 44.977,
+      "longitude": -93.17,
       "type": "entry",
       "accessible": true,
       "description": "Como Avenue entrance on the south side of the fairgrounds."
@@ -43,8 +43,8 @@
       "id": "loop-gate-9",
       "name": "Loop Gate #9",
       "address": "1741 Como Ave",
-      "latitude": 44.9770,
-      "longitude": -93.1710,
+      "latitude": 44.977,
+      "longitude": -93.171,
       "type": "entry",
       "accessible": true,
       "description": "Como Avenue entrance with bus loop access."
@@ -63,7 +63,7 @@
       "id": "uber-lyft-lot",
       "name": "Uber & Lyft Lot",
       "address": "1660 Como Ave",
-      "latitude": 44.9770,
+      "latitude": 44.977,
       "longitude": -93.1697,
       "type": "rideshare",
       "accessible": true,
@@ -73,7 +73,7 @@
       "id": "west-end-gate",
       "name": "West End Gate (Streetcar Arch)",
       "latitude": 44.9794,
-      "longitude": -93.1740,
+      "longitude": -93.174,
       "type": "entry",
       "accessible": true,
       "description": "West entrance with the ornamental 1934 Streetcar Arch. Great photo spot."
@@ -84,9 +84,9 @@
       {
         "id": "lot-snelling-main",
         "name": "Snelling Ave Main Lot",
-        "latitude": 44.9787,
-        "longitude": -93.1660,
-        "cost_per_day": 20.00,
+        "latitude": 44.978,
+        "longitude": -93.1648,
+        "cost_per_day": 25.0,
         "accessible_spots": true,
         "ev_charging": false,
         "description": "Largest on-site lot. Fills up early on weekends - get here before 9 AM."
@@ -94,29 +94,56 @@
       {
         "id": "lot-como-south",
         "name": "Como Ave South Lots",
-        "latitude": 44.9770,
-        "longitude": -93.1700,
-        "cost_per_day": 20.00,
+        "latitude": 44.976,
+        "longitude": -93.17,
+        "cost_per_day": 25.0,
         "accessible_spots": true,
-        "description": "South-side lots along Como Avenue."
+        "description": "South lots along Como Avenue \u2014 two sections: East section (central, near Gate 7/9) and West section (directly south of livestock/Coliseum, near Gate 7). Fills fastest on livestock show days."
       },
       {
         "id": "lot-larpenteur-north",
         "name": "Larpenteur Ave North Lots",
-        "latitude": 44.9820,
+        "latitude": 44.9848,
         "longitude": -93.1697,
-        "cost_per_day": 20.00,
+        "cost_per_day": 25.0,
         "accessible_spots": true,
         "description": "North-side lots along Larpenteur Avenue."
       },
       {
         "id": "lot-machinery-hill",
         "name": "Machinery Hill Lot",
-        "latitude": 44.9815,
-        "longitude": -93.1725,
-        "cost_per_day": 20.00,
+        "latitude": 44.9848,
+        "longitude": -93.174,
+        "cost_per_day": 25.0,
         "accessible_spots": true,
         "description": "Northwest lot near Machinery Hill."
+      },
+      {
+        "id": "lot-cleveland-west",
+        "name": "Cleveland Ave Lots (B, C, D)",
+        "latitude": 44.9779,
+        "longitude": -93.1796,
+        "cost_per_day": 25.0,
+        "accessible_spots": true,
+        "description": "Three official fair lots west of Cleveland Ave. Enter from Cleveland Ave N."
+      },
+      {
+        "id": "lot-snelling-east",
+        "name": "Snelling Ave Main Lot (East)",
+        "latitude": 44.98,
+        "longitude": -93.162,
+        "cost_per_day": 25.0,
+        "accessible_spots": true,
+        "description": "Primary large lot east of Snelling Ave. Multiple entry points off Snelling."
+      },
+      {
+        "id": "lot-larpenteur-east",
+        "name": "Larpenteur Ave East Lot",
+        "latitude": 44.9854,
+        "longitude": -93.165,
+        "cost_per_day": 25.0,
+        "accessible_spots": true,
+        "description": "North parking east section, close to Gate 5 entrance from the north."
       }
     ],
     "accessible_parking": {
@@ -129,12 +156,30 @@
       "location": "Como Avenue near International Institute",
       "cost": "Fee charged",
       "latitude": 44.9772,
-      "longitude": -93.1680
+      "longitude": -93.168
     },
     "bike_corrals": [
-      {"id": "bike-corral-1", "name": "North Bike Corral", "latitude": 44.9810, "longitude": -93.1720, "cost": 0},
-      {"id": "bike-corral-2", "name": "East Bike Corral (near Gate 5)", "latitude": 44.9787, "longitude": -93.1670, "cost": 0},
-      {"id": "bike-corral-3", "name": "South Bike Corral", "latitude": 44.9770, "longitude": -93.1700, "cost": 0}
+      {
+        "id": "bike-corral-1",
+        "name": "North Bike Corral",
+        "latitude": 44.981,
+        "longitude": -93.172,
+        "cost": 0
+      },
+      {
+        "id": "bike-corral-2",
+        "name": "East Bike Corral (near Gate 5)",
+        "latitude": 44.9787,
+        "longitude": -93.167,
+        "cost": 0
+      },
+      {
+        "id": "bike-corral-3",
+        "name": "South Bike Corral",
+        "latitude": 44.977,
+        "longitude": -93.17,
+        "cost": 0
+      }
     ]
   },
   "park_and_ride": {
@@ -149,16 +194,66 @@
     "total_locations": 33,
     "url": "https://www.mnstatefair.org/get-here/free-park-and-ride",
     "sample_lots": [
-      {"name": "Rosedale Center", "city": "Roseville", "approximate_latitude": 45.0089, "approximate_longitude": -93.1716},
-      {"name": "I-35W & County Rd C Park & Ride", "city": "Roseville", "approximate_latitude": 45.0211, "approximate_longitude": -93.1755},
-      {"name": "Har Mar Mall", "city": "Roseville", "approximate_latitude": 45.0011, "approximate_longitude": -93.1572},
-      {"name": "University of Minnesota Lot W", "city": "Minneapolis", "approximate_latitude": 44.9777, "approximate_longitude": -93.2317},
-      {"name": "Sun Ray Shopping Center", "city": "St. Paul", "approximate_latitude": 44.9356, "approximate_longitude": -93.0233},
-      {"name": "Maplewood Mall", "city": "Maplewood", "approximate_latitude": 45.0356, "approximate_longitude": -92.9994},
-      {"name": "Apache Plaza", "city": "St. Anthony", "approximate_latitude": 45.0269, "approximate_longitude": -93.2156},
-      {"name": "Cottage Grove Park & Ride", "city": "Cottage Grove", "approximate_latitude": 44.8278, "approximate_longitude": -92.9436},
-      {"name": "Eagan Park & Ride", "city": "Eagan", "approximate_latitude": 44.8041, "approximate_longitude": -93.1668},
-      {"name": "Burnsville Heart of the City Park & Ride", "city": "Burnsville", "approximate_latitude": 44.7611, "approximate_longitude": -93.2779}
+      {
+        "name": "Rosedale Center",
+        "city": "Roseville",
+        "approximate_latitude": 45.0089,
+        "approximate_longitude": -93.1716
+      },
+      {
+        "name": "I-35W & County Rd C Park & Ride",
+        "city": "Roseville",
+        "approximate_latitude": 45.0211,
+        "approximate_longitude": -93.1755
+      },
+      {
+        "name": "Har Mar Mall",
+        "city": "Roseville",
+        "approximate_latitude": 45.0011,
+        "approximate_longitude": -93.1572
+      },
+      {
+        "name": "University of Minnesota Lot W",
+        "city": "Minneapolis",
+        "approximate_latitude": 44.9777,
+        "approximate_longitude": -93.2317
+      },
+      {
+        "name": "Sun Ray Shopping Center",
+        "city": "St. Paul",
+        "approximate_latitude": 44.9356,
+        "approximate_longitude": -93.0233
+      },
+      {
+        "name": "Maplewood Mall",
+        "city": "Maplewood",
+        "approximate_latitude": 45.0356,
+        "approximate_longitude": -92.9994
+      },
+      {
+        "name": "Apache Plaza",
+        "city": "St. Anthony",
+        "approximate_latitude": 45.0269,
+        "approximate_longitude": -93.2156
+      },
+      {
+        "name": "Cottage Grove Park & Ride",
+        "city": "Cottage Grove",
+        "approximate_latitude": 44.8278,
+        "approximate_longitude": -92.9436
+      },
+      {
+        "name": "Eagan Park & Ride",
+        "city": "Eagan",
+        "approximate_latitude": 44.8041,
+        "approximate_longitude": -93.1668
+      },
+      {
+        "name": "Burnsville Heart of the City Park & Ride",
+        "city": "Burnsville",
+        "approximate_latitude": 44.7611,
+        "approximate_longitude": -93.2779
+      }
     ],
     "note": "Sample lots only - the fair operates approximately 33 lots across the Twin Cities metro. Full lot list and live status is available at the URL listed."
   },

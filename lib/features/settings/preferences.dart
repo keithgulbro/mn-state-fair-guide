@@ -12,6 +12,7 @@ class AppPreferences {
     this.reduceMotion = false,
     this.highContrast = false,
     this.alwaysAutoSpeak = false,
+    this.dismissedStartHere = false,
   });
 
   /// Body-copy multiplier. Clamped 0.85–1.6 by the notifier on write.
@@ -31,17 +32,24 @@ class AppPreferences {
   /// used voice input) to avoid surprising people in public.
   final bool alwaysAutoSpeak;
 
+  /// If true, the home-screen "Start Here" onboarding card has been
+  /// dismissed by the user and should never be shown again. Persisted so
+  /// power users don't keep seeing the first-timer pointer.
+  final bool dismissedStartHere;
+
   AppPreferences copyWith({
     double? textScale,
     bool? reduceMotion,
     bool? highContrast,
     bool? alwaysAutoSpeak,
+    bool? dismissedStartHere,
   }) {
     return AppPreferences(
       textScale: textScale ?? this.textScale,
       reduceMotion: reduceMotion ?? this.reduceMotion,
       highContrast: highContrast ?? this.highContrast,
       alwaysAutoSpeak: alwaysAutoSpeak ?? this.alwaysAutoSpeak,
+      dismissedStartHere: dismissedStartHere ?? this.dismissedStartHere,
     );
   }
 }
@@ -59,6 +67,7 @@ class AppPreferencesNotifier extends StateNotifier<AppPreferences> {
   static const _kReduceMotion = 'pref_reduce_motion';
   static const _kHighContrast = 'pref_high_contrast';
   static const _kAutoSpeak = 'pref_auto_speak';
+  static const _kDismissedStartHere = 'pref_dismissed_start_here';
 
   // Clamp bounds — kept here so UI sliders can reference them and stay in
   // sync with what we'll actually persist.
@@ -73,6 +82,7 @@ class AppPreferencesNotifier extends StateNotifier<AppPreferences> {
       reduceMotion: _prefs.getBool(_kReduceMotion) ?? false,
       highContrast: _prefs.getBool(_kHighContrast) ?? false,
       alwaysAutoSpeak: _prefs.getBool(_kAutoSpeak) ?? false,
+      dismissedStartHere: _prefs.getBool(_kDismissedStartHere) ?? false,
     );
   }
 
@@ -95,6 +105,11 @@ class AppPreferencesNotifier extends StateNotifier<AppPreferences> {
   Future<void> setAlwaysAutoSpeak(bool v) async {
     state = state.copyWith(alwaysAutoSpeak: v);
     await _prefs.setBool(_kAutoSpeak, v);
+  }
+
+  Future<void> setDismissedStartHere(bool v) async {
+    state = state.copyWith(dismissedStartHere: v);
+    await _prefs.setBool(_kDismissedStartHere, v);
   }
 
   static double _clampScale(double v) =>

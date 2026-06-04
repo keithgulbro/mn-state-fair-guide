@@ -40,7 +40,9 @@ class PopularSearches {
     PopularSearch('nearest restroom',
         'Highest-volume utility lookup — even regulars need help mid-fair.'),
     PopularSearch('parking',
-        '#1 logistics question: on-site, park & ride, accessible lots.'),
+        'Four on-site lots (Snelling, Cleveland Ave B/C/D, Como, Larpenteur) '
+        'plus free Park & Ride from 33 metro lots. The Camel Lot opens as '
+        'overflow on packed days.'),
     PopularSearch('Giant Slide',
         "First stop for families — the iconic yellow slide."),
     PopularSearch("Sweet Martha's",
@@ -96,6 +98,12 @@ class PopularSearches {
         'Grab a burlap mat.'),
     PopularSearch('crop art',
         '60-year MN tradition — required viewing.'),
+    PopularSearch('parking',
+        'Four on-site lots + free Park & Ride from 33 metro lots.'),
+    PopularSearch('4-H Building',
+        '1,800+ judged youth projects across STEM, food, clothing, and arts.'),
+    PopularSearch('Grandstand',
+        'Concert tickets, gate info, and tonight\'s headliner.'),
   ];
 
   /// Returns the persona-tailored "trending" list used by the directory's
@@ -125,11 +133,14 @@ class PopularSearches {
 
   // Phrase → one-liner. Keys are lowercased so the lookup is case-blind.
   static const Map<String, String> _kWhyByPhrase = {
+    // ── Explorer / first-timer ──────────────────────────────────────────
     "sweet martha's cookies":
         '~1M cookies on a busy day — the fair\'s top-grossing vendor.',
     'cheese curds': 'The single most-Googled fair food.',
     'grandstand': 'Concert ticketing + gate questions every show night.',
     'where to start': "First-timer's must-dos and a smart loop.",
+
+    // ── Foodie ──────────────────────────────────────────────────────────
     'new in 2026':
         'The new-foods list drops in July — this year\'s debut menu.',
     'on a stick':
@@ -138,15 +149,21 @@ class PopularSearches {
     'mini donuts':
         "Tom Thumb / Tiny Tim's — follow the cinnamon-sugar smell.",
     'bacon': 'Bacon-wrapped everything from corn to pickles.',
+
+    // ── Family ──────────────────────────────────────────────────────────
     'kidway': 'Pint-sized rides for the youngest fairgoers.',
-    'miracle of birth center':
+    'chs miracle of birth center':
         'Live calf, lamb, and piglet births — kid catnip.',
+    'miracle of birth center':
+        'Baby calves, lambs, and piglets born live — staffed by UMN vet students.',
     'giant slide': "Grab a burlap mat — the iconic yellow slide.",
     'skyride': 'Aerial gondola across the fair — best view in town.',
     'free shows':
         'Bandshell, parade routes, street performers — no ticket needed.',
     'nursing room':
         'Quiet, lockable, with a comfy chair — multiple locations.',
+
+    // ── Teen ────────────────────────────────────────────────────────────
     'midway rides':
         '25+ thrill rides at the Mighty Midway — try an armband.',
     'tilt-a-whirl':
@@ -157,29 +174,113 @@ class PopularSearches {
         'The teen go-to: cheesy, bacony, sometimes-on-a-stick.',
     'free games':
         'Midway has free-to-play classics tucked between the paid booths.',
+
+    // ── Livestock + 4-H ─────────────────────────────────────────────────
+    '4-h building exhibits':
+        '1,800+ judged youth projects across STEM, food, clothing, arts & more.',
+    '4-h':
+        '4-H Building hosts the under-18 makers and showers.',
     'cattle barn': "If you've never met a 1,500-lb steer, today's the day.",
     'horse barn': 'Draft horses, shows, and tack — top-floor viewing.',
     'sheep & poultry':
         'Lambs, roosters, ducks — the loudest barn on the grounds.',
     'animal judging':
         'Watch 4-H kids show stock — the heart of the fair.',
-    '4-h': '4-H Building hosts the under-18 makers and showers.',
+    'purple ribbon auction':
+        'Champion 4-H animals auctioned — raised \$1.3M for youth in 2025.',
+    'llama costume contest':
+        'Sep 2 at 6 PM at Compeer Arena — a fair cult classic.',
+    'kemps little farm hands':
+        'Free farm experience for kids ages 3–10 at Wright Ave & Underwood St. '
+        'NOT 4-H — run by Kemps/Cargill.',
+
+    // ── Music ───────────────────────────────────────────────────────────
     "tonight's concert":
         'Grandstand headliner schedule — check tonight\'s lineup.',
     'bandshell':
         'Free music all day on the bandshell stage.',
     'free music': 'No-ticket stages all across the grounds.',
     'bonnie raitt': 'Grandstand headliner — a perennial sellout.',
+
+    // ── Accessibility ────────────────────────────────────────────────────
     'wheelchair rental':
         'Available at the West End Market — first-come, first-served.',
+    'scooter rental':
+        'Power scooters ~\$50–\$65/day at kiosks near Gates 5, 12, and 16.',
     'quiet room':
         'Sensory-friendly room in the Education Building.',
+    'quiet / sensory room':
+        'Sensory-friendly quiet room in the Education Building — low-stimulus, no reservation needed.',
     'restrooms near me':
         'Closest staffed restrooms with accessible stalls.',
+    'accessible restrooms':
+        'Accessible stalls in every restroom block across the grounds.',
     'accessible parking':
         'Designated lots with shuttle service to all gates.',
     'first aid':
         'Three staffed first-aid stations across the grounds.',
+    'ada gate':
+        'Gate 16 (Transit Hub) is the most accessible entry point.',
+
+    // ── Driver / parking ─────────────────────────────────────────────────
+    'parking lots':
+        'Four on-site lots: Snelling Ave (east), Cleveland Ave B/C/D (west), '
+        'Como Ave (south), Larpenteur Ave (north) — all \$20/day.',
+    'parking lot b':
+        'Cleveland Ave Lot B — west-side parking, short walk to Gate 5.',
+    'cleveland ave lots':
+        'Lots B, C, and D line Cleveland Ave on the west side of the grounds.',
+    'parking west':
+        'Cleveland Ave lots B/C/D are the closest west-side options.',
+    'camel lot':
+        'University of Minnesota overflow lot (~½ mile north) — opens when '
+        'on-site lots fill; shuttle or short walk to the gates.',
+    'atm near me':
+        'Many vendors are cash-only — find the nearest ATM on the map.',
+    'cash machine':
+        'Look for the \$ icon in the map — ATMs at several gate entrances.',
+    'ada / accessible parking':
+        'Show your placard at any entry booth — ADA spots in every lot.',
+    'which gate is closest?':
+        'Gate 5 (Snelling/Como) is centrally located for most attractions.',
+    'parking cost':
+        '\$20/day on-site; free with Park & Ride from 33 off-site lots.',
+    'early arrival tip':
+        'Arrive before 9 AM on weekends — lots fill fast, gates are quiet.',
+    're-enter after parking':
+        'Get hand-stamped on the way out to re-enter the same day free.',
+
+    // ── Transit rider ────────────────────────────────────────────────────
+    'park & ride lots':
+        '33 lots across the Twin Cities — free buses straight to Gate 16.',
+    'gate 16 transit hub':
+        'Bus drop-off, bike corrals, rideshare zone — the easiest entry.',
+    'metro transit bus':
+        'Express service drops off at Gate 16 — standard fare.',
+    'bike corral':
+        'Free, staffed bike corrals at North, East, and South gates.',
+    'rideshare drop-off':
+        'Dedicated rideshare lane on Como Ave — fastest pickup spot.',
+    'shuttle schedule':
+        'First bus 8 AM; last bus from fair 11:30 PM (9:30 on Labor Day).',
+
+    // ── Food / beverage discovery ─────────────────────────────────────────
+    'craft beer':
+        'Local Minnesota breweries pour at the fair — Surly, Summit, and more.',
+    'beer near me':
+        'Tap the "🍺 Craft beer" chip in Find to see all beer vendors nearby.',
+    'cocktails':
+        'Frozen margaritas, old fashioneds, and craft cocktails at multiple spots.',
+    'wine bar':
+        'Minnesota wines and national labels at several on-grounds wine bars.',
+    'food on a stick':
+        'Pork chops, pickles, cheesecake, pies — the fair-on-a-stick canon.',
+    'vegetarian options':
+        'More plant-based choices than ever — use the 🥗 filter in Find.',
+    'vegan food':
+        'Vegan doughnuts, ube soft serve, agua fresca, and more in 2026.',
+    'gluten free':
+        'Use the 🌾 Gluten free chip in Find — growing options every year.',
   };
 }
 

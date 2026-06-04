@@ -353,6 +353,734 @@ void main() {
     });
   });
 
+    // -------------------------------------------------------------------------
+    // Extended fixture with extra buildings/vendors for intents that need them
+    // -------------------------------------------------------------------------
+
+    FairData _extendedFixture() {
+      final base = _fixture();
+
+      // Nursing room
+      final nursingPavilion = Building(
+        id: 'nursing-room-warner',
+        name: "Nursing Mothers' Pavilion",
+        category: 'info',
+        description: 'Private nursing rooms with rockers near Warner Coliseum.',
+        location: const LatLng(44.9795, -93.1710),
+        nursingRoom: true,
+      );
+
+      // Family restroom with changing table (description contains keywords)
+      final familyRestroom = Building(
+        id: 'family-restroom-main',
+        name: 'Family Restroom (Main Gate)',
+        category: 'restroom',
+        description: 'Family restroom with changing table near the main gate.',
+        location: const LatLng(44.9808, -93.1695),
+      );
+
+      // ATM
+      final atm = Building(
+        id: 'atm-gate5',
+        name: 'ATM – Gate 5 Plaza',
+        category: 'atm',
+        description: 'Cash machine at the Gate 5 plaza.',
+        location: const LatLng(44.9812, -93.1690),
+      );
+
+      // Kidway
+      final kidway = Building(
+        id: 'kidway',
+        name: 'Kidway',
+        category: 'kidway',
+        description: 'Pint-sized carnival rides for young children.',
+        location: const LatLng(44.9800, -93.1705),
+      );
+
+      // Grandstand + a Gate so closestGateToGrandstand can compute real data
+      final grandstand = Building(
+        id: 'grandstand',
+        name: 'Grandstand',
+        category: 'concert',
+        description: 'The legendary Grandstand concert venue.',
+        location: const LatLng(44.9765, -93.1715),
+      );
+      final gate5 = Building(
+        id: 'gate-5',
+        name: 'Gate 5 (Snelling & Como)',
+        category: 'gate',
+        description: 'Main Snelling Ave entry, closest to the Grandstand.',
+        location: const LatLng(44.9770, -93.1690),
+      );
+
+      // Water fountain / refill station — description mentions "water bottle refill"
+      final waterStation = Building(
+        id: 'water-dnr',
+        name: 'DNR Building',
+        category: 'exhibit',
+        description:
+            'DNR exhibit hall with a water bottle refill station near the pond.',
+        location: const LatLng(44.9802, -93.1720),
+      );
+
+      // Beer vendor
+      final beerVendor = Vendor(
+        id: 'summit-beer-garden',
+        name: 'Summit Beer Garden',
+        category: 'drink',
+        subcategory: 'beer',
+        location: const LatLng(44.9806, -93.1700),
+        locationDescription: 'Dan Patch Ave',
+        keywords: const ['beer', 'craft', 'summit', 'ipa'],
+        menu: const [],
+      );
+
+      // Cocktail vendor
+      final cocktailVendor = Vendor(
+        id: 'fair-bar',
+        name: 'The Fair Bar',
+        category: 'drink',
+        subcategory: 'cocktail',
+        location: const LatLng(44.9803, -93.1700),
+        locationDescription: 'Carnes Ave',
+        keywords: const ['cocktail', 'bar', 'margarita', 'mixed drink'],
+        menu: const [],
+      );
+
+      // Wine vendor
+      final wineVendor = Vendor(
+        id: 'mn-wine',
+        name: 'Minnesota Wine Garden',
+        category: 'drink',
+        subcategory: 'wine',
+        location: const LatLng(44.9804, -93.1702),
+        locationDescription: 'Judson Ave',
+        keywords: const ['wine', 'rosé', 'tasting'],
+        menu: const [],
+      );
+
+      // On-a-stick vendor
+      final stickVendor = Vendor(
+        id: 'pronto-pup',
+        name: 'Pronto Pup',
+        category: 'food',
+        subcategory: 'on_a_stick',
+        location: const LatLng(44.9801, -93.1701),
+        locationDescription: 'Dan Patch Ave',
+        keywords: const ['corn dog', 'stick'],
+        menu: const [
+          MenuItem(name: 'Corn Dog', priceCents: 600, tags: ['on_a_stick']),
+        ],
+      );
+
+      // Vegetarian vendor
+      final vegVendor = Vendor(
+        id: 'green-scene',
+        name: 'The Green Scene',
+        category: 'food',
+        subcategory: 'vegetarian',
+        location: const LatLng(44.9807, -93.1699),
+        locationDescription: 'Underwood St',
+        keywords: const ['vegetarian', 'vegan', 'plant-based'],
+        menu: const [
+          MenuItem(
+              name: 'Veggie Wrap',
+              priceCents: 1100,
+              tags: ['vegetarian', 'vegan']),
+        ],
+      );
+
+      // Gluten-free vendor
+      final gfVendor = Vendor(
+        id: 'gf-bites',
+        name: 'GF Bites',
+        category: 'food',
+        subcategory: 'gluten_free',
+        location: const LatLng(44.9805, -93.1698),
+        locationDescription: 'Lee Ave',
+        keywords: const ['gluten free', 'celiac', 'wheat free'],
+        menu: const [
+          MenuItem(
+              name: 'GF Cookie', priceCents: 500, tags: ['gluten_free']),
+        ],
+      );
+
+      // Parking lot (non-ADA) for parkingInfo
+      final parkingLot = Building(
+        id: 'parking-snelling',
+        name: 'Snelling Main Parking',
+        category: 'parking',
+        description: 'Paid parking lot at Gate 5 on Snelling Ave.',
+        location: const LatLng(44.9820, -93.1670),
+        wheelchairAccessible: false,
+      );
+
+      // 4-H building
+      final fourHBuilding = Building(
+        id: '4h-building',
+        name: '4-H Building',
+        category: 'exhibit',
+        description: '4-H exhibits and Erickson Stage performances.',
+        location: const LatLng(44.9800, -93.1695),
+      );
+
+      return FairData(
+        info: base.info,
+        buildings: [
+          ...base.buildings,
+          nursingPavilion,
+          familyRestroom,
+          atm,
+          kidway,
+          grandstand,
+          gate5,
+          waterStation,
+          parkingLot,
+          fourHBuilding,
+        ],
+        vendors: [
+          ...base.vendors,
+          beerVendor,
+          cocktailVendor,
+          wineVendor,
+          stickVendor,
+          vegVendor,
+          gfVendor,
+        ],
+        events: base.events,
+        newFoods: base.newFoods,
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    group('untested intents', () {
+      late IntentEngine ext;
+      setUp(() => ext = IntentEngine(_extendedFixture()));
+
+      // smalltalk
+      test('"hello" resolves to smalltalk', () {
+        expect(
+          ext.resolve('hello', userLocation: FairConstants.fairCenter).kind,
+          IntentKind.smalltalk,
+        );
+      });
+
+      test('"hi there" resolves to smalltalk', () {
+        expect(
+          ext.resolve('hi there', userLocation: FairConstants.fairCenter).kind,
+          IntentKind.smalltalk,
+        );
+      });
+
+      test('"thanks" resolves to smalltalk', () {
+        expect(
+          ext.resolve('thanks', userLocation: FairConstants.fairCenter).kind,
+          IntentKind.smalltalk,
+        );
+      });
+
+      // nursingRoom
+      test('"where is the nursing room" resolves to nursingRoom', () {
+        final r = ext.resolve('where is the nursing room',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.nursingRoom);
+        expect(r.entities.first, isA<Building>());
+        expect((r.entities.first as Building).id, 'nursing-room-warner');
+      });
+
+      test('"where can I breastfeed" resolves to nursingRoom', () {
+        expect(
+          ext
+              .resolve('where can I breastfeed',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.nursingRoom,
+        );
+      });
+
+      test('"lactation room" resolves to nursingRoom', () {
+        expect(
+          ext
+              .resolve('lactation room', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.nursingRoom,
+        );
+      });
+
+      // changingTable
+      test('"where is a changing table" resolves to changingTable', () {
+        final r = ext.resolve('where is a changing table',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.changingTable);
+        expect(r.entities, isNotEmpty);
+      });
+
+      test('"diaper change" resolves to changingTable', () {
+        expect(
+          ext
+              .resolve('diaper change', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.changingTable,
+        );
+      });
+
+      test('"family restroom" resolves to changingTable', () {
+        expect(
+          ext
+              .resolve('family restroom',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.changingTable,
+        );
+      });
+
+      // waterFountain
+      test('"water fountain" resolves to waterFountain', () {
+        final r = ext.resolve('water fountain',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.waterFountain);
+        // The DNR building description mentions "water bottle refill"
+        // so the data-backed branch should fire and return an entity.
+        expect(r.entities, isNotEmpty);
+        expect((r.entities.first as Building).id, 'water-dnr');
+      });
+
+      test('"refill water bottle" resolves to waterFountain', () {
+        expect(
+          ext
+              .resolve('refill water bottle',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.waterFountain,
+        );
+      });
+
+      test('"drinking water" resolves to waterFountain', () {
+        expect(
+          ext
+              .resolve('drinking water', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.waterFountain,
+        );
+      });
+
+      // atmNearby — base fixture has no ATM building, test fallback first
+      test('"where is the ATM" resolves to atmNearby (fallback, no data)', () {
+        final baseEngine = IntentEngine(_fixture());
+        expect(
+          baseEngine
+              .resolve('where is the ATM',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.atmNearby,
+        );
+      });
+
+      test('"cash machine" resolves to atmNearby with entity in extended data',
+          () {
+        final r = ext.resolve('cash machine',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.atmNearby);
+        expect(r.entities.first, isA<Building>());
+        expect((r.entities.first as Building).id, 'atm-gate5');
+      });
+
+      test('"I need cash" resolves to atmNearby', () {
+        expect(
+          ext
+              .resolve('I need cash', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.atmNearby,
+        );
+      });
+
+      // kidwayRide — base fixture has no kidway, test fallback + ext data
+      test('"kidway" resolves to kidwayRide (fallback, no building data)', () {
+        final baseEngine = IntentEngine(_fixture());
+        expect(
+          baseEngine
+              .resolve('kidway', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.kidwayRide,
+        );
+      });
+
+      test('"rides for toddlers" resolves to kidwayRide', () {
+        expect(
+          ext
+              .resolve('rides for toddlers',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.kidwayRide,
+        );
+      });
+
+      test('"best ride for a 4 year old" resolves to kidwayRide with entity',
+          () {
+        final r = ext.resolve('best ride for a 4 year old',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.kidwayRide);
+        expect(r.entities, isNotEmpty);
+        expect((r.entities.first as Building).id, 'kidway');
+      });
+
+      // closestGateToGrandstand
+      test(
+          '"closest gate to the grandstand" resolves and returns gate entity',
+          () {
+        final r = ext.resolve('closest gate to the grandstand',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.closestGateToGrandstand);
+        expect(r.entities, isNotEmpty);
+        expect((r.entities.first as Building).id, 'gate-5');
+      });
+
+      test('"park for tonight\'s show" resolves to closestGateToGrandstand',
+          () {
+        expect(
+          ext
+              .resolve("park for tonight's show",
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.closestGateToGrandstand,
+        );
+      });
+
+      test(
+          'closestGateToGrandstand fallback still returns correct intent '
+          'when no gate data', () {
+        final baseEngine = IntentEngine(_fixture());
+        expect(
+          baseEngine
+              .resolve('closest gate to the grandstand',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.closestGateToGrandstand,
+        );
+      });
+
+      // findBeer
+      test('"craft beer near me" resolves to findBeer', () {
+        final r = ext.resolve('craft beer near me',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.findBeer);
+        expect(r.entities, isNotEmpty);
+        expect((r.entities.first as Vendor).id, 'summit-beer-garden');
+      });
+
+      test('"where can I get a beer" resolves to findBeer', () {
+        expect(
+          ext
+              .resolve('where can I get a beer',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.findBeer,
+        );
+      });
+
+      // findCocktail
+      test('"cocktails" resolves to findCocktail', () {
+        final r =
+            ext.resolve('cocktails', userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.findCocktail);
+        expect(r.entities, isNotEmpty);
+        expect((r.entities.first as Vendor).id, 'fair-bar');
+      });
+
+      test('"bar near me" resolves to findCocktail', () {
+        expect(
+          ext
+              .resolve('bar near me', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.findCocktail,
+        );
+      });
+
+      test('"margarita" resolves to findCocktail', () {
+        expect(
+          ext
+              .resolve('margarita', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.findCocktail,
+        );
+      });
+
+      // findWine
+      test('"where is the wine bar" resolves to findWine', () {
+        final r = ext.resolve('where is the wine bar',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.findWine);
+        expect(r.entities, isNotEmpty);
+        expect((r.entities.first as Vendor).id, 'mn-wine');
+      });
+
+      test('"wine tasting" resolves to findWine', () {
+        expect(
+          ext
+              .resolve('wine tasting', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.findWine,
+        );
+      });
+
+      // foodOnAStick
+      test('"food on a stick" resolves to foodOnAStick', () {
+        final r = ext.resolve('food on a stick',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.foodOnAStick);
+        expect(r.entities, isNotEmpty);
+        expect((r.entities.first as Vendor).id, 'pronto-pup');
+      });
+
+      test('"what\'s on a stick" resolves to foodOnAStick', () {
+        expect(
+          ext
+              .resolve("what's on a stick",
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.foodOnAStick,
+        );
+      });
+
+      test('"food on a stick" fallback when no tagged vendors', () {
+        final baseEngine = IntentEngine(_fixture());
+        expect(
+          baseEngine
+              .resolve('food on a stick',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.foodOnAStick,
+        );
+      });
+
+      // scooterRental
+      test('"rent a scooter" resolves to scooterRental', () {
+        expect(
+          ext
+              .resolve('rent a scooter', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.scooterRental,
+        );
+      });
+
+      test('"mobility scooter rental" resolves to scooterRental', () {
+        expect(
+          ext
+              .resolve('mobility scooter rental',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.scooterRental,
+        );
+      });
+
+      test('scooterRental response mentions e-scooter restriction', () {
+        final r = ext.resolve('rent a scooter',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.scooterRental);
+        expect(r.richAnswer.toLowerCase(), contains('e-scooter'));
+      });
+
+      // strollerParking
+      test('"stroller parking" resolves to strollerParking', () {
+        expect(
+          ext
+              .resolve('stroller parking',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.strollerParking,
+        );
+      });
+
+      test('"where do I park my stroller" resolves to strollerParking', () {
+        expect(
+          ext
+              .resolve('where do I park my stroller',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.strollerParking,
+        );
+      });
+
+      test('strollerParking response reassures strollers are welcome', () {
+        final r = ext.resolve('stroller parking',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.strollerParking);
+        expect(r.richAnswer.toLowerCase(), contains('welcome'));
+      });
+
+      // vegetarianFood
+      test('"vegetarian options" resolves to vegetarianFood', () {
+        final r = ext.resolve('vegetarian options',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.vegetarianFood);
+        expect(r.entities, isNotEmpty);
+        expect((r.entities.first as Vendor).id, 'green-scene');
+      });
+
+      test('"vegan food" resolves to vegetarianFood', () {
+        expect(
+          ext
+              .resolve('vegan food', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.vegetarianFood,
+        );
+      });
+
+      test('"plant-based" resolves to vegetarianFood', () {
+        expect(
+          ext
+              .resolve('plant-based', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.vegetarianFood,
+        );
+      });
+
+      // glutenFreeFood
+      test('"gluten free food" resolves to glutenFreeFood', () {
+        final r = ext.resolve('gluten free food',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.glutenFreeFood);
+        expect(r.entities, isNotEmpty);
+        expect((r.entities.first as Vendor).id, 'gf-bites');
+      });
+
+      test('"celiac" resolves to glutenFreeFood', () {
+        expect(
+          ext.resolve('celiac', userLocation: FairConstants.fairCenter).kind,
+          IntentKind.glutenFreeFood,
+        );
+      });
+
+      test('"no gluten" resolves to glutenFreeFood', () {
+        expect(
+          ext
+              .resolve('no gluten', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.glutenFreeFood,
+        );
+      });
+
+      // parkingInfo
+      test('"where can I park" resolves to parkingInfo', () {
+        expect(
+          ext
+              .resolve('where can I park',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.parkingInfo,
+        );
+      });
+
+      test('"parking cost" resolves to parkingInfo', () {
+        expect(
+          ext
+              .resolve('parking cost', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.parkingInfo,
+        );
+      });
+
+      test('parkingInfo response lists lot prices', () {
+        final r = ext.resolve('where can I park',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.parkingInfo);
+        expect(r.richAnswer, contains('\$25'));
+      });
+
+      // parkAndRide
+      test('"free park and ride" resolves to parkAndRide', () {
+        expect(
+          ext
+              .resolve('free park and ride',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.parkAndRide,
+        );
+      });
+
+      test('"bus to the fair" resolves to parkAndRide', () {
+        expect(
+          ext
+              .resolve('bus to the fair',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.parkAndRide,
+        );
+      });
+
+      test('"shuttle to the fair" resolves to parkAndRide', () {
+        expect(
+          ext
+              .resolve('shuttle to the fair',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.parkAndRide,
+        );
+      });
+
+      test('parkAndRide response mentions Gate 16', () {
+        final r = ext.resolve('free park and ride',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.parkAndRide);
+        expect(r.richAnswer, contains('Gate 16'));
+      });
+
+      // fourHInfo
+      test('"where is 4-H" resolves to fourHInfo', () {
+        final r = ext.resolve('where is 4-H',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.fourHInfo);
+        expect(r.entities, isNotEmpty);
+        expect((r.entities.first as Building).id, '4h-building');
+      });
+
+      test('"youth livestock" resolves to fourHInfo', () {
+        expect(
+          ext
+              .resolve('youth livestock',
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.fourHInfo,
+        );
+      });
+
+      test('"4-H building" resolves to fourHInfo with spoken answer', () {
+        final r = ext.resolve('4-H building',
+            userLocation: FairConstants.fairCenter);
+        expect(r.kind, IntentKind.fourHInfo);
+        expect(r.spokenAnswer.toLowerCase(), contains('4-h'));
+      });
+
+      // whatsHappening
+      test('"what\'s happening today" resolves to whatsHappening', () {
+        expect(
+          ext
+              .resolve("what's happening today",
+                  userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.whatsHappening,
+        );
+      });
+
+      test('"events today" resolves to whatsHappening', () {
+        expect(
+          ext
+              .resolve('events today', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.whatsHappening,
+        );
+      });
+
+      test('"things to do" resolves to whatsHappening', () {
+        expect(
+          ext
+              .resolve('things to do', userLocation: FairConstants.fairCenter)
+              .kind,
+          IntentKind.whatsHappening,
+        );
+      });
+    }); // group('untested intents')
+
   group('IntentEngine against real bundled data', () {
     test('engine constructs without crashing on real FairData', () async {
       // Sanity check: even with whatever the data agent has shipped, the

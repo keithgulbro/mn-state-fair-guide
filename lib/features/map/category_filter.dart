@@ -121,7 +121,7 @@ class CategoryFilterSheet extends ConsumerWidget {
             Row(
               children: [
                 Text(
-                  'Show on map',
+                  'Filter map',
                   style: theme.textTheme.titleLarge,
                 ),
                 const Spacer(),

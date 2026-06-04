@@ -30,9 +30,9 @@ class AnnouncementBanner extends StatelessWidget {
     final scheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
     final bg = isDark
-        ? FairColors.cornYellowDark.withValues(alpha: 0.18)
+        ? FairColors.harvestAmber.withValues(alpha: 0.14)
         : FairColors.butter;
-    final accent = isDark ? FairColors.cornYellow : FairColors.cornYellowDark;
+    final accent = isDark ? FairColors.harvestAmberLight : FairColors.harvestAmber;
     final fg = scheme.onSurface;
 
     final body = Container(

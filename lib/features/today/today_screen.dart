@@ -1,64 +1,1006 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/constants/fair_constants.dart';
 import '../../core/theme/fair_colors.dart';
+import '../../core/widgets/fair_photo.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/models/building.dart';
 import '../../data/models/event.dart';
 import '../../data/repositories/fair_repository.dart';
+import '../../services/news_service.dart';
+import '../directory/detail_screen.dart';
 import '../map/map_focus.dart';
 import '../personas/persona.dart';
 import '../personas/persona_notifier.dart';
 
-/// The "Today" tab — answers "what's happening right now?" in 3 seconds.
+// ---------------------------------------------------------------------------
+// Fair phase — drives the entire Today tab layout.
+// ---------------------------------------------------------------------------
+
+enum _FairPhase { preFair, duringFair, postFair }
+
+_FairPhase _fairPhaseFor(DateTime now) {
+  final today = DateTime(now.year, now.month, now.day);
+  final start = FairConstants.fairStart2026;
+  final end = FairConstants.fairEnd2026;
+  if (today.isBefore(start)) return _FairPhase.preFair;
+  if (today.isAfter(end)) return _FairPhase.postFair;
+  return _FairPhase.duringFair;
+}
+
+// ---------------------------------------------------------------------------
+// Root widget — branches on fair phase before touching any data.
+// ---------------------------------------------------------------------------
+
+/// The "Today" tab.
 ///
-/// Layout, top-down:
-///   1. Date header + open-status / countdown / wrap-up card.
-///   2. Day jumper: pills for each day of the 12-day fair, defaulting to
-///      today (or the first fair day when off-season).
-///   3. Category filter Wrap. Chips only render for categories present in
-///      the selected day's events. Toggle in/out; "Clear" link when any are
-///      off.
-///   4. Time-bucketed event lists: Happening now / Next up / Later today /
-///      Earlier today. Each row carries a category icon + color, the venue
-///      from `data.buildingById`, and a human "when" label. Tapping focuses
-///      the building on the map.
-///   5. Friendly empty state if a filter hid everything, with a one-tap
-///      "show all categories" reset.
+/// **Three distinct modes — hard-branched on fair phase:**
 ///
-/// Persona-aware soft re-rank: events in the persona's featured categories
-/// float to the top of each bucket; skipped categories sink. Nothing is
-/// hidden — just reordered.
+/// • Pre-fair  → live countdown + news feed + get-ready actions.
+///               Day-picker and schedule are intentionally hidden —
+///               they're useless and confusing before the fair opens.
+///
+/// • During    → full time-bucketed schedule with day-picker and
+///               category filters (unchanged from the original design).
+///
+/// • Post-fair → wrap-up card + highlights + "see you next year".
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dataAsync = ref.watch(fairDataProvider);
+    final now = DateTime.now();
+    final phase = _fairPhaseFor(now);
     final theme = Theme.of(context);
+
+    // Pre-fair and post-fair don't need event data to render usefully.
+    // Load it in the background anyway so it's warm when the fair opens.
+    final dataAsync = ref.watch(fairDataProvider);
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
-        title: const Text('Today'),
         backgroundColor: theme.colorScheme.surface,
-      ),
-      body: dataAsync.when(
-        loading: () => const _LoadingState(),
-        error: (e, _) => EmptyState(
-          icon: Symbols.error_outline_rounded,
-          title: 'Couldn\'t load today',
-          message:
-              'Something went sideways loading the schedule. Pull down to try again.',
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        title: Text(
+          switch (phase) {
+            _FairPhase.preFair => 'Countdown',
+            _FairPhase.duringFair => 'Today',
+            _FairPhase.postFair => 'Wrap-up',
+          },
         ),
-        data: (data) => _TodayBody(data: data),
+      ),
+      body: switch (phase) {
+        _FairPhase.preFair => _PreFairTab(dataAsync: dataAsync),
+        _FairPhase.postFair => _PostFairTab(dataAsync: dataAsync),
+        _FairPhase.duringFair => dataAsync.when(
+            loading: () => const _LoadingState(),
+            error: (e, _) => EmptyState(
+              icon: Symbols.error_outline_rounded,
+              title: 'Couldn\'t load today',
+              message: 'Something went sideways loading the schedule. Pull down to try again.',
+            ),
+            data: (data) => _TodayBody(data: data),
+          ),
+      },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// PRE-FAIR TAB
+// ---------------------------------------------------------------------------
+
+class _PreFairTab extends ConsumerWidget {
+  const _PreFairTab({required this.dataAsync});
+  final AsyncValue<FairData> dataAsync;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final newsAsync = ref.watch(newsFeedProvider);
+    final data = dataAsync.valueOrNull;
+
+    // Pre-compute announced events, split into concerts + other.
+    // Concerts get their own section so they're never buried under
+    // judging and exhib events. Both lists: future-only, sorted ascending.
+    final now = DateTime.now();
+    final allUpcoming = data == null
+        ? <FairEvent>[]
+        : (data.events
+                .where((ev) => ev.start.isAfter(now))
+                .toList()
+              ..sort((a, b) => a.start.compareTo(b.start)));
+    final concerts = allUpcoming
+        .where((ev) => ev.category == 'concert')
+        .take(8)
+        .toList(growable: false);
+    final upcoming = allUpcoming
+        .where((ev) => ev.category != 'concert')
+        .take(6)
+        .toList(growable: false);
+
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
+        // ── Live countdown ────────────────────────────────────────────
+        const SliverPadding(
+          padding: EdgeInsets.fromLTRB(20, 8, 20, 0),
+          sliver: SliverToBoxAdapter(child: _LiveCountdown()),
+        ),
+
+        // ── Get ready quick actions ───────────────────────────────────
+        const SliverPadding(
+          padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
+          sliver: SliverToBoxAdapter(child: _GetReadyStrip()),
+        ),
+
+        // ── Grandstand concerts ───────────────────────────────────────
+        if (concerts.isNotEmpty) ...[
+          SliverToBoxAdapter(
+            child: SectionHeader(
+              title: 'Grandstand concerts',
+              subtitle: 'The 2026 lineup — tap any show for tickets.',
+              actionLabel: 'All dates',
+              onActionTap: () => GoRouter.of(context).go('/today'),
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+            sliver: SliverList.separated(
+              itemCount: concerts.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (context, i) =>
+                  _AnnouncedEventRow(event: concerts[i]),
+            ),
+          ),
+        ],
+
+        // ── Other announced events ────────────────────────────────────
+        if (upcoming.isNotEmpty) ...[
+          SliverToBoxAdapter(
+            child: SectionHeader(
+              title: 'Also announced',
+              subtitle: 'Confirmed for 2026 — schedule fills in closer to opening.',
+              actionLabel: 'See all',
+              onActionTap: () => GoRouter.of(context).go('/today'),
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+            sliver: SliverList.separated(
+              itemCount: upcoming.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (context, i) =>
+                  _AnnouncedEventRow(event: upcoming[i]),
+            ),
+          ),
+        ],
+
+        // ── News feed ─────────────────────────────────────────────────
+        SliverToBoxAdapter(
+          child: SectionHeader(
+            title: 'Fair news',
+            subtitle: 'Official updates and announcements.',
+            actionLabel: 'All news',
+            onActionTap: () => GoRouter.of(context).go('/news'),
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+          sliver: newsAsync.when(
+            loading: () => SliverList.list(children: const [
+              SkeletonCard(),
+              SizedBox(height: 10),
+              SkeletonCard(),
+            ]),
+            error: (_, _) => const SliverToBoxAdapter(
+              child: _NewsErrorCard(),
+            ),
+            data: (items) {
+              if (items.isEmpty) {
+                return const SliverToBoxAdapter(child: _NoNewsYetCard());
+              }
+              return SliverList.separated(
+                itemCount: items.take(6).length,
+                separatorBuilder: (_, _) => const SizedBox(height: 10),
+                itemBuilder: (context, i) =>
+                    _PreFairNewsCard(item: items[i]),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ── Live ticking countdown ────────────────────────────────────────────────
+
+class _LiveCountdown extends StatefulWidget {
+  const _LiveCountdown();
+  @override
+  State<_LiveCountdown> createState() => _LiveCountdownState();
+}
+
+class _LiveCountdownState extends State<_LiveCountdown> {
+  late Timer _timer;
+  late Duration _remaining;
+
+  @override
+  void initState() {
+    super.initState();
+    _remaining = _calc();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() => _remaining = _calc());
+    });
+  }
+
+  Duration _calc() {
+    final target = FairConstants.fairStart2026;
+    final now = DateTime.now();
+    if (now.isAfter(target)) return Duration.zero;
+    return target.difference(now);
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final days = _remaining.inDays;
+    final hours = _remaining.inHours.remainder(24);
+    final minutes = _remaining.inMinutes.remainder(60);
+    final seconds = _remaining.inSeconds.remainder(60);
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFF1A1A1A),
+            Color(0xFF0A0A0A),
+            Color(0xFFAB6C00),  // lighter end — stays golden, not muddy
+          ],
+          stops: [0.0, 0.55, 1.0],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.35),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.22),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.35),
+                    width: 0.5,
+                  ),
+                ),
+                child: Text(
+                  'THE FAIR OPENS',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'August 27 – September 7, 2026',
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 20),
+          // Countdown units grid.
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _CountUnit(value: days, label: days == 1 ? 'Day' : 'Days'),
+              _CountDivider(),
+              _CountUnit(value: hours, label: 'Hrs'),
+              _CountDivider(),
+              _CountUnit(value: minutes, label: 'Min'),
+              _CountDivider(),
+              _CountUnit(value: seconds, label: 'Sec'),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'St. Paul, MN  ·  The Great Minnesota Get-Together',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: Colors.white.withValues(alpha: 0.7),
+            ),
+          ),
+        ],
       ),
     );
   }
+}
+
+class _CountUnit extends StatelessWidget {
+  const _CountUnit({required this.value, required this.label});
+  final int value;
+  final String label;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      children: [
+        Text(
+          value.toString().padLeft(2, '0'),
+          style: theme.textTheme.displayMedium?.copyWith(
+            color: Colors.white,
+            fontWeight: FontWeight.w800,
+            height: 1.0,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        ),
+        const SizedBox(height: 5),
+        Text(
+          label.toUpperCase(),
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: Colors.white.withValues(alpha: 0.80),
+            letterSpacing: 1.0,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CountDivider extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Text(
+        ':',
+        style: TextStyle(
+          color: Colors.white.withValues(alpha: 0.4),
+          fontSize: 28,
+          fontWeight: FontWeight.w300,
+          height: 1.1,
+        ),
+      );
+}
+
+// ── Get-ready action strip ────────────────────────────────────────────────
+
+class _GetReadyStrip extends StatelessWidget {
+  const _GetReadyStrip();
+
+  static const _actions = [
+    (
+      icon: Symbols.confirmation_number_rounded,
+      label: 'Buy tickets',
+      sub: 'Save \$3 before Aug 26',
+      color: FairColors.warning,
+      url: 'https://www.mnstatefair.org/tickets/admission-tickets',
+      route: '',
+    ),
+    (
+      icon: Symbols.directions_car_rounded,
+      label: 'Plan your trip',
+      sub: 'Parking, gates & transit',
+      color: FairColors.lakeBlue,
+      url: '',
+      route: '/plan',
+    ),
+    (
+      icon: Symbols.restaurant_rounded,
+      label: 'Browse food',
+      sub: 'All 1,600+ menu items',
+      color: FairColors.barnRed,
+      url: '',
+      route: '/directory',
+    ),
+    (
+      icon: Symbols.local_parking_rounded,
+      label: 'Find parking',
+      sub: 'Lots on all 4 sides',
+      color: FairColors.info,
+      url: '',
+      route: '/plan',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Get ready',
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+        ),
+        const SizedBox(height: 10),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final tileWidth = (constraints.maxWidth - 10) / 2;
+            return Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                for (var i = 0; i < _actions.length; i++)
+                  SizedBox(
+                    width: tileWidth,
+                    child: _GetReadyTile(action: _actions[i]),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _GetReadyTile extends StatelessWidget {
+  const _GetReadyTile({required this.action});
+  final ({
+    IconData icon,
+    String label,
+    String sub,
+    Color color,
+    String url,
+    String route,
+  }) action;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Material(
+      color: scheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () async {
+          if (action.url.isNotEmpty) {
+            await launchUrl(Uri.parse(action.url),
+                mode: LaunchMode.externalApplication);
+          } else if (action.route.isNotEmpty) {
+            GoRouter.of(context).go(action.route);
+          }
+        },
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: scheme.outlineVariant,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: action.color.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(action.icon, size: 20, color: action.color),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                action.label,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                action.sub,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ── Announced event row ───────────────────────────────────────────────────
+
+/// A tappable event row. For concerts, shows the artist's Wikimedia-verified
+/// CC-licensed portrait as a thumbnail. Falls back to a category icon disc
+/// when no verified photo is available (e.g. HARDY fallback to Grandstand).
+/// Ticket prices not shown — scraped data is unverified.
+class _AnnouncedEventRow extends StatelessWidget {
+  const _AnnouncedEventRow({required this.event});
+  final FairEvent event;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final color = _colorFor(event.category);
+    final icon = _iconFor(event.category);
+    final dateStr = DateFormat.MMMEd().format(event.start);
+    final timeStr = DateFormat.jm().format(event.start);
+    // Artist photo — only for concerts with a verified CC-licensed image.
+    final artistPhoto = FairPhotos.byConcertEventId[event.id];
+
+    return Semantics(
+      button: true,
+      label: '${event.name}, $dateStr at $timeStr, '
+          '${event.ticketed ? "ticketed" : "free"}. Tap to see details.',
+      child: Material(
+        color: scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => DetailScreen(payload: event),
+          )),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: scheme.outlineVariant),
+            ),
+            child: Row(
+              children: [
+                // Artist photo when available; icon disc fallback.
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: SizedBox(
+                    width: 56,
+                    height: 56,
+                    child: artistPhoto != null
+                        ? FairNetworkImage(
+                            photo: artistPhoto,
+                            fit: BoxFit.cover,
+                          )
+                        : Container(
+                            color: color.withValues(alpha: 0.12),
+                            child: Icon(icon, size: 22, color: color),
+                          ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+
+                // Event name + date/time.
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        event.name,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 3),
+                      Row(
+                        children: [
+                          Icon(Symbols.schedule_rounded,
+                              size: 13, color: scheme.onSurfaceVariant),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              '$dateStr · $timeStr',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      // "Ticketed" or "Free" — never a price range.
+                      // Price data is unverified; only confirmed info shown.
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 9, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: event.ticketed
+                              ? FairColors.barnRed.withValues(alpha: 0.10)
+                              : FairColors.pineGreen.withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(
+                            color: event.ticketed
+                                ? FairColors.barnRed.withValues(alpha: 0.25)
+                                : FairColors.pineGreen.withValues(alpha: 0.25),
+                          ),
+                        ),
+                        child: Text(
+                          event.ticketed ? 'Ticketed' : 'Free',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: event.ticketed
+                                ? FairColors.barnRed
+                                : FairColors.pineGreen,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Chevron — communicates tappability.
+                Icon(
+                  Symbols.chevron_right_rounded,
+                  size: 20,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ── News cards (pre-fair context) ─────────────────────────────────────────
+
+class _PreFairNewsCard extends StatelessWidget {
+  const _PreFairNewsCard({required this.item});
+  final NewsItem item;
+
+  Color get _accent =>
+      item.tag == 'official' ? FairColors.harvestAmber : FairColors.lakeBlue;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final isOfficial = item.tag == 'official';
+
+    return Material(
+      color: scheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: item.url == null
+            ? null
+            : () => launchUrl(Uri.parse(item.url!),
+                mode: LaunchMode.externalApplication),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: isOfficial
+                  ? FairColors.harvestAmber.withValues(alpha: 0.25)
+                  : scheme.outlineVariant,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    item.tag == 'official'
+                        ? Symbols.verified_rounded
+                        : Symbols.newspaper_rounded,
+                    size: 15,
+                    color: _accent,
+                  ),
+                  const SizedBox(width: 5),
+                  Text(item.source,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                          color: _accent, fontWeight: FontWeight.w600)),
+                  const Spacer(),
+                  Text(
+                    DateFormat.MMMd().format(item.publishedAt),
+                    style: theme.textTheme.labelSmall
+                        ?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(item.title,
+                  style: theme.textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w600)),
+              if (item.summary.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(item.summary,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis),
+              ],
+              if (item.url != null) ...[
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Text('Read more',
+                        style: theme.textTheme.labelMedium
+                            ?.copyWith(color: _accent)),
+                    const SizedBox(width: 3),
+                    Icon(Symbols.arrow_outward_rounded,
+                        size: 14, color: _accent),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NewsErrorCard extends StatelessWidget {
+  const _NewsErrorCard();
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: scheme.outlineVariant),
+      ),
+      child: Row(
+        children: [
+          Icon(Symbols.cloud_off_rounded,
+              size: 20, color: scheme.onSurfaceVariant),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'News unavailable — check back later.',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NoNewsYetCard extends StatelessWidget {
+  const _NoNewsYetCard();
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: scheme.outlineVariant),
+      ),
+      child: Row(
+        children: [
+          Icon(Symbols.newspaper_rounded,
+              size: 20, color: scheme.onSurfaceVariant),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'No announcements yet — check back as the fair approaches.',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// POST-FAIR TAB
+// ---------------------------------------------------------------------------
+
+class _PostFairTab extends ConsumerWidget {
+  const _PostFairTab({required this.dataAsync});
+  final AsyncValue<FairData> dataAsync;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final data = dataAsync.valueOrNull;
+    final totalEvents = data?.events.length ?? 0;
+
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+          sliver: SliverList.list(children: [
+            // ── Wrap-up hero ────────────────────────────────────────
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [FairColors.lakeBlueDark, FairColors.lakeBlue],
+                ),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Symbols.celebration_rounded,
+                      color: Colors.white, size: 32),
+                  const SizedBox(height: 12),
+                  Text(
+                    'That\'s a wrap.',
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'The 2026 Minnesota State Fair has ended. '
+                    'Thanks for being part of the Great Get-Together.',
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: Colors.white.withValues(alpha: 0.85),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // ── Stats row ───────────────────────────────────────────
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainer,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: scheme.outlineVariant),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _StatUnit(value: '12', label: 'Days'),
+                  _StatDivider(),
+                  _StatUnit(
+                    value: totalEvents > 0 ? '$totalEvents+' : '—',
+                    label: 'Events',
+                  ),
+                  _StatDivider(),
+                  _StatUnit(value: '1,600+', label: 'Menu items'),
+                  _StatDivider(),
+                  _StatUnit(value: '322', label: 'Acres'),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // ── See you next year ────────────────────────────────────
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainer,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: scheme.outlineVariant),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: FairColors.barnRed.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(Symbols.calendar_month_rounded,
+                        color: FairColors.barnRed, size: 24),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'See you next summer',
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                        Text(
+                          'The ${DateTime.now().year + 1} fair dates will be announced in early spring.',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // ── Browse this year's directory ─────────────────────────
+            FairButton.secondary(
+              label: 'Browse the full directory',
+              icon: Symbols.travel_explore_rounded,
+              onPressed: () => GoRouter.of(context).go('/directory'),
+            ),
+
+            const SizedBox(height: 32),
+          ]),
+        ),
+      ],
+    );
+  }
+}
+
+class _StatUnit extends StatelessWidget {
+  const _StatUnit({required this.value, required this.label});
+  final String value;
+  final String label;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      children: [
+        Text(value,
+            style: theme.textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w800)),
+        Text(label,
+            style: theme.textTheme.labelSmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant)),
+      ],
+    );
+  }
+}
+
+class _StatDivider extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 1,
+        height: 36,
+        color: Theme.of(context).colorScheme.outlineVariant,
+      );
 }
 
 class _LoadingState extends StatelessWidget {
@@ -626,7 +1568,7 @@ class _SeeYouNextYear extends StatelessWidget {
           Text('That\'s a wrap.', style: theme.textTheme.titleLarge),
           const SizedBox(height: 6),
           Text(
-            'Thanks for being part of the Great Minnesota Get-Together. We\'ll see you again next August at the Fairgrounds in Falcon Heights.',
+            'Thanks for being part of the Great Minnesota Get-Together. We\'ll see you again next August at the Fairgrounds in St. Paul.',
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -826,7 +1768,7 @@ class _DayPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final accent = FairColors.barnRed;
+    final accent = FairColors.harvestAmber;
     final bg = isSelected
         ? accent
         : Color.alphaBlend(
@@ -1101,11 +2043,15 @@ class _EventRow extends StatelessWidget {
                     ],
                   ),
                 ],
+                if (event.sensoryTags.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  _SensoryTagPills(tags: event.sensoryTags),
+                ],
                 if (event.ticketed) ...[
                   const SizedBox(height: 8),
-                  InfoPill(
+                  const InfoPill(
                     icon: Symbols.confirmation_number_rounded,
-                    label: event.priceRange ?? 'Ticketed',
+                    label: 'Ticketed',
                     color: FairColors.barnRed,
                   ),
                 ],
@@ -1159,6 +2105,77 @@ class _LivePill extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sensory-load preview pills
+// ---------------------------------------------------------------------------
+
+/// Small "Loud / Strobe lights / Big crowd" preview pills rendered on
+/// event rows so accessibility-minded fairgoers can skip the 2 PM parade
+/// before they walk five blocks to it.
+///
+/// Visual tone: muted slate background, not alarming red. The goal is to
+/// _inform_ — anyone who needs the data already self-identifies; nobody
+/// benefits from a scary banner on every concert.
+class _SensoryTagPills extends StatelessWidget {
+  const _SensoryTagPills({required this.tags});
+
+  final List<String> tags;
+
+  static const Map<String, ({String label, IconData icon})> _spec = {
+    'noise': (label: 'Loud', icon: Symbols.volume_up_rounded),
+    'strobe': (label: 'Strobe lights', icon: Symbols.flare_rounded),
+    'crowd': (label: 'Big crowd', icon: Symbols.groups_rounded),
+    'smoke': (label: 'Smoke effects', icon: Symbols.cloud_rounded),
+    'pyro': (label: 'Pyrotechnics', icon: Symbols.local_fire_department_rounded),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    // Slate tone derived from onSurfaceVariant — sits quiet on the card,
+    // never competes with a LIVE pill or a ticket price.
+    final bg = scheme.onSurfaceVariant.withValues(alpha: 0.12);
+    final fg = scheme.onSurfaceVariant;
+    return Semantics(
+      label: 'Heads up: '
+          '${tags.map((t) => _spec[t]?.label ?? t).join(', ')}.',
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final t in tags)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: bg,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    _spec[t]?.icon ?? Symbols.info_rounded,
+                    size: 12,
+                    color: fg,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    _spec[t]?.label ?? t,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: fg,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

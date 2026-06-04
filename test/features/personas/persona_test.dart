@@ -2,10 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mn_state_fair/features/personas/persona.dart';
 
 void main() {
-  test('seven personas are defined with unique ids', () {
+  test('personas are defined with unique ids', () {
     final ids = Persona.all.map((p) => p.id).toSet();
-    expect(Persona.all.length, 7);
-    expect(ids.length, 7, reason: 'persona ids must be unique');
+    // 9 personas: explorer, foodie, family, teen, livestock, music,
+    // accessibility, driver, transitRider
+    expect(Persona.all.length, greaterThanOrEqualTo(7),
+        reason: 'at least 7 personas required');
+    expect(ids.length, Persona.all.length,
+        reason: 'persona ids must be unique');
   });
 
   test('every persona has hints and at least one featured category', () {

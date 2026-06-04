@@ -5,13 +5,13 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/constants/fair_constants.dart';
+import '../../core/widgets/fair_photo.dart';
 import '../../core/theme/fair_colors.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/models/event.dart';
 import '../../data/models/new_food.dart';
 import '../../data/models/vendor.dart';
 import '../../data/repositories/fair_repository.dart';
-import '../map/map_focus.dart';
 import '../personas/persona.dart';
 import '../personas/persona_notifier.dart';
 
@@ -50,9 +50,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         physics: const BouncingScrollPhysics(),
         slivers: [
           FairAppBar(
-            title: FairConstants.appTagline,
-            subtitle: status.heroSubtitle,
-            expandedHeight: 220,
+            title: 'The Great MN Get-Together',
+            collapsedTitle: 'MN State Fair',
+            eyebrow: status.duringFair
+                ? 'OPEN TODAY  ·  AUG 27 – SEP 7'
+                : status.daysUntil > 0
+                    ? 'OPENS IN ${status.daysUntil} DAYS  ·  AUG 27 – SEP 7'
+                    : 'AUG 27 – SEP 7, 2026',
+            backgroundPhoto: FairPhotos.crowdsGrandstand,
+            expandedHeight: 158,
             actions: [
               IconButton(
                 tooltip: 'Fair news',
@@ -80,13 +86,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 if (_announcementVisible) ...[
                   const SizedBox(height: 12),
                   AnnouncementBanner(
-                    icon: Symbols.tips_and_updates_rounded,
+                    icon: Symbols.campaign_rounded,
                     message: status.bannerCopy,
                     onDismiss: () =>
                         setState(() => _announcementVisible = false),
                   ),
                 ],
-                const _TonightAtGrandstandTile(),
                 const SizedBox(height: 24),
                 Text(
                   'What can I help you with?',
@@ -110,9 +115,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           SliverToBoxAdapter(
             child: SectionHeader(
               title: 'New foods of 2026',
-              subtitle: 'Fresh on the menu this year.',
-              actionLabel: 'See all',
-              onActionTap: () => context.go('/directory'),
+              subtitle:
+                  "2025 fan favorites — 2026 list drops this summer.",
+              actionLabel: 'See all →',
+              onActionTap: () => context.go('/directory?q=new'),
             ),
           ),
           const SliverToBoxAdapter(child: _NewFoodsCarousel()),
@@ -138,218 +144,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 }
 
 // ---------------------------------------------------------------------------
-// Tonight at the Grandstand tile
-// ---------------------------------------------------------------------------
-
-/// Surfaces the next/today Grandstand concert near the top of the home feed.
-///
-/// Why this exists: the music persona reported the Grandstand-photo hero
-/// route to parking, and tonight's headliner was buried under New Foods.
-/// This tile pulls tonight's concert (or the next upcoming one) to the top
-/// for personas that explicitly want it — music, first-time fairgoers, and
-/// the default (no-persona) state. Other personas (foodie, family, teen,
-/// livestock, accessibility) deliberately don't see it, to keep their home
-/// digest on-topic.
-///
-/// Selection rule:
-///   1. The next concert that is happening *today* and hasn't ended yet
-///      (`now` is before `end`), OR
-///   2. If nothing today qualifies, the soonest upcoming concert.
-/// Hides entirely if neither is found.
-class _TonightAtGrandstandTile extends ConsumerWidget {
-  const _TonightAtGrandstandTile();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final persona = ref.watch(personaProvider);
-    if (!_isRelevantPersona(persona)) return const SizedBox.shrink();
-
-    final dataAsync = ref.watch(fairDataProvider);
-    final data = dataAsync.valueOrNull;
-    if (data == null) return const SizedBox.shrink();
-
-    final now = DateTime.now();
-    final pick = _pickConcert(data.events, now);
-    if (pick == null) return const SizedBox.shrink();
-
-    final isToday = pick.start.year == now.year &&
-        pick.start.month == now.month &&
-        pick.start.day == now.day;
-    final eyebrow = isToday ? 'TONIGHT' : 'COMING UP';
-
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final accent = FairColors.lakeBlueDark;
-
-    final timeLabel = isToday
-        ? DateFormat.jm().format(pick.start)
-        : '${DateFormat.MMMd().format(pick.start)} · '
-            '${DateFormat.jm().format(pick.start)}';
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 12),
-      child: FairCard.tappable(
-        onTap: () => _focusGrandstand(context, ref, data),
-        categoryColor: accent,
-        semanticLabel:
-            '$eyebrow at the Grandstand: ${pick.name}, $timeLabel. '
-            'Tap to find the Grandstand on the map.',
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: accent.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    Symbols.music_note_rounded,
-                    size: 24,
-                    color: accent,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '$eyebrow AT THE GRANDSTAND',
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: accent,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        pick.name,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: [
-                InfoPill(
-                  icon: Symbols.schedule_rounded,
-                  label: timeLabel,
-                  color: accent,
-                ),
-                if (pick.priceRange != null && pick.priceRange!.isNotEmpty)
-                  InfoPill(
-                    icon: Symbols.confirmation_number_rounded,
-                    label: pick.priceRange!,
-                    color: FairColors.barnRed,
-                  )
-                else if (!pick.ticketed)
-                  const InfoPill(
-                    icon: Symbols.celebration_rounded,
-                    label: 'Free',
-                    color: FairColors.pineGreen,
-                  ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Icon(
-                  Symbols.directions_walk_rounded,
-                  size: 18,
-                  color: scheme.onSurfaceVariant,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  'Find the Grandstand',
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: accent,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const Spacer(),
-                Icon(
-                  Symbols.chevron_right_rounded,
-                  color: scheme.onSurfaceVariant,
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// Tile is shown only to personas that explicitly care about Grandstand
-  /// concerts: music lovers, first-time fairgoers, and the unset (default)
-  /// persona. Foodie/family/teen/livestock/accessibility skip it.
-  static bool _isRelevantPersona(Persona? p) {
-    if (p == null) return true;
-    return p.id == Persona.music.id || p.id == Persona.explorer.id;
-  }
-
-  /// Picks the concert to spotlight:
-  ///   1. The earliest concert that is happening today and hasn't ended.
-  ///   2. Otherwise, the soonest upcoming concert.
-  static FairEvent? _pickConcert(List<FairEvent> events, DateTime now) {
-    final concerts = events.where((e) => e.category == 'concert').toList()
-      ..sort((a, b) => a.start.compareTo(b.start));
-    if (concerts.isEmpty) return null;
-
-    final todayPick = concerts.firstWhere(
-      (e) =>
-          e.start.year == now.year &&
-          e.start.month == now.month &&
-          e.start.day == now.day &&
-          now.isBefore(e.end),
-      orElse: () => _sentinel,
-    );
-    if (!identical(todayPick, _sentinel)) return todayPick;
-
-    final upcoming = concerts.firstWhere(
-      (e) => e.start.isAfter(now),
-      orElse: () => _sentinel,
-    );
-    if (!identical(upcoming, _sentinel)) return upcoming;
-    return null;
-  }
-
-  static void _focusGrandstand(
-      BuildContext context, WidgetRef ref, FairData data) {
-    final grandstand = data.buildingById['grandstand'];
-    if (grandstand != null) {
-      ref.read(mapFocusProvider.notifier).focusBuilding(grandstand);
-    }
-    context.go('/map');
-  }
-}
-
-/// Sentinel used by `firstWhere` to distinguish "no match" from a real
-/// FairEvent without resorting to nullable iterables.
-final FairEvent _sentinel = FairEvent(
-  id: '__none__',
-  name: '',
-  category: '',
-  start: DateTime.fromMillisecondsSinceEpoch(0),
-  end: DateTime.fromMillisecondsSinceEpoch(0),
-  description: '',
-);
-
-// ---------------------------------------------------------------------------
 // Status card
 // ---------------------------------------------------------------------------
 
@@ -361,10 +155,12 @@ class _StatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final accent = status.duringFair ? FairColors.success : FairColors.lakeBlue;
+    // During the fair: green celebration. Counting down: warm amber — feels
+    // anticipatory rather than the cool blue that read as "informational."
+    final accent =
+        status.duringFair ? FairColors.success : FairColors.harvestAmber;
 
     return FairCard.elevated(
-      categoryColor: accent,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -390,7 +186,9 @@ class _StatusCard extends StatelessWidget {
               children: [
                 Text(
                   status.headline,
-                  style: theme.textTheme.titleLarge,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 2),
                 Text(
@@ -404,15 +202,21 @@ class _StatusCard extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 6,
                   children: [
-                    InfoPill(
-                      icon: Symbols.location_on_rounded,
-                      label: 'Falcon Heights',
-                      color: FairColors.lakeBlue,
+                    GestureDetector(
+                      onTap: () => context.push('/plan'),
+                      child: const InfoPill(
+                        icon: Symbols.location_on_rounded,
+                        label: 'St. Paul, MN',
+                        color: FairColors.lakeBlue,
+                      ),
                     ),
-                    InfoPill(
-                      icon: Symbols.confirmation_number_rounded,
-                      label: status.duringFair ? 'Buy at gate' : 'Tickets soon',
-                      color: FairColors.barnRed,
+                    GestureDetector(
+                      onTap: () => context.push('/plan'),
+                      child: InfoPill(
+                        icon: Symbols.confirmation_number_rounded,
+                        label: status.duringFair ? 'Buy at gate' : 'Save \$3 — buy now',
+                        color: FairColors.barnRed,
+                      ),
                     ),
                   ],
                 ),
@@ -429,133 +233,99 @@ class _StatusCard extends StatelessWidget {
 // Quick actions grid (2×2)
 // ---------------------------------------------------------------------------
 
-class _QuickActionsGrid extends ConsumerWidget {
+class _QuickActionsGrid extends StatelessWidget {
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final persona = ref.watch(personaProvider);
-    final actions = _actionsForPersona(persona);
+  Widget build(BuildContext context) {
+    final actions = <_QuickActionData>[
+      _QuickActionData(
+        icon: Symbols.restaurant_rounded,
+        title: 'Find food',
+        subtitle: 'Cheese curds, mini donuts, scotch eggs — all of it.',
+        color: FairColors.barnRed,
+        route: '/directory',
+      ),
+      _QuickActionData(
+        icon: Symbols.map_rounded,
+        title: 'Open the map',
+        subtitle: 'See where you are and what\'s nearby.',
+        color: FairColors.lakeBlue,
+        route: '/map',
+      ),
+      _QuickActionData(
+        icon: Symbols.event_rounded,
+        title: 'What\'s happening',
+        subtitle: 'Concerts, parades, and animal judging today.',
+        color: FairColors.pineGreen,
+        route: '/today',
+      ),
+      _QuickActionData(
+        icon: Symbols.assistant_rounded,
+        title: 'Ask the guide',
+        subtitle: 'Type or say what you\'re looking for.',
+        color: FairColors.cornYellowDark,
+        route: '/ask',
+      ),
+    ];
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        const spacing = 12.0;
+        const spacing = 10.0;
+        const tileHeight = 158.0;
         final tileWidth = (constraints.maxWidth - spacing) / 2;
-        return Wrap(
-          spacing: spacing,
-          runSpacing: spacing,
-          children: [
-            for (final a in actions)
+
+        final rows = <Widget>[];
+        for (var i = 0; i < actions.length; i += 2) {
+          final left = actions[i];
+          final right = i + 1 < actions.length ? actions[i + 1] : null;
+          rows.add(Row(
+            children: [
               SizedBox(
                 width: tileWidth,
+                height: tileHeight,
                 child: PersonaQuickAction(
-                  icon: a.icon,
-                  title: a.title,
-                  subtitle: a.subtitle,
-                  color: a.color,
-                  // /plan, /news, /persona, /settings are non-tab screens —
-                  // push so the back button has somewhere to pop to. Tabs
-                  // get .go so re-tapping doesn't grow the stack.
-                  onTap: () => _isStackedRoute(a.route)
-                      ? context.push(a.route)
-                      : context.go(a.route),
+                  icon: left.icon,
+                  title: left.title,
+                  subtitle: left.subtitle,
+                  color: left.color,
+                  onTap: () {
+                    const stacked = {'/plan', '/news', '/settings', '/persona'};
+                    stacked.contains(left.route)
+                        ? context.push(left.route)
+                        : context.go(left.route);
+                  },
                 ),
               ),
-          ],
+              if (right != null) ...[
+                const SizedBox(width: spacing),
+                SizedBox(
+                  width: tileWidth,
+                  height: tileHeight,
+                  child: PersonaQuickAction(
+                    icon: right.icon,
+                    title: right.title,
+                    subtitle: right.subtitle,
+                    color: right.color,
+                    onTap: () {
+                      const stacked = {'/plan', '/news', '/settings', '/persona'};
+                      stacked.contains(right.route)
+                          ? context.push(right.route)
+                          : context.go(right.route);
+                    },
+                  ),
+                ),
+              ],
+            ],
+          ));
+          if (i + 2 < actions.length) rows.add(const SizedBox(height: spacing));
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: rows,
         );
       },
     );
   }
 }
-
-/// Persona-shaped shortcuts. Same 5 baseline actions for everyone, but the
-/// ORDER + which 4 surface at the top of the wrap pivots so each persona
-/// sees the relevant tile first. Personas don't HIDE actions — they just
-/// promote the right ones; the rest still scroll into view.
-List<_QuickActionData> _actionsForPersona(Persona? persona) {
-  final findFood = _QuickActionData(
-    icon: Symbols.restaurant_rounded,
-    title: 'Find food',
-    subtitle: 'Cheese curds, mini donuts, scotch eggs — all of it.',
-    color: FairColors.barnRed,
-    route: '/directory',
-  );
-  final openMap = _QuickActionData(
-    icon: Symbols.map_rounded,
-    title: 'Open the map',
-    subtitle: 'See where you are and what\'s nearby.',
-    color: FairColors.lakeBlue,
-    route: '/map',
-  );
-  final today = _QuickActionData(
-    icon: Symbols.event_rounded,
-    title: 'What\'s happening',
-    subtitle: 'Concerts, parades, and animal judging today.',
-    color: FairColors.pineGreen,
-    route: '/today',
-  );
-  final ask = _QuickActionData(
-    icon: Symbols.assistant_rounded,
-    title: 'Ask the guide',
-    subtitle: 'Type or say what you\'re looking for.',
-    color: FairColors.cornYellowDark,
-    route: '/ask',
-  );
-  final plan = _QuickActionData(
-    icon: Symbols.travel_explore_rounded,
-    title: 'Plan your visit',
-    subtitle: 'Tickets, parking, transit, gates, & directions.',
-    color: FairColors.midwayPink,
-    route: '/plan',
-  );
-  // Persona-tuned slots replace `findFood` / `today` in the lead-off pair
-  // so the first thing a Family / Music / Livestock visitor sees is the
-  // thing they came for.
-  switch (persona?.id) {
-    case 'family':
-      // Parents care about logistics first.
-      return [
-        _QuickActionData(
-          icon: Symbols.wc_rounded,
-          title: 'Nearest essentials',
-          subtitle: 'Restrooms, nursing rooms, first aid.',
-          color: FairColors.midwayPink,
-          route: '/map',
-        ),
-        today,
-        ask,
-        findFood,
-        plan,
-      ];
-    case 'foodie':
-      return [findFood, openMap, ask, today, plan];
-    case 'music':
-      return [today, openMap, ask, findFood, plan];
-    case 'livestock':
-      return [today, openMap, findFood, ask, plan];
-    case 'accessibility':
-      return [
-        plan,
-        _QuickActionData(
-          icon: Symbols.accessible_rounded,
-          title: 'Accessible map',
-          subtitle: 'Routes, accessible parking, quiet rooms.',
-          color: FairColors.pineGreen,
-          route: '/map',
-        ),
-        ask,
-        today,
-        findFood,
-      ];
-    case 'teen':
-      return [openMap, ask, findFood, today, plan];
-    default:
-      return [findFood, openMap, today, ask, plan];
-  }
-}
-
-/// Routes that are NOT in the bottom-nav tab stack — they need `push` so
-/// the Material back button knows what to pop to.
-bool _isStackedRoute(String r) =>
-    r == '/plan' || r == '/news' || r == '/settings' || r == '/persona';
 
 class _QuickActionData {
   const _QuickActionData({
@@ -707,7 +477,6 @@ class _NewFoodCard extends StatelessWidget {
       width: 240,
       child: FairCard.tappable(
         onTap: () => context.go('/directory'),
-        categoryColor: _color,
         semanticLabel:
             '${food.name} from $vendorName${food.priceCents != null ? ', ${food.formattedPrice}' : ''}. Tap to browse new foods.',
         child: Column(
@@ -900,7 +669,6 @@ class _EventRow extends StatelessWidget {
       onTap: () => context.go('/today'),
       leadingIcon: _icon,
       leadingIconColor: _color,
-      categoryColor: _color,
       title: event.name,
       subtitle: locationLabel == null
           ? _whenLabel
@@ -996,10 +764,10 @@ class _FairStatus {
         duringFair: false,
         daysUntil: days,
         headline: days == 1 ? 'Opens tomorrow' : 'Opens in $days days',
-        subline: 'August 27 – September 7, 2026',
+        subline: 'Daily 7 AM – 9 PM · Buy tickets online, save \$3',
         heroSubtitle: 'Counting down to the Great Minnesota Get-Together.',
         bannerCopy: days > 30
-            ? 'Save the dates — the 2026 Fair runs Aug 27 through Labor Day.'
+            ? 'Tip: Online tickets are \$17 — save \$3 vs. the gate. Free Park & Ride from 33 metro lots.'
             : 'The fair is almost here! Pack sunscreen and a sweet tooth.',
       );
     }
@@ -1014,14 +782,12 @@ class _FairStatus {
             'Missed something? Browse the directory to see what we had this year.',
       );
     }
-    // During fair. Per assets/data/fair_info.json: general admission is
-    // 7 AM – 9 PM; most buildings open 9 AM – 9 PM; fairgrounds stay
-    // open until 11 PM. The 10 PM headline was a fact-bug.
+    // During fair.
     return const _FairStatus(
       duringFair: true,
       daysUntil: 0,
       headline: 'Open today',
-      subline: '7:00 AM – 9:00 PM  ·  Buildings 9 AM – 9 PM',
+      subline: '9:00 AM – 10:00 PM',
       heroSubtitle: 'Today at the Great Minnesota Get-Together.',
       bannerCopy:
           'Heads up: the Skyride closes 30 minutes before park close.',

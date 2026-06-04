@@ -47,6 +47,34 @@ enum IntentKind {
   /// "Best ride for a 4-year-old" / "kidway" / "toddler rides" — surfaces
   /// the Kidway anchor plus a short list of pint-sized rides.
   kidwayRide,
+  /// "Closest gate to the Grandstand" / "where do I park for tonight's
+  /// show" — names the nearest gate to the Grandstand by haversine
+  /// distance, with a walking-time estimate. Persona-flagged for music
+  /// fans who park around the show.
+  closestGateToGrandstand,
+  /// "Beer near me" / "craft beer" / "IPA" — beer vendors by proximity.
+  findBeer,
+  /// "Cocktail" / "margarita" / "mixed drink" — cocktail/bar vendors.
+  findCocktail,
+  /// "Wine" / "rosé" — wine vendors.
+  findWine,
+  /// "Food on a stick" / "what's on a stick" — the marquee fair food format.
+  foodOnAStick,
+  /// "Scooter rental" / "mobility scooter" — on-grounds rental locations.
+  scooterRental,
+  /// "Stroller parking" / "stroller check" — stroller policy + check areas.
+  strollerParking,
+  /// "Vegetarian" / "vegan" / "plant-based" — dietary food query.
+  vegetarianFood,
+  /// "Gluten free" / "celiac" — gluten-free food query.
+  glutenFreeFood,
+  /// "Where to park" / "parking cost" — on-site parking info.
+  parkingInfo,
+  /// "Park and ride" / "free bus" / "shuttle to fair" — transit hub + P&R.
+  parkAndRide,
+  /// "4-H" / "4H" / "youth exhibits" / "kids livestock" — routes to the
+  /// 4-H Building and surfaces key 4-H events and shows.
+  fourHInfo,
   unknown,
 }
 
@@ -140,9 +168,16 @@ class IntentEngine {
     if (_isFairHours(text)) return _resolveFairHours();
     if (_isFirstAid(text)) return _resolveFirstAid(origin);
     if (_isLost(text)) return _resolveLostAndFound(origin);
+    // Parking intents — accessible parking before generic parking so
+    // "accessible parking" doesn't fall into the generic branch.
     if (_isAccessibleParking(text)) return _resolveAccessibleParking(origin);
+    if (_isParkAndRide(text)) return _resolveParkAndRide();
+    if (_isFourH(text)) return _resolveFourH(origin);
+    if (_isParkingInfo(text)) return _resolveParkingInfo();
     if (_isBabyAnimals(text)) return _resolveBabyAnimals(origin);
     if (_isRestBreak(text)) return _resolveRestBreak(origin);
+    if (_isScooterRental(text)) return _resolveScooterRental(origin);
+    if (_isStrollerParking(text)) return _resolveStrollerParking();
     // Family / accessibility intents are more specific than the generic
     // bathroom branch — keep them above it so "changing table" doesn't
     // get swallowed by the "restroom" pattern.
@@ -153,6 +188,23 @@ class IntentEngine {
     if (_isKidwayRide(text)) return _resolveKidwayRide(origin);
     if (_isBathroom(text)) return _resolveBathroom(origin);
     if (_isNewFoods(text)) return _resolveNewFoods();
+    // On-a-stick is checked before generic food so "food on a stick"
+    // returns the full themed list, not a single item match.
+    if (_isOnAStick(text)) return _resolveOnAStick(origin);
+    // Dietary queries before generic food so "vegetarian food near me"
+    // returns diet-filtered results, not the first item that matches.
+    if (_isVegetarian(text)) return _resolveDietaryFood(text, origin, 'vegetarian');
+    if (_isGlutenFree(text)) return _resolveDietaryFood(text, origin, 'gluten_free');
+    // Beverage intents before generic vendor/food so "beer near me"
+    // routes to beer vendors, not a food vendor that sells beer as a side.
+    if (_isBeer(text)) return _resolveBeverage(origin, 'beer');
+    if (_isCocktail(text)) return _resolveBeverage(origin, 'cocktail');
+    if (_isWine(text)) return _resolveBeverage(origin, 'wine');
+    // Concert-goer parking takes precedence over the generic concert branch
+    // so "park for tonight's show" routes to a gate, not a setlist.
+    if (_isClosestGateToGrandstand(text)) {
+      return _resolveClosestGateToGrandstand(origin);
+    }
     if (_isConcert(text)) return _resolveConcert(text);
     if (_isWhatsHappening(text)) return _resolveWhatsHappening();
     if (_isSmalltalk(text)) return _resolveSmalltalk(text);
@@ -326,7 +378,72 @@ class IntentEngine {
   /// ("4 year old", "toddler", "preschool") with the word "ride" as a
   /// match too.
   static final RegExp _kidwayRideRe = RegExp(
-    r'\b(kidway|toddler\s*rides?|kid(?:die)?\s*rides?|rides?\s*for\s*(a\s*)?(toddler|preschool|little\s*kid|kid|child|\d+\s*[-\s]*year[-\s]*old)|best\s*rides?\s*for\s*(a\s*)?(4|four|3|three|five|5)\s*[-\s]*year[-\s]*old|little\s*kids?\s*rides?)\b',
+    r'\b(kidway|toddler\s*rides?|kid(?:die)?\s*rides?|rides?\s*for\s*(a\s*)?(toddlers?|preschool|little\s*kid|kid|child|\d+\s*[-\s]*year[-\s]*old)|best\s*rides?\s*for\s*(a\s*)?(4|four|3|three|five|5)\s*[-\s]*year[-\s]*old|little\s*kids?\s*rides?)\b',
+  );
+
+  /// "Closest gate to the Grandstand" / "which gate for grandstand" /
+  /// "park for tonight's show" — concert-goer parking guidance. Kept
+  /// distinct from the generic concert intent so a music fan asking
+  /// about parking gets a gate, not a setlist.
+  static final RegExp _closestGateToGrandstandRe = RegExp(
+    r"\b(closest\s*gate\s*to\s*(the\s*)?grandstand|which\s*gate\s*for\s*(the\s*)?grandstand|gate\s*for\s*the\s*show|grandstand\s*gate|where\s*to\s*park\s*for\s*the\s*show|park\s*for\s*(the\s*)?grandstand|park\s*for\s*tonights?\s*show)\b",
+  );
+
+  /// "Beer" / "craft beer" / "IPA" / "lager" / "pint" — not the standalone
+  /// word "beer" in a food name context, but a request for beer vendors.
+  static final RegExp _beerRe = RegExp(
+    r'\b(craft\s*beer|local\s*beer|ipa|lager|pale\s*ale|stout|porter|sour\s*beer|where.*beer|beer\s*(near|close|around)|get\s*a\s*beer|grab\s*a\s*beer)\b',
+  );
+
+  /// "Cocktail" / "margarita" / "old fashioned" / "mixed drink" / "bar".
+  static final RegExp _cocktailRe = RegExp(
+    r'\b(cocktails?|margarita|mojito|old\s*fashioned|mixed\s*drink|craft\s*cocktail|bar\s*near|where.*cocktail|frozen\s*drink|daiquiri|sangria)\b',
+  );
+
+  /// "Wine" / "rosé" / "red wine" / "white wine" — wine-specific.
+  static final RegExp _wineRe = RegExp(
+    r'\b(wine\s*(bar|near|glass)?|ros[ée]|chardonnay|cabernet|pinot|merlot|red\s*wine|white\s*wine|wine\s*tasting)\b',
+  );
+
+  /// "Food on a stick" / "what's on a stick" / "on a stick" / "stick food".
+  static final RegExp _onAStickRe = RegExp(
+    r'\b(food\s*on\s*a\s*stick|on\s*a\s*stick|stick\s*food|what.*stick|things.*stick|everything.*stick)\b',
+  );
+
+  /// "Scooter rental" / "rent a scooter" / "mobility scooter" / "electric
+  /// scooter" — on-grounds mobility scooter rental only (not personal
+  /// e-scooters, which are prohibited on the fairgrounds).
+  static final RegExp _scooterRentalRe = RegExp(
+    r'\b(scooter\s*(rental|rent|hire)|rent\s*(a\s*)?scooter|mobility\s*scooter|electric\s*wheelchair|power\s*(chair|wheelchair)|where.*rent\s*scooter)\b',
+  );
+
+  /// "Stroller parking" / "stroller check" / "where to park my stroller" /
+  /// "stroller zone".
+  static final RegExp _strollerParkingRe = RegExp(
+    r'\b(stroller\s*(parking|check|zone|area|storage|corral)|park\s*(my\s*)?stroller|where.*stroller|stroller\s*drop\s*off)\b',
+  );
+
+  /// "Vegetarian" / "vegan" / "plant-based" / "no meat" food queries.
+  static final RegExp _vegetarianRe = RegExp(
+    r'\b(vegetarian|vegan|plant[\s\-]based|meatless|no\s*meat|veggie\s*(food|option|vendor|eat)|dairy[\s\-]free|egg[\s\-]free)\b',
+  );
+
+  /// "Gluten free" / "celiac" / "no wheat" / "gluten-free".
+  static final RegExp _glutenFreeRe = RegExp(
+    r'\b(gluten[\s\-]free|celiac|no\s*gluten|wheat[\s\-]free|gf\s*(food|option|vendor))\b',
+  );
+
+  /// "Where to park" / "how much is parking" / "parking lots" / "fairgrounds
+  /// parking" — general parking info, distinct from `accessibleParking`.
+  static final RegExp _parkingInfoRe = RegExp(
+    r'\b(where\s*(can\s*\w+\s*)?(to\s*)?park|parking\s*(lot|cost|price|fee|near|on\s*site)|how\s*much.*park|fairground\s*parking|on[\s\-]site\s*parking|drive\s+and\s+park|park\s+and\s+walk)\b',
+  );
+
+  /// "Park and ride" / "free shuttle" / "free bus to fair" / "transit to
+  /// fair" / "metro transit" (context: getting to the fair, not a ride
+  /// at the midway).
+  static final RegExp _parkAndRideRe = RegExp(
+    r'\b(park\s*and\s*ride|free\s*(bus|shuttle|transit)(\s*to\s*(the\s*)?fair)?|shuttle\s*(to|from)\s*(the\s*)?fair|metro\s*transit\s*(to|for|at)\s*(the\s*)?fair|bus\s*(to|from)\s*(the\s*)?fair|transit\s*hub|gate\s*16)\b',
   );
 
   bool _isBathroom(String t) => _bathroomRe.hasMatch(t);
@@ -348,6 +465,29 @@ class IntentEngine {
   bool _isWaterFountain(String t) => _waterFountainRe.hasMatch(t);
   bool _isAtm(String t) => _atmRe.hasMatch(t);
   bool _isKidwayRide(String t) => _kidwayRideRe.hasMatch(t);
+  bool _isClosestGateToGrandstand(String t) =>
+      _closestGateToGrandstandRe.hasMatch(t);
+  bool _isBeer(String t) => _beerRe.hasMatch(t);
+  bool _isCocktail(String t) => _cocktailRe.hasMatch(t);
+  bool _isWine(String t) => _wineRe.hasMatch(t);
+  bool _isOnAStick(String t) => _onAStickRe.hasMatch(t);
+  bool _isScooterRental(String t) => _scooterRentalRe.hasMatch(t);
+  bool _isStrollerParking(String t) => _strollerParkingRe.hasMatch(t);
+  bool _isVegetarian(String t) => _vegetarianRe.hasMatch(t);
+  bool _isGlutenFree(String t) => _glutenFreeRe.hasMatch(t);
+  bool _isParkingInfo(String t) => _parkingInfoRe.hasMatch(t);
+  bool _isParkAndRide(String t) => _parkAndRideRe.hasMatch(t);
+
+  /// "4-H" / "4H" / "youth livestock" / "purple ribbon" / "share the fun" /
+  /// "kids showing animals" — routes to the 4-H Building and events.
+  static final RegExp _fourHRe = RegExp(
+    r'\b(4[\s\-]?h\b|four[\s\-]h|4h\b|youth\s*(livestock|exhibit|show)|'
+    r'purple\s*ribbon|share\s*the\s*fun|junior\s*livestock|youth\s*fair|'
+    r'kids\s*(show|livestock)|kemps\s*farm|little\s*farm\s*hands|'
+    r'youth\s*(sheep|cattle|swine|poultry|rabbit|llama))\b',
+    caseSensitive: false,
+  );
+  bool _isFourH(String t) => _fourHRe.hasMatch(t);
 
   // ---------------------------------------------------------------------------
   // Resolvers
@@ -1010,6 +1150,66 @@ class IntentEngine {
     );
   }
 
+  /// "Closest gate to the Grandstand" — concert parking guidance. Iterates
+  /// buildings with `category == 'gate'`, picks the one nearest to the
+  /// `grandstand` building by haversine, and returns it with a walking
+  /// estimate. Falls back to a hard-coded "Gate 5 (Snelling/Como)" answer
+  /// when either the gates or the Grandstand aren't in the buildings
+  /// dataset — keeps the intent useful even in datasets that don't yet
+  /// tag gates as buildings (current state).
+  IntentResult _resolveClosestGateToGrandstand(LatLng origin) {
+    const fallback = IntentResult(
+      kind: IntentKind.closestGateToGrandstand,
+      entities: [],
+      spokenAnswer:
+          'Gate 5 (Snelling and Como) is closest to the Grandstand — '
+          'about a 5-minute walk.',
+      richAnswer: '**Gate 5 (Snelling & Como)** is the closest gate to the '
+          'Grandstand — about a 5-minute walk.\n\n'
+          'Concert nights, traffic into Gate 5 gets heavy by an hour before '
+          'showtime — Como or Larpenteur are good alternates if you\'re '
+          'running early.',
+      confidence: 0.6,
+    );
+
+    final grandstand = data.buildingById['grandstand'];
+    if (grandstand == null) return fallback;
+
+    final gates = data.buildings
+        .where((b) => b.category.toLowerCase() == 'gate')
+        .toList();
+    if (gates.isEmpty) return fallback;
+
+    final sorted = [...gates]
+      ..sort((a, b) => _distance(grandstand.location, a.location)
+          .compareTo(_distance(grandstand.location, b.location)));
+    final nearest = sorted.first;
+    final eta = _walkingEta(grandstand.location, nearest.location);
+
+    return IntentResult(
+      kind: IntentKind.closestGateToGrandstand,
+      entities: [nearest],
+      spokenAnswer:
+          '${nearest.name} is the closest gate to the Grandstand — '
+          'about $eta walk.',
+      richAnswer: '**Closest gate to the Grandstand:** ${nearest.name}\n\n'
+          '_About $eta walk to the Grandstand._\n\n'
+          'Concert nights, traffic into the nearest gate gets heavy about an '
+          'hour before showtime — give yourself buffer or try a secondary '
+          'gate if you\'re running early.',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show gate on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+      ],
+      confidence: 0.9,
+    );
+  }
+
   IntentResult _resolveNewFoods() {
     final foods = data.newFoods;
     if (foods.isEmpty) {
@@ -1449,6 +1649,490 @@ class IntentEngine {
         ),
       ],
       confidence: math.min(0.95, 0.35 + scored.first.score * 0.1),
+    );
+  }
+
+  /// Lists all vendors whose subcategory or menu items are tagged with
+  /// `on_a_stick` — sorted by distance from [origin].
+  IntentResult _resolveOnAStick(LatLng origin) {
+    final stickVendors = data.vendors.where((v) {
+      if (v.subcategory == 'on_a_stick') return true;
+      return v.menu.any((m) => m.tags.contains('on_a_stick'));
+    }).toList();
+    // Also include 2026 new foods tagged on_a_stick.
+    final stickNewFoods = data.newFoods
+        .where((f) => f.tags.contains('on_a_stick'))
+        .toList();
+
+    if (stickVendors.isEmpty && stickNewFoods.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.foodOnAStick,
+        entities: [],
+        spokenAnswer:
+            'The State Fair is famous for food on a stick — pork chops, '
+            'corn dogs, deep-fried candy bars, and more. Try the "On a '
+            'stick" filter in the Find tab.',
+        richAnswer:
+            'The State Fair is legendary for **food on a stick**. '
+            'Classics include:\n'
+            '- Pronto Pup corn dog\n'
+            '- Pork chop on a stick\n'
+            '- Deep-fried Snickers\n'
+            '- Cheese curds on a stick\n\n'
+            'Tap the "🍢 On a stick" chip in the Find tab to see them all.',
+        confidence: 0.6,
+      );
+    }
+
+    stickVendors.sort((a, b) =>
+        _distance(origin, a.location).compareTo(_distance(origin, b.location)));
+    final top = stickVendors.take(5).toList();
+    final nearest = stickVendors.isNotEmpty ? stickVendors.first : null;
+    final eta = nearest != null ? _walkingEta(origin, nearest.location) : '';
+    final richBuf = StringBuffer(
+        '**Food on a stick** (${stickVendors.length} vendors):\n');
+    for (final v in top) {
+      richBuf.writeln('- **${v.name}** — ${v.locationDescription}');
+    }
+    if (stickNewFoods.isNotEmpty) {
+      richBuf.writeln('\n**New on a stick in 2026:**');
+      for (final f in stickNewFoods.take(3)) {
+        richBuf.writeln('- ${f.name}');
+      }
+    }
+    return IntentResult(
+      kind: IntentKind.foodOnAStick,
+      entities: top,
+      spokenAnswer: nearest != null
+          ? 'There are ${stickVendors.length} on-a-stick vendors. '
+              'Closest is ${nearest.name}, about $eta from here.'
+          : 'There are ${stickVendors.length} on-a-stick vendors this year.',
+      richAnswer: richBuf.toString().trimRight(),
+      actions: top.take(2).map((v) => AssistantAction(
+        kind: 'show_on_map',
+        label: v.name,
+        targetId: v.id,
+        location: v.location,
+        title: v.name,
+      )).toList(),
+      confidence: 0.9,
+    );
+  }
+
+  /// Surfaces vendors matching a beverage kind: `beer`, `cocktail`, or `wine`.
+  IntentResult _resolveBeverage(LatLng origin, String kind) {
+    final kindMap = <String, (IntentKind, List<String>, String)>{
+      'beer': (
+        IntentKind.findBeer,
+        ['beer', 'craft_beer', 'brewery', 'tap', 'ipa', 'lager', 'ale', 'pint'],
+        'beer',
+      ),
+      'cocktail': (
+        IntentKind.findCocktail,
+        ['cocktail', 'bar', 'mixed_drink', 'margarita', 'spirits'],
+        'a cocktail',
+      ),
+      'wine': (
+        IntentKind.findWine,
+        ['wine', 'winery', 'rosé', 'red wine', 'white wine'],
+        'wine',
+      ),
+    };
+    final (intentKind, keywords, label) = kindMap[kind]!;
+
+    final matches = data.vendors.where((v) {
+      final sub = v.subcategory.toLowerCase();
+      if (keywords.contains(sub)) return true;
+      final hay = v.searchHaystack;
+      return keywords.any(hay.contains);
+    }).toList();
+    // Sort by proximity.
+    matches.sort((a, b) => _distance(origin, a.location)
+        .compareTo(_distance(origin, b.location)));
+
+    if (matches.isEmpty) {
+      return IntentResult(
+        kind: intentKind,
+        entities: const [],
+        spokenAnswer:
+            "I don't see any $label vendors tagged in the data yet — try "
+            'searching in the Find tab.',
+        richAnswer: "I don't have any $label vendors tagged yet. "
+            'Search in the **Find** tab for the best current results.',
+        confidence: 0.4,
+      );
+    }
+
+    final nearest = matches.first;
+    final eta = _walkingEta(origin, nearest.location);
+    final richBuf = StringBuffer('**$label near you:**\n');
+    for (final v in matches.take(5)) {
+      final d = _walkingEta(origin, v.location);
+      richBuf.writeln('- **${v.name}** — $d walk');
+    }
+    return IntentResult(
+      kind: intentKind,
+      entities: matches.take(5).toList(),
+      spokenAnswer: 'The closest $label is at ${nearest.name}, '
+          'about $eta from here.',
+      richAnswer: richBuf.toString().trimRight(),
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        if (nearest.menu.isNotEmpty)
+          AssistantAction(
+            kind: 'open_menu',
+            label: 'See menu',
+            targetId: nearest.id,
+          ),
+      ],
+      confidence: 0.88,
+    );
+  }
+
+  /// Dietary food query — surfaces vendors/menu items with a matching tag.
+  /// [dietTag] is `vegetarian` or `gluten_free`.
+  IntentResult _resolveDietaryFood(
+      String text, LatLng origin, String dietTag) {
+    final label = dietTag == 'gluten_free' ? 'gluten-free' : 'vegetarian';
+    final isVegan = text.contains('vegan') || text.contains('plant');
+
+    // Gather vendors that have at least one menu item with the tag, or whose
+    // keywords/subcategory signal a diet-friendly offering.
+    final matches = data.vendors.where((v) {
+      if (v.menu.any((m) => m.tags.contains(dietTag))) return true;
+      if (isVegan && v.menu.any((m) => m.tags.contains('vegan'))) return true;
+      final hay = v.searchHaystack;
+      return hay.contains(label.replaceAll('-', ' ')) ||
+          (isVegan && hay.contains('vegan'));
+    }).toList();
+
+    // Also check new foods for 2026.
+    final newFoodMatches = data.newFoods.where((f) {
+      if (f.tags.contains(dietTag)) return true;
+      if (isVegan && f.tags.contains('vegan')) return true;
+      return false;
+    }).toList();
+
+    matches.sort((a, b) => _distance(origin, a.location)
+        .compareTo(_distance(origin, b.location)));
+
+    if (matches.isEmpty && newFoodMatches.isEmpty) {
+      final display = isVegan ? 'vegan' : label;
+      return IntentResult(
+        kind: isVegan || dietTag == 'vegetarian'
+            ? IntentKind.vegetarianFood
+            : IntentKind.glutenFreeFood,
+        entities: const [],
+        spokenAnswer: 'I don\'t have $display options tagged yet. '
+            'Try the "$display" chip in the Find tab for the closest results.',
+        richAnswer: 'I don\'t have **$display** options tagged in the '
+            'current data. Use the **${isVegan ? 'Vegan' : 'Vegetarian'} '
+            'or Gluten Free** chips in the Find tab to browse.',
+        confidence: 0.4,
+      );
+    }
+
+    final nearest = matches.isNotEmpty ? matches.first : null;
+    final eta =
+        nearest != null ? _walkingEta(origin, nearest.location) : '';
+    final display = isVegan ? 'vegan' : label;
+    final richBuf = StringBuffer('**${display[0].toUpperCase()}${display.substring(1)} options:**\n');
+    if (newFoodMatches.isNotEmpty) {
+      richBuf.writeln('\n_New in 2026:_');
+      for (final f in newFoodMatches.take(3)) {
+        richBuf.writeln('- **${f.name}** — ${f.description}');
+      }
+    }
+    for (final v in matches.take(5)) {
+      richBuf.writeln('- **${v.name}** — ${_walkingEta(origin, v.location)} walk');
+    }
+    return IntentResult(
+      kind: isVegan || dietTag == 'vegetarian'
+          ? IntentKind.vegetarianFood
+          : IntentKind.glutenFreeFood,
+      entities: matches.take(5).toList(),
+      spokenAnswer: nearest != null
+          ? 'There are ${matches.length} $display vendors. '
+              'Closest: ${nearest.name}, about $eta from here.'
+          : 'Check the new 2026 foods for $display options — '
+              '${newFoodMatches.length} new items this year.',
+      richAnswer: richBuf.toString().trimRight(),
+      actions: nearest != null
+          ? [
+              AssistantAction(
+                kind: 'show_on_map',
+                label: 'Show on map',
+                targetId: nearest.id,
+                location: nearest.location,
+                title: nearest.name,
+              ),
+            ]
+          : const [],
+      confidence: 0.8,
+    );
+  }
+
+  /// "Rent a scooter" / "mobility scooter" — points to on-grounds rental
+  /// buildings. Distinct from *personal* e-scooters (prohibited on grounds).
+  IntentResult _resolveScooterRental(LatLng origin) {
+    final rental = _buildingsMatching(
+      categories: const {'service', 'info'},
+      keywords: const [
+        'scooter rental',
+        'wheelchair rental',
+        'mobility rental',
+        'mobility scooter',
+      ],
+    );
+    if (rental.isEmpty) {
+      return const IntentResult(
+        kind: IntentKind.scooterRental,
+        entities: [],
+        spokenAnswer:
+            'Mobility scooter and wheelchair rentals are available on the '
+            'fairgrounds from HomeTown Mobility — look for kiosks near '
+            'the main gates. Power scooters are \$75/day, wheelchairs \$30/day. '
+            'Note: personal e-scooters are not allowed on the fairgrounds.',
+        richAnswer:
+            '**Mobility scooter & wheelchair rental**\n\n'
+            'HomeTown Mobility kiosks are at 5 gates: Gate 2 (North), '
+            'Gate 5 (Snelling), Gate 9 (Loop/Como), Gate 16 (Transit Hub), '
+            'and Gate 18 (SW corner). Open 7 AM–11 PM (9 PM Labor Day).\n\n'
+            '**2026 Rates (HomeTown Mobility):**\n'
+            '- Power scooter: \$75/day\n'
+            '- Standard wheelchair: \$30/day\n'
+            '- Single stroller: \$20/day · Double stroller: \$25/day\n\n'
+            '_Note: personal e-scooters and hoverboards are **not** '
+            'permitted on the fairgrounds._\n\n'
+            'For reservations: mnstatefair.org/guides/accessibility',
+        actions: [
+          AssistantAction(
+            kind: 'open_url',
+            label: 'Accessibility guide',
+            url: 'https://www.mnstatefair.org/guides/accessibility',
+          ),
+        ],
+        confidence: 0.75,
+      );
+    }
+    final sorted = _sortByDistance(rental, origin);
+    final nearest = sorted.first;
+    final eta = _walkingEta(origin, nearest.location);
+    return IntentResult(
+      kind: IntentKind.scooterRental,
+      entities: sorted.take(3).toList(),
+      spokenAnswer:
+          'Mobility scooter rentals are at ${nearest.name}, about $eta from '
+          'here. Power scooters run ~\$50–\$65/day.',
+      richAnswer: '**Mobility scooter rental:** ${nearest.name}\n\n'
+          '${nearest.description}\n\n_About $eta walk._\n\n'
+          'Personal e-scooters are **not** permitted on the fairgrounds.',
+      actions: [
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Show on map',
+          targetId: nearest.id,
+          location: nearest.location,
+          title: nearest.name,
+        ),
+        AssistantAction(
+          kind: 'open_directions',
+          label: 'Get directions',
+          location: nearest.location,
+          title: nearest.name,
+        ),
+      ],
+      confidence: 0.9,
+    );
+  }
+
+  /// "Where to park my stroller" — explains the stroller policy and
+  /// surfaces family-restroom / information buildings where staff can help.
+  IntentResult _resolveStrollerParking() {
+    return const IntentResult(
+      kind: IntentKind.strollerParking,
+      entities: [],
+      spokenAnswer:
+          'Strollers and wagons are welcome everywhere on the fairgrounds. '
+          'No formal check — just bring it in. Some buildings have tight '
+          'doorways, so collapsible strollers work best inside.',
+      richAnswer:
+          '**Strollers & wagons at the fair:**\n\n'
+          '- Strollers and wagons are **welcome everywhere** on the grounds\n'
+          '- No formal stroller check or valet — bring it in with you\n'
+          '- Collapsible / umbrella strollers navigate buildings best\n'
+          '- Most main paths are paved and stroller-friendly\n'
+          '- Gravel areas exist near livestock barns — manageable but bumpier\n'
+          '- Family restrooms have space to maneuver a stroller\n'
+          '- Nursing Mothers\' Pavilion has stroller parking outside\n\n'
+          '_Tip: enter via Gate 16 (Transit Hub) for the flattest, most '
+          'paved path from the parking area to the main midway._',
+      actions: [
+        AssistantAction(
+          kind: 'search_instead',
+          label: 'Find family restrooms',
+        ),
+      ],
+      confidence: 0.85,
+    );
+  }
+
+  /// General parking info (non-ADA) — costs, lot names, tips.
+  IntentResult _resolveParkingInfo() {
+    final lots = _buildingsMatching(
+      categories: const {'parking'},
+      keywords: const ['parking lot', 'paid lot'],
+    );
+    final richBuf = StringBuffer('**On-site parking at the fair:**\n\n'
+        '| Lot | Location | Cost |\n'
+        '|-----|----------|------|\n'
+        '| Snelling Main | Gate 5, Snelling/Como | \$25/day |\n'
+        '| Como South | Como Ave | \$25/day |\n'
+        '| Larpenteur N | Gate 18, Larpenteur/Cleveland | \$25/day |\n'
+        '| Machinery Hill | SW corner | \$25/day |\n\n'
+        '**Tips:**\n'
+        '- Arrive before 9 AM on weekends — lots fill fast\n'
+        '- ADA spots in every lot (show placard at booth)\n'
+        '- Free Park & Ride from 33 off-site lots (buses to Gate 16)\n'
+        '- Re-entry: get hand-stamped when you leave, re-enter any gate\n');
+    return IntentResult(
+      kind: IntentKind.parkingInfo,
+      entities: lots.take(4).toList(),
+      spokenAnswer:
+          'On-site parking costs \$25 per day at on-site lots — Snelling Main, '
+          'Como South, Larpenteur North, and Machinery Hill. '
+          'Arrive early on weekends; lots fill by mid-morning.',
+      richAnswer: richBuf.toString().trimRight(),
+      actions: [
+        AssistantAction(
+          kind: 'open_url',
+          label: 'Parking info',
+          url: 'https://www.mnstatefair.org/get-here/parking/',
+        ),
+      ],
+      confidence: 0.9,
+    );
+  }
+
+  /// Park & Ride — free shuttle buses from 33 off-site lots to Gate 16.
+  IntentResult _resolveParkAndRide() {
+    return const IntentResult(
+      kind: IntentKind.parkAndRide,
+      entities: [],
+      spokenAnswer:
+          'Free Park & Ride buses run from 33 lots across the Twin Cities '
+          'straight to Gate 16 at the fairgrounds. First bus at 8 AM, '
+          'last bus from the fair at 11:30 PM — or 9:30 PM on Labor Day.',
+      richAnswer:
+          '**Free Park & Ride**\n\n'
+          'The fair runs **free shuttle buses** from 33 lots across the '
+          'Twin Cities directly to **Gate 16 (Transit Hub)**.\n\n'
+          '- **Hours:** First bus ~8 AM; last bus from fair ~11:30 PM\n'
+          '  (9:30 PM on Labor Day)\n'
+          '- **Cost:** Free (no parking charge at P&R lots)\n'
+          '- **Lots:** Spread across Minneapolis, St. Paul, and suburbs\n'
+          '- **Bus frequency:** Every 15–20 min at peak times\n\n'
+          '**Metro Transit** express buses also stop at Gate 16 — '
+          'standard fare applies.\n\n'
+          'Find the closest lot to you at **mnstatefair.org/get-here/park-ride**',
+      actions: [
+        AssistantAction(
+          kind: 'open_url',
+          label: 'Find a P&R lot',
+          url: 'https://www.mnstatefair.org/get-here/park-ride/',
+        ),
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Find Gate 16',
+          location: LatLng(44.9802, -93.1707),
+          title: 'Gate 16 — Transit Hub',
+        ),
+      ],
+      confidence: 0.95,
+    );
+  }
+
+  /// "4-H" queries — surfaces the 4-H Building, key events, and stats.
+  IntentResult _resolveFourH(LatLng origin) {
+    final fourHBuilding = data.buildingById['4h-building'];
+    final kemps = data.buildingById['kemps-little-farm-hands'];
+
+    // Surface 4-H events from the data.
+    final fourHEvents = data.events
+        .where((e) => e.tags.contains('4h') || e.id.startsWith('4h-'))
+        .toList()
+      ..sort((a, b) => a.start.compareTo(b.start));
+
+    final eta = fourHBuilding != null
+        ? _walkingEta(origin, fourHBuilding.location)
+        : null;
+
+    final richBuf = StringBuffer(
+        '**4-H at the Minnesota State Fair**\n\n'
+        '_Over 4,100 Minnesota youth compete across 31+ project areas._\n\n'
+        '**4-H Building** (1412 Cosgrove St) — 9 AM–9 PM daily${eta != null ? ", ~$eta walk" : ""}\n'
+        '- Ground floor: 1,800+ judged exhibits (STEM, food, clothing, photography, arts)\n'
+        '- Erickson Stage: Share the Fun performances by county clubs\n'
+        '- Meals served to 4-H youth staying on-grounds\n\n'
+        '**4-H Livestock schedule:**\n'
+        '- Aug 27–30 · 4-H beef & dairy cattle (Warner Coliseum)\n'
+        '- Sep 2–4 · 4-H llamas & alpacas (Horse Barn & Compeer Arena)\n'
+        '- Aug 28 · 4-H poultry show (Sheep & Poultry Barn)\n'
+        '- Aug 31–Sep 3 · 4-H swine show (Christensen Pavilion, 1227 Stevens St)\n'
+        '- Aug 29 · 4-H Purple Ribbon Auction — raised \$1.3M in 2025\n'
+        '- Sep 3 · Llama Costume Contest at Compeer Arena (don\'t miss it)\n\n'
+        '**Free for all visitors.** No ticket needed for any 4-H event.\n\n'
+        '**Kemps Little Farm Hands** (Wright Ave & Underwood St) — ages 3–10, free, 8 AM–7 PM',
+    );
+
+    final actions = <AssistantAction>[
+      if (fourHBuilding != null)
+        AssistantAction(
+          kind: 'show_on_map',
+          label: '4-H Building on map',
+          targetId: fourHBuilding.id,
+          location: fourHBuilding.location,
+          title: '4-H Building',
+        ),
+      if (kemps != null)
+        AssistantAction(
+          kind: 'show_on_map',
+          label: 'Kemps Little Farm Hands',
+          targetId: kemps.id,
+          location: kemps.location,
+          title: 'Kemps Little Farm Hands',
+        ),
+    ];
+
+    return IntentResult(
+      kind: IntentKind.fourHInfo,
+      entities: [
+        if (fourHBuilding != null) fourHBuilding,
+        ...fourHEvents.take(4),
+      ],
+      spokenAnswer: fourHBuilding != null
+          ? 'The 4-H Building is at 1412 Cosgrove St, about $eta walk. '
+              'Over 4,100 Minnesota youth compete in livestock and exhibits. '
+              'All 4-H events are free. The Llama Costume Contest on September 3 '
+              'is an absolute must-see.'
+          : 'Head to the 4-H Building on Cosgrove St for youth exhibits and '
+              'performances. Livestock shows run in the barns near the Coliseum. '
+              'Everything is free.',
+      richAnswer: richBuf.toString().trimRight(),
+      actions: actions,
+      confidence: 0.92,
     );
   }
 

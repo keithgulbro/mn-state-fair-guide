@@ -15,10 +15,18 @@
       "name": "Afro Bean Pops",
       "vendor_id": "afro-deli",
       "vendor_name": "Afro Deli",
-      "description": "Deep-fried bites of ground black-eyed peas, onions, jalapeños, cilantro, and seasonings, served with chili sauce.",
+      "description": "Deep-fried bites of ground black-eyed peas, onions, jalape\u00f1os, cilantro, and seasonings, served with chili sauce.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "savory", "vegetarian", "new_2025", "spicy", "on_a_stick"]
+      "tags": [
+        "fried",
+        "savory",
+        "vegetarian",
+        "new_2025",
+        "spicy",
+        "on_a_stick"
+      ],
+      "year": 2025
     },
     {
       "id": "athenas-whipped-feta",
@@ -28,7 +36,12 @@
       "description": "Whipped feta topped with schug (Middle Eastern green sauce), olive oil, and toasted wild rice, served with fried pita.",
       "price": null,
       "image_url": null,
-      "tags": ["vegetarian", "mediterranean", "new_2025"]
+      "tags": [
+        "vegetarian",
+        "mediterranean",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "birthday-cake-cookie-dough",
@@ -38,7 +51,14 @@
       "description": "Cake batter cookie dough with a crunchy cake confetti shell, rainbow sprinkles, on a stick.",
       "price": null,
       "image_url": null,
-      "tags": ["sweet", "dessert", "on_a_stick", "new_2025", "kid_friendly"]
+      "tags": [
+        "sweet",
+        "dessert",
+        "on_a_stick",
+        "new_2025",
+        "kid_friendly"
+      ],
+      "year": 2025
     },
     {
       "id": "bison-meatball-sub",
@@ -48,7 +68,13 @@
       "description": "Bison and bacon meatballs with gravy, pickled cucumbers, and fried onions on a wild rice hoagie.",
       "price": null,
       "image_url": null,
-      "tags": ["savory", "meat", "minnesota", "new_2025"]
+      "tags": [
+        "savory",
+        "meat",
+        "minnesota",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "cannoli-gelato-nachos",
@@ -58,7 +84,14 @@
       "description": "Cannoli chips topped with cannoli-flavored gelato, chocolate sauce, rainbow sprinkles, and a cherry.",
       "price": null,
       "image_url": null,
-      "tags": ["sweet", "dessert", "italian", "new_2025", "kid_friendly"]
+      "tags": [
+        "sweet",
+        "dessert",
+        "italian",
+        "new_2025",
+        "kid_friendly"
+      ],
+      "year": 2025
     },
     {
       "id": "caprese-curds",
@@ -68,7 +101,14 @@
       "description": "Mozzarella cheese curds breaded with Italian seasoning and deep fried, served over bruschetta-flavored tomatoes and basil with balsamic glaze.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "cheese", "vegetarian", "italian", "new_2025"]
+      "tags": [
+        "fried",
+        "cheese",
+        "vegetarian",
+        "italian",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "cherry-bigfoot-limeade-float",
@@ -78,7 +118,14 @@
       "description": "Limeade topped with cherry Dole soft serve, lime slice and cherry garnish.",
       "price": null,
       "image_url": null,
-      "tags": ["drink", "sweet", "vegetarian", "new_2025", "kid_friendly"]
+      "tags": [
+        "drink",
+        "sweet",
+        "vegetarian",
+        "new_2025",
+        "kid_friendly"
+      ],
+      "year": 2025
     },
     {
       "id": "chicken-fried-bacon-fries",
@@ -88,7 +135,13 @@
       "description": "Double-breaded bacon strips over fries with Nashville-style or Charleston BBQ sauce.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "meat", "spicy", "new_2025"]
+      "tags": [
+        "fried",
+        "meat",
+        "spicy",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "cinna-sugar-crust-tidbits",
@@ -98,7 +151,13 @@
       "description": "Flaky pie crust strips covered in cinnamon and sugar, served with whiskey-flavored caramel sauce.",
       "price": null,
       "image_url": null,
-      "tags": ["sweet", "dessert", "vegetarian", "new_2025"]
+      "tags": [
+        "sweet",
+        "dessert",
+        "vegetarian",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "croffle-cloud",
@@ -108,7 +167,13 @@
       "description": "Croissant waffle with whipped cream, fruit puree, and cotton candy on top. Three flavor options.",
       "price": null,
       "image_url": null,
-      "tags": ["sweet", "dessert", "new_2025", "kid_friendly"]
+      "tags": [
+        "sweet",
+        "dessert",
+        "new_2025",
+        "kid_friendly"
+      ],
+      "year": 2025
     },
     {
       "id": "deep-fried-tofuego",
@@ -118,7 +183,14 @@
       "description": "Breaded fried tofu tossed in tangy spicy sauce with pineapple slaw, sesame seeds, and scallions.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "vegan", "vegetarian", "spicy", "new_2025"]
+      "tags": [
+        "fried",
+        "vegan",
+        "vegetarian",
+        "spicy",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "dill-pickle-iced-tea",
@@ -128,7 +200,14 @@
       "description": "Brewed black tea infused with dill pickle flavor, served with a pickle spear and spiced rim.",
       "price": null,
       "image_url": null,
-      "tags": ["drink", "savory", "vegan", "new_2025", "weird"]
+      "tags": [
+        "drink",
+        "savory",
+        "vegan",
+        "new_2025",
+        "weird"
+      ],
+      "year": 2025
     },
     {
       "id": "fawaffle",
@@ -138,7 +217,13 @@
       "description": "Falafel pressed waffle-style with tahini butter, hummus, tomatoes, mint, and sesame seeds.",
       "price": null,
       "image_url": null,
-      "tags": ["vegetarian", "vegan", "mediterranean", "new_2025"]
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "mediterranean",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "flauta-dippers",
@@ -148,7 +233,13 @@
       "description": "Fried chicken-filled corn tortillas served in a cup with salsa, sour cream, and cotija cheese.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "mexican", "meat", "new_2025"]
+      "tags": [
+        "fried",
+        "mexican",
+        "meat",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "freaky-fryday",
@@ -158,7 +249,13 @@
       "description": "Vegan bacon and bacon-flavored vegan chicken strips with optional toppings.",
       "price": null,
       "image_url": null,
-      "tags": ["vegan", "vegetarian", "fried", "new_2025"]
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "fried",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "grandma-doreens-dessert-dog",
@@ -168,7 +265,15 @@
       "description": "Vanilla ice cream sandwich between coffee cake pieces with strawberry-rhubarb jam, on a stick.",
       "price": null,
       "image_url": null,
-      "tags": ["sweet", "dessert", "on_a_stick", "dairy", "new_2025", "kid_friendly"]
+      "tags": [
+        "sweet",
+        "dessert",
+        "on_a_stick",
+        "dairy",
+        "new_2025",
+        "kid_friendly"
+      ],
+      "year": 2025
     },
     {
       "id": "green-apple-sucker-ice-cream",
@@ -178,17 +283,31 @@
       "description": "Tart green apple ice cream with caramel swirls.",
       "price": null,
       "image_url": null,
-      "tags": ["sweet", "dessert", "dairy", "vegetarian", "new_2025", "kid_friendly"]
+      "tags": [
+        "sweet",
+        "dessert",
+        "dairy",
+        "vegetarian",
+        "new_2025",
+        "kid_friendly"
+      ],
+      "year": 2025
     },
     {
       "id": "hot-honey-jalapeno-donut",
-      "name": "Hot Honey Jalapeño Popper Donut",
+      "name": "Hot Honey Jalape\u00f1o Popper Donut",
       "vendor_id": "fluffys-donuts",
       "vendor_name": "Fluffy's Hand Cut Donuts",
-      "description": "Yeast donut with jalapeño cream cheese, bacon, pickled jalapeños, and hot honey.",
+      "description": "Yeast donut with jalape\u00f1o cream cheese, bacon, pickled jalape\u00f1os, and hot honey.",
       "price": null,
       "image_url": null,
-      "tags": ["savory_sweet", "spicy", "new_2025", "meat"]
+      "tags": [
+        "savory_sweet",
+        "spicy",
+        "new_2025",
+        "meat"
+      ],
+      "year": 2025
     },
     {
       "id": "hot-honey-pizza-ballzz",
@@ -198,7 +317,14 @@
       "description": "Three pizza dough balls stuffed with cheese curds, pepperoni, herbs, and Parmesan, with hot honey drizzle.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "meat", "italian", "spicy", "new_2025"]
+      "tags": [
+        "fried",
+        "meat",
+        "italian",
+        "spicy",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "hula-kalua-pork",
@@ -208,7 +334,13 @@
       "description": "Slow-smoked pork with Hawaiian BBQ sauce, banana chips, and pickled cucumbers.",
       "price": null,
       "image_url": null,
-      "tags": ["meat", "bbq", "hawaiian", "new_2025"]
+      "tags": [
+        "meat",
+        "bbq",
+        "hawaiian",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "land-of-10000-cakes",
@@ -218,7 +350,16 @@
       "description": "Butter Brittle ice cream layered with three mini Nadia cupcakes and whipped cream.",
       "price": null,
       "image_url": null,
-      "tags": ["sweet", "dessert", "dairy", "vegetarian", "new_2025", "kid_friendly", "minnesota"]
+      "tags": [
+        "sweet",
+        "dessert",
+        "dairy",
+        "vegetarian",
+        "new_2025",
+        "kid_friendly",
+        "minnesota"
+      ],
+      "year": 2025
     },
     {
       "id": "patisserie-sweets",
@@ -228,7 +369,13 @@
       "description": "Apple-glazed donut with streusel and Banana S'more crumb cake with marshmallows, from Patisserie 46.",
       "price": null,
       "image_url": null,
-      "tags": ["sweet", "dessert", "vegetarian", "new_2025"]
+      "tags": [
+        "sweet",
+        "dessert",
+        "vegetarian",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "pimento-cheese-puffs",
@@ -238,7 +385,13 @@
       "description": "Pimento cheese wrapped in puff pastry and deep fried, served with pepper jelly.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "cheese", "vegetarian", "new_2025"]
+      "tags": [
+        "fried",
+        "cheese",
+        "vegetarian",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "pizza-cheese-curd-tacos",
@@ -248,7 +401,14 @@
       "description": "Fried pizza-flavored cheese curds in a flour tortilla shell with marinara and Parmesan.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "cheese", "italian", "new_2025", "kid_friendly"]
+      "tags": [
+        "fried",
+        "cheese",
+        "italian",
+        "new_2025",
+        "kid_friendly"
+      ],
+      "year": 2025
     },
     {
       "id": "pot-of-gold-dumplings",
@@ -258,7 +418,14 @@
       "description": "Cheesy garlic mashed potato dumplings, deep fried, with chive dip.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "vegetarian", "cheese", "irish", "new_2025"]
+      "tags": [
+        "fried",
+        "vegetarian",
+        "cheese",
+        "irish",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "shrimp-pork-toast",
@@ -268,7 +435,15 @@
       "description": "Pork and shrimp with Hmong aromatics on toast, fried on a stick, with apricot jelly sauce.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "meat", "seafood", "asian", "on_a_stick", "new_2025"]
+      "tags": [
+        "fried",
+        "meat",
+        "seafood",
+        "asian",
+        "on_a_stick",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "smashadilla",
@@ -278,17 +453,29 @@
       "description": "Smashed beef and Gouda grilled on a flour tortilla with caramelized onions and burger sauce.",
       "price": null,
       "image_url": null,
-      "tags": ["meat", "cheese", "new_2025"]
+      "tags": [
+        "meat",
+        "cheese",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "somali-street-fries",
       "name": "Somali Street Fries",
       "vendor_id": "oasis-grill",
       "vendor_name": "Oasis Grill & Hoyo Sambusa (Midtown Global Market)",
-      "description": "Somali beef suqaar on fries with garlic and jalapeño sauces. Available Aug 21-26 only.",
+      "description": "Somali beef suqaar on fries with garlic and jalape\u00f1o sauces. Available Aug 21-26 only.",
       "price": null,
       "image_url": null,
-      "tags": ["meat", "spicy", "african", "new_2025", "limited_dates"]
+      "tags": [
+        "meat",
+        "spicy",
+        "african",
+        "new_2025",
+        "limited_dates"
+      ],
+      "year": 2025
     },
     {
       "id": "sweet-squeakers",
@@ -298,7 +485,14 @@
       "description": "White cheddar cheese curds coated in funnel cake batter, deep fried, with lemon whipped cream and berry sauce.",
       "price": null,
       "image_url": null,
-      "tags": ["fried", "cheese", "sweet", "vegetarian", "new_2025"]
+      "tags": [
+        "fried",
+        "cheese",
+        "sweet",
+        "vegetarian",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "tandoori-quesaratha",
@@ -308,7 +502,13 @@
       "description": "Tandoori chicken with cheese and vegetables in paratha bread, with avocado cilantro sauce.",
       "price": null,
       "image_url": null,
-      "tags": ["meat", "indian", "mediterranean", "new_2025"]
+      "tags": [
+        "meat",
+        "indian",
+        "mediterranean",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "timber-twists",
@@ -318,7 +518,13 @@
       "description": "Italian sausage, mozzarella, cream cheese, and BBQ rub piped into manicotti, wrapped in bacon, smoked.",
       "price": null,
       "image_url": null,
-      "tags": ["meat", "smoked", "bbq", "new_2025"]
+      "tags": [
+        "meat",
+        "smoked",
+        "bbq",
+        "new_2025"
+      ],
+      "year": 2025
     },
     {
       "id": "triple-chocolate-mini-donuts",
@@ -328,7 +534,14 @@
       "description": "Mini donuts dusted with powdered sugar, drizzled with chocolate icing, sprinkles, and chocolate chips.",
       "price": null,
       "image_url": null,
-      "tags": ["sweet", "dessert", "vegetarian", "new_2025", "kid_friendly"]
+      "tags": [
+        "sweet",
+        "dessert",
+        "vegetarian",
+        "new_2025",
+        "kid_friendly"
+      ],
+      "year": 2025
     },
     {
       "id": "uncrustaburger",
@@ -338,16 +551,50 @@
       "description": "Hamburger patty with cheese between two fried peanut butter and grape jelly Uncrustables.",
       "price": null,
       "image_url": null,
-      "tags": ["meat", "cheese", "weird", "new_2025"]
+      "tags": [
+        "meat",
+        "cheese",
+        "weird",
+        "new_2025"
+      ],
+      "year": 2025
     }
   ],
   "new_vendors_2025": [
-    {"id": "beans-beignets", "name": "Beans & Beignets", "description": "Freshly made beignets with iced and hot beverages."},
-    {"id": "chocolate-strawberry-cup", "name": "Chocolate Strawberry Cup", "description": "Fresh strawberries with toppings in four flavors. Gluten-free options."},
-    {"id": "greater-tater", "name": "Greater Tater", "description": "Tater Kegs - jumbo fried tots with five savory fillings. Gluten-free."},
-    {"id": "lumpia-city", "name": "Lumpia City", "description": "Filipino spring rolls in Pizza and Ube Butter Banana French Toast flavors."},
-    {"id": "magdalenas-chimney-cakes", "name": "Magdalena's Chimney Cakes", "description": "Rotisserie-baked Hungarian pastry cones filled with ice cream, Nutella, or caramel."},
-    {"id": "urban-glow-mocktails", "name": "Urban Glow Mocktails", "description": "Craft non-alcoholic mocktails (Dirty NoTini, Nojito, CosNo) and Cheweenies."},
-    {"id": "irie-jamaican", "name": "Irie Jamaican (Midtown Global Market)", "description": "Oxtail (jerk or BBQ), festival bread, plantains, coconut shrimp, ginger hibiscus drink. Available Aug 27-Sept 1."}
+    {
+      "id": "beans-beignets",
+      "name": "Beans & Beignets",
+      "description": "Freshly made beignets with iced and hot beverages."
+    },
+    {
+      "id": "chocolate-strawberry-cup",
+      "name": "Chocolate Strawberry Cup",
+      "description": "Fresh strawberries with toppings in four flavors. Gluten-free options."
+    },
+    {
+      "id": "greater-tater",
+      "name": "Greater Tater",
+      "description": "Tater Kegs - jumbo fried tots with five savory fillings. Gluten-free."
+    },
+    {
+      "id": "lumpia-city",
+      "name": "Lumpia City",
+      "description": "Filipino spring rolls in Pizza and Ube Butter Banana French Toast flavors."
+    },
+    {
+      "id": "magdalenas-chimney-cakes",
+      "name": "Magdalena's Chimney Cakes",
+      "description": "Rotisserie-baked Hungarian pastry cones filled with ice cream, Nutella, or caramel."
+    },
+    {
+      "id": "urban-glow-mocktails",
+      "name": "Urban Glow Mocktails",
+      "description": "Craft non-alcoholic mocktails (Dirty NoTini, Nojito, CosNo) and Cheweenies."
+    },
+    {
+      "id": "irie-jamaican",
+      "name": "Irie Jamaican (Midtown Global Market)",
+      "description": "Oxtail (jerk or BBQ), festival bread, plantains, coconut shrimp, ginger hibiscus drink. Available Aug 27-Sept 1."
+    }
   ]
 }

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../core/constants/fair_constants.dart';
 import '../../core/theme/fair_colors.dart';
 import '../../core/widgets/category_chip.dart';
 import '../../core/widgets/empty_state.dart';
@@ -22,6 +23,7 @@ import '../search/quick_filters.dart';
 import '../search/recent_searches.dart';
 import '../search/search_index.dart';
 import 'detail_screen.dart';
+import '../map/map_focus.dart';
 import 'favorites.dart';
 
 /// How the result list is ordered.
@@ -167,7 +169,7 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Find food, places, and events.',
+                      'Explore 300+ vendors, buildings, and events.',
                       style: theme.textTheme.bodyLarge?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -175,7 +177,7 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
                     const SizedBox(height: 12),
                     SearchBarField(
                       controller: _controller,
-                      hintText: 'Try "cheese curds" or "Weird Al"',
+                      hintText: 'Try "cheese curds", "4-H", "on a stick"...',
                       onChanged: _onSearchChanged,
                       onSubmit: _onSearchSubmit,
                       onClear: () => _onSearchChanged(''),
@@ -253,10 +255,15 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
         ? _auxiliaryHits(filter, data)
         : const <SearchHit>[];
     final merged = _mergeHits(indexHits, auxHits);
-    // Apply the user's chosen sort. _applySort falls back to relevance
-    // whenever "Near me" is selected but no GPS fix is available.
+    // Apply sort. Auto-promote to "Near me" when user is inside the fairgrounds
+    // and hasn't manually chosen a sort — proximity is the most useful default
+    // when you're physically walking the grounds.
     final userPos = ref.watch(currentPositionProvider).valueOrNull;
-    final results = _applySort(merged, ui.sort, data, userPos);
+    final autoNearMe = ui.sort == DirectorySort.relevance &&
+        userPos != null &&
+        _isInsideFairBounds(userPos);
+    final effectiveSort = autoNearMe ? DirectorySort.nearMe : ui.sort;
+    final results = _applySort(merged, effectiveSort, data, userPos);
 
     // Announce result-count changes for screen readers (Semantics liveRegion).
     final countText = _resultCountText(results.length, query);
@@ -279,7 +286,7 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
           hasScrollBody: false,
           child: EmptyState(
             icon: Symbols.search_off_rounded,
-            title: 'No matches yet',
+            title: 'Nothing found for that.',
             message:
                 'Try a simpler word, or tap one of the quick picks above.',
           ),
@@ -713,6 +720,32 @@ class _ResultRow extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final color = _colorFor(hit.categoryKey, scheme);
     final favorited = ref.watch(favoritesProvider).contains(hit.id);
+    final userPos = ref.watch(currentPositionProvider).valueOrNull;
+    final fairData = ref.watch(fairDataProvider).valueOrNull;
+
+    // Compute walking distance to this result if user location is available.
+    String? distanceLabel;
+    if (userPos != null && fairData != null) {
+      LatLng? targetPos;
+      final p = hit.payload;
+      if (p is Vendor) targetPos = p.location;
+      if (p is Building) targetPos = p.location;
+      if (p is MenuItem && hit.vendorId != null) {
+        targetPos = fairData.vendorById[hit.vendorId!]?.location;
+      }
+      if (p is NewFood) targetPos = fairData.vendorById[p.vendorId]?.location;
+      if (targetPos != null) {
+        final meters = const Distance().as(LengthUnit.Meter, userPos, targetPos);
+        if (meters < 50) {
+          distanceLabel = 'Right here';
+        } else if (meters < 120) {
+          distanceLabel = '< 1 min walk';
+        } else {
+          final mins = (meters / 1.3 / 60).round().clamp(1, 99);
+          distanceLabel = '~$mins min walk';
+        }
+      }
+    }
 
     return FairCard.tappable(
       onTap: onTap,
@@ -765,19 +798,43 @@ class _ResultRow extends ConsumerWidget {
                     ),
                   ),
                 ],
+                // Walking distance — only shown when user location is known.
+                if (distanceLabel != null) ...[
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Icon(
+                        Symbols.directions_walk_rounded,
+                        size: 12,
+                        color: FairColors.pineGreen,
+                      ),
+                      const SizedBox(width: 3),
+                      Text(
+                        distanceLabel,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: FairColors.pineGreen,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
           const SizedBox(width: 8),
           Tooltip(
-            message: 'Find on map',
+            message: 'Show on map',
             child: InkResponse(
               radius: 22,
-              onTap: () => _showOnMap(context, hit),
+              onTap: () => _showOnMap(context, ref, hit),
               child: Padding(
                 padding: const EdgeInsets.all(8),
-                child: Icon(Symbols.map_rounded,
-                    size: 22, color: scheme.onSurfaceVariant),
+                child: Icon(
+                  Symbols.pin_drop_rounded,
+                  size: 22,
+                  color: FairColors.lakeBlue,
+                ),
               ),
             ),
           ),
@@ -827,8 +884,31 @@ class _ResultRow extends ConsumerWidget {
     return FairColors.category[key] ?? scheme.primary;
   }
 
-  void _showOnMap(BuildContext context, SearchHit hit) {
-    // Map screen will wire deeplinks later; for now we just route there.
+  void _showOnMap(BuildContext context, WidgetRef ref, SearchHit hit) {
+    final data = ref.read(fairDataProvider).valueOrNull;
+    if (data != null) {
+      switch (hit.kind) {
+        case SearchHitKind.vendor:
+          final v = hit.payload is Vendor
+              ? hit.payload as Vendor
+              : (hit.vendorId != null ? data.vendorById[hit.vendorId!] : null);
+          if (v != null) ref.read(mapFocusProvider.notifier).focusVendor(v);
+        case SearchHitKind.building:
+          if (hit.payload is Building) {
+            ref.read(mapFocusProvider.notifier).focusBuilding(hit.payload as Building);
+          }
+        case SearchHitKind.menuItem:
+        case SearchHitKind.newFood:
+          final vendorId = hit.vendorId ??
+              (hit.payload is NewFood ? (hit.payload as NewFood).vendorId : null);
+          if (vendorId != null) {
+            final v = data.vendorById[vendorId];
+            if (v != null) ref.read(mapFocusProvider.notifier).focusVendor(v);
+          }
+        default:
+          break;
+      }
+    }
     GoRouter.of(context).go('/map');
   }
 }
@@ -1148,4 +1228,15 @@ SearchHit _menuHit(Vendor v, MenuItem m) {
 String _humanCategoryFallback(String key) {
   if (key.isEmpty) return '';
   return key[0].toUpperCase() + key.substring(1);
+}
+
+/// True when [p] is inside the fairgrounds bounding box.
+/// Mirrors the identical helper in map_screen.dart.
+bool _isInsideFairBounds(LatLng p) {
+  const sw = FairConstants.fairSouthWest;
+  const ne = FairConstants.fairNorthEast;
+  return p.latitude >= sw.latitude &&
+      p.latitude <= ne.latitude &&
+      p.longitude >= sw.longitude &&
+      p.longitude <= ne.longitude;
 }

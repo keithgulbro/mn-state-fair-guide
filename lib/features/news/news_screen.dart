@@ -23,7 +23,7 @@ class NewsScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
-        title: const Text('Fair news'),
+        title: const Text('What\'s happening'),
         backgroundColor: theme.colorScheme.surface,
         leading: IconButton(
           tooltip: 'Back to home',
@@ -58,9 +58,9 @@ class NewsScreen extends ConsumerWidget {
             if (items.isEmpty) {
               return EmptyState(
                 icon: Symbols.newspaper_rounded,
-                title: 'Nothing new yet',
+                title: 'Quiet on the midway',
                 message:
-                    'When the Fair posts updates, you\'ll see them here. Pull down to check again.',
+                    'No announcements yet — the Fair is still warming up. Give it a pull and we\'ll check for you.',
               );
             }
             return ListView.separated(
@@ -86,7 +86,7 @@ class _NewsCard extends StatelessWidget {
   Color get _accent {
     switch (item.tag) {
       case 'official':
-        return FairColors.barnRed;
+        return FairColors.harvestAmber;
       case 'news':
       default:
         return FairColors.lakeBlue;

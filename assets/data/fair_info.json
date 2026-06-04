@@ -8,8 +8,8 @@
       "https://www.mnstatefair.org/get-here/",
       "https://www.mnstatefair.org/faq/admission-and-discounts"
     ],
-    "scrape_date": "2026-05-20",
-    "notes": "Fair-time hours reflect 2025 data confirmed by official site; the 2026 hours page indicates content not yet updated but admission prices and dates are confirmed. Specific phone number not found on public site; general office contact via mnstatefair.org/contact."
+    "scrape_date": "2026-06-01",
+    "notes": "All prices confirmed from mnstatefair.org/tickets/admission-tickets and mnstatefair.org/discounts. Official mailing address is St. Paul, MN 55108 (per mnstatefair.org/about/contact-us) \u2014 the fairgrounds straddle the Falcon Heights/St. Paul border but official correspondence uses St. Paul. Opening Day discount pricing added from mnstatefair.org/discounts."
   },
   "name": "Minnesota State Fair",
   "tagline": "The Great Minnesota Get-Together",
@@ -22,9 +22,9 @@
   },
   "location": {
     "name": "Minnesota State Fairgrounds",
-    "city": "Falcon Heights",
+    "city": "St. Paul",
     "state": "MN",
-    "address": "1265 Snelling Ave. N, Falcon Heights, MN 55108",
+    "address": "1265 Snelling Ave. N, St. Paul, MN 55108",
     "latitude": 44.9806,
     "longitude": -93.1697,
     "bounds": {
@@ -66,39 +66,59 @@
   },
   "tickets": {
     "advance_pre_fair": {
-      "all_ages_5_plus": 17.00,
+      "all_ages_5_plus": 17.0,
       "available_through": "2026-08-26"
     },
     "gate_admission_regular": {
-      "adult_13_to_64": 20.00,
-      "senior_65_plus": 18.00,
-      "kids_5_to_12": 18.00,
-      "kids_4_and_under": 0.00
+      "adult_13_to_64": 20.0,
+      "senior_65_plus": 18.0,
+      "kids_5_to_12": 18.0,
+      "kids_4_and_under": 0.0
     },
     "gate_admission_seniors_day": {
-      "adult_13_to_64": 20.00,
-      "senior_65_plus": 15.00,
-      "kids_5_to_12": 18.00,
-      "applies_to_dates": ["2026-08-31", "2026-09-03"]
+      "adult_13_to_64": 20.0,
+      "senior_65_plus": 15.0,
+      "kids_5_to_12": 18.0,
+      "applies_to_dates": [
+        "2026-08-27",
+        "2026-08-31",
+        "2026-09-03"
+      ]
     },
     "gate_admission_kids_day": {
-      "adult_13_to_64": 20.00,
-      "senior_65_plus": 18.00,
-      "kids_5_to_12": 15.00,
-      "applies_to_dates": ["2026-09-02", "2026-09-07"]
+      "adult_13_to_64": 20.0,
+      "senior_65_plus": 18.0,
+      "kids_5_to_12": 15.0,
+      "applies_to_dates": [
+        "2026-09-02",
+        "2026-09-07"
+      ]
     },
     "military_appreciation_day": {
-      "qualified_military_and_spouse_kids": 15.00,
-      "applies_to_dates": ["2026-09-01"],
+      "qualified_military_and_spouse_kids": 15.0,
+      "applies_to_dates": [
+        "2026-09-01"
+      ],
       "eligibility": "Active military and their spouses and kids; retired military and their spouses; military veterans and their spouses"
     },
-    "purchase_url": "https://www.mnstatefair.org/tickets/admission-tickets"
+    "purchase_url": "https://www.mnstatefair.org/tickets/admission-tickets",
+    "gate_admission_opening_day": {
+      "adult_13_to_64": 18.0,
+      "senior_65_plus": 15.0,
+      "kids_5_to_12": 15.0,
+      "applies_to_dates": [
+        "2026-08-27"
+      ],
+      "note": "Opening Day discount \u2014 confirmed on mnstatefair.org/discounts"
+    }
   },
   "parking": {
     "on_site": {
       "available": true,
       "capacity": "Limited",
-      "note": "Onsite paid parking lots at several gates; arrive early. Prices typically $20/day."
+      "note": "$25/day (cash or card). Lots on all four sides: Snelling Ave (east, main), Cleveland Ave Lots B/C/D (west), Como Ave (south), Larpenteur Ave (north). Arrive before 9 AM on weekends. Camel Lot at Gate 2 is accessible parking only.",
+      "cost_per_day_usd": 25,
+      "motorcycle_cost_usd": 15
     },
     "free_park_and_ride": {
       "locations_count": 33,
@@ -122,7 +142,8 @@
       "count": 3,
       "cost": 0,
       "note": "For non-licensed bikes and scooters"
-    }
+    },
+    "on_site_cost_usd": 25
   },
   "guest_services": {
     "lost_and_found": {
@@ -157,18 +178,59 @@
       "longitude": -93.1682
     },
     "info_booths": [
-      {"name": "Chambers Info Booth", "address": "1315 Chambers St", "latitude": 44.9787, "longitude": -93.1696},
-      {"name": "Coliseum Info Booth", "address": "1792 Judson Ave", "latitude": 44.9792, "longitude": -93.1717},
-      {"name": "DNR Info Booth", "address": "1745 Judson Ave", "latitude": 44.9792, "longitude": -93.1707},
-      {"name": "Ag-Hort Info Booth", "address": "1675 Judson Ave", "latitude": 44.9792, "longitude": -93.1697},
-      {"name": "Gate 16 Info Booth", "address": "1311 Liggett St", "latitude": 44.9787, "longitude": -93.1707}
+      {
+        "name": "Chambers Info Booth",
+        "address": "1315 Chambers St",
+        "latitude": 44.9787,
+        "longitude": -93.1696
+      },
+      {
+        "name": "Coliseum Info Booth",
+        "address": "1792 Judson Ave",
+        "latitude": 44.9792,
+        "longitude": -93.1717
+      },
+      {
+        "name": "DNR Info Booth",
+        "address": "1745 Judson Ave",
+        "latitude": 44.9792,
+        "longitude": -93.1707
+      },
+      {
+        "name": "Ag-Hort Info Booth",
+        "address": "1675 Judson Ave",
+        "latitude": 44.9792,
+        "longitude": -93.1697
+      },
+      {
+        "name": "Gate 16 Info Booth",
+        "address": "1311 Liggett St",
+        "latitude": 44.9787,
+        "longitude": -93.1707
+      }
     ],
     "hometown_mobility": [
-      {"address": "1807 Hoyt Ave", "latitude": 44.9803, "longitude": -93.1720},
-      {"address": "1741 Como Ave", "latitude": 44.9775, "longitude": -93.1707}
+      {
+        "address": "1807 Hoyt Ave",
+        "latitude": 44.9803,
+        "longitude": -93.172
+      },
+      {
+        "address": "1741 Como Ave",
+        "latitude": 44.9775,
+        "longitude": -93.1707
+      }
     ],
-    "momentum_refresh": {"address": "1490 Cosgrove St", "latitude": 44.9794, "longitude": -93.1682},
-    "visitors_plaza": {"address": "1677 Dan Patch Ave", "latitude": 44.9794, "longitude": -93.1696}
+    "momentum_refresh": {
+      "address": "1490 Cosgrove St",
+      "latitude": 44.9794,
+      "longitude": -93.1682
+    },
+    "visitors_plaza": {
+      "address": "1677 Dan Patch Ave",
+      "latitude": 44.9794,
+      "longitude": -93.1696
+    }
   },
   "official_website": "https://www.mnstatefair.org",
   "official_email_signup": "https://www.mnstatefair.org/about/signup",
@@ -202,11 +264,35 @@
     "Seed art and Largest Pumpkin contest"
   ],
   "special_days": [
-    {"date": "2026-08-27", "name": "Opening Day", "description": "First day of the fair! Discounted admission promotion available."},
-    {"date": "2026-08-31", "name": "Seniors Day", "description": "Discounted gate admission for ages 65+."},
-    {"date": "2026-09-01", "name": "Military Appreciation Day", "description": "$15 discounted admission for active, retired, and veteran military and spouses."},
-    {"date": "2026-09-02", "name": "Kids Day", "description": "Discounted gate admission for ages 5-12."},
-    {"date": "2026-09-03", "name": "Seniors Day", "description": "Second Seniors Day with discounted gate admission for ages 65+."},
-    {"date": "2026-09-07", "name": "Labor Day / Kids Day", "description": "Last day of the fair, shorter hours. Discounted admission for kids 5-12."}
+    {
+      "date": "2026-08-27",
+      "name": "Opening Day",
+      "description": "First day of the fair! Discounted admission promotion available."
+    },
+    {
+      "date": "2026-08-31",
+      "name": "Seniors Day",
+      "description": "Discounted gate admission for ages 65+."
+    },
+    {
+      "date": "2026-09-01",
+      "name": "Military Appreciation Day",
+      "description": "$15 discounted admission for active, retired, and veteran military and spouses."
+    },
+    {
+      "date": "2026-09-02",
+      "name": "Kids Day",
+      "description": "Discounted gate admission for ages 5-12."
+    },
+    {
+      "date": "2026-09-03",
+      "name": "Seniors Day",
+      "description": "Second Seniors Day with discounted gate admission for ages 65+."
+    },
+    {
+      "date": "2026-09-07",
+      "name": "Labor Day / Kids Day",
+      "description": "Last day of the fair, shorter hours. Discounted admission for kids 5-12."
+    }
   ]
 }

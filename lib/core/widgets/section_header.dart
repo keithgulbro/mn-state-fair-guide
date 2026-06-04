@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../theme/fair_colors.dart';
+
 /// Section title + optional subtitle + optional "See all →" action.
 /// Lives between scrolling sections on the home / today screens.
 class SectionHeader extends StatelessWidget {
@@ -22,7 +24,6 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final showAction = actionLabel != null && onActionTap != null;
 
     return Padding(
@@ -46,7 +47,7 @@ class SectionHeader extends StatelessWidget {
                   Text(
                     subtitle!,
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
+                      color: FairColors.inkMuted,
                     ),
                   ),
                 ],
@@ -76,7 +77,7 @@ class SectionHeader extends StatelessWidget {
                           Text(
                             actionLabel!,
                             style: theme.textTheme.labelLarge?.copyWith(
-                              color: scheme.primary,
+                              color: FairColors.info,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -84,7 +85,7 @@ class SectionHeader extends StatelessWidget {
                           Icon(
                             Symbols.arrow_forward_rounded,
                             size: 18,
-                            color: scheme.primary,
+                            color: FairColors.info,
                           ),
                         ],
                       ),

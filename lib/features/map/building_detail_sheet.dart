@@ -1,20 +1,79 @@
-import 'dart:async';
 import 'dart:io' show Platform;
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/fair_colors.dart';
 import '../../data/models/building.dart';
-import '../../data/models/event.dart';
 import '../../data/models/vendor.dart';
 import '../../data/repositories/fair_repository.dart';
 import 'category_filter.dart';
+
+// ---------------------------------------------------------------------------
+// Gate data (sourced from assets/data/gates_and_parking.json).
+// Kept inline so the sheet has zero extra async work — gates are static data.
+// ---------------------------------------------------------------------------
+class _Gate {
+  const _Gate(this.name, this.lat, this.lng);
+  final String name;
+  final double lat;
+  final double lng;
+}
+
+const List<_Gate> _kFairGates = [
+  _Gate('North End Gate #2', 44.9810, -93.1720),
+  _Gate('Gate #5 (Snelling Ave)', 44.9787, -93.1660),
+  _Gate('Gate #7 (Como Ave)', 44.9770, -93.1700),
+  _Gate('Loop Gate #9 (Como Ave)', 44.9770, -93.1710),
+  _Gate('Gate #16 Transit Hub', 44.9802, -93.1707),
+  _Gate('West End Gate', 44.9794, -93.1740),
+];
+
+/// Returns the gate whose coordinates are closest to [loc].
+_Gate _closestGate(LatLng loc) {
+  _Gate best = _kFairGates.first;
+  double bestDist = double.infinity;
+  for (final g in _kFairGates) {
+    final dLat = g.lat - loc.latitude;
+    final dLng = g.lng - loc.longitude;
+    final d = math.sqrt(dLat * dLat + dLng * dLng);
+    if (d < bestDist) {
+      bestDist = d;
+      best = g;
+    }
+  }
+  return best;
+}
+
+/// Returns a rough walking-time string for [meters] (assumes 80 m/min).
+String _walkTime(double meters) {
+  final mins = (meters / 80).round();
+  if (mins < 2) return 'Less than 2 min walk';
+  return '$mins min walk';
+}
+
+/// Returns the cost string if the building description or amenities mention a
+/// dollar amount, otherwise falls back to the fair's standard on-site rate.
+String _parkingCostLabel(Building b) {
+  // Check amenities for an explicit cost tag like "Cost: $20/day".
+  for (final a in b.amenities) {
+    final lower = a.toLowerCase();
+    if (lower.contains('cost') || lower.contains('\$') || lower.contains('free')) {
+      return a;
+    }
+  }
+  // Accessible parking lots typically have same cost as general parking.
+  if (b.description.toLowerCase().contains('accessible') ||
+      b.description.toLowerCase().contains('ada')) {
+    return '\$20 / day (same as standard parking)';
+  }
+  return '\$20 / day';
+}
 
 /// Detail sheet for a tapped [Building]. Built to live inside a
 /// [DraggableScrollableSheet] (managed by the map screen) — the outer
@@ -38,25 +97,23 @@ class BuildingDetailSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final cat = categoryFor(building.category);
+    final isParking = building.category == 'parking';
+
+    // Only load nearby vendors for non-parking buildings.
     final fairAsync = ref.watch(fairDataProvider);
-    final nearby = fairAsync.maybeWhen(
-      data: (d) => _nearestVendors(d.vendors, building.location, limit: 5),
-      orElse: () => const <Vendor>[],
-    );
-    final happeningHere = fairAsync.maybeWhen(
-      data: (d) => _eventsHereSoon(d.events, building.id),
-      orElse: () => const <FairEvent>[],
-    );
-    final livestock = fairAsync.maybeWhen(
-      data: (d) => d.livestockByBuildingId[building.id],
-      orElse: () => null,
-    );
+    final nearby = isParking
+        ? const <Vendor>[]
+        : fairAsync.maybeWhen(
+            data: (d) => _nearestVendors(d.vendors, building.location, limit: 5),
+            orElse: () => const <Vendor>[],
+          );
 
     return _SheetSurface(
       child: ListView(
         controller: scrollController,
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
         children: [
+          // ── Header row ────────────────────────────────────────────────────
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -86,118 +143,183 @@ class BuildingDetailSheet extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 18),
-          if (building.description.isNotEmpty) ...[
-            Text(
-              building.description,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                height: 1.45,
-                color: theme.colorScheme.onSurface,
-              ),
-            ),
-            const SizedBox(height: 18),
-          ],
-          if (building.wheelchairAccessible == true)
-            const _MetaRow(
-              icon: Symbols.accessible_rounded,
-              label: 'Wheelchair accessible',
-              tone: _MetaTone.positive,
-            )
-          else if (building.wheelchairAccessible == false)
-            const _MetaRow(
-              icon: Symbols.accessible_forward_rounded,
-              label: 'Limited accessibility',
-              tone: _MetaTone.warning,
-            ),
-          if (building.nursingRoom)
-            const _MetaRow(
-              icon: Symbols.child_friendly_rounded,
-              label: 'Nursing room available',
-              tone: _MetaTone.positive,
-            ),
-          if (building.altNames.isNotEmpty)
-            _MetaRow(
-              icon: Symbols.label_rounded,
-              label: 'Also known as: ${building.altNames.join(', ')}',
-            ),
-          if (building.amenities.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Text('Amenities', style: theme.textTheme.titleSmall),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final a in building.amenities)
-                  _Pill(label: a, color: theme.colorScheme.secondary),
-              ],
-            ),
-          ],
-          const SizedBox(height: 20),
-          FilledButton.icon(
-            onPressed: () => _openDirections(building.location, building.name),
-            icon: const Icon(Symbols.directions_rounded),
-            label: const Text('Open in directions'),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              backgroundColor: cat.color,
-              foregroundColor:
-                  cat.color.computeLuminance() < 0.5 ? Colors.white : FairColors.ink,
-            ),
-          ),
-          if (happeningHere.isNotEmpty) ...[
-            const SizedBox(height: 24),
-            Text(
-              'Happening here',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 8),
-            for (final e in happeningHere) _EventRow(event: e),
-          ],
-          if (livestock != null && livestock.breeds.isNotEmpty) ...[
-            const SizedBox(height: 24),
-            Text(
-              'Breeds shown here',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final b in livestock.breeds)
-                  _BreedChip(label: b, color: cat.color),
-              ],
-            ),
-          ],
-          if (livestock != null && livestock.funFacts.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            _FunFactTile(
-              facts: livestock.funFacts,
-              accent: cat.color,
-            ),
-          ],
-          if (nearby.isNotEmpty) ...[
-            const SizedBox(height: 24),
-            Text(
-              'Nearby vendors',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 8),
-            ...nearby.map(
-              (v) => _VendorRow(
-                vendor: v,
-                onTap: onVendorTap == null ? null : () => onVendorTap!(v),
-              ),
-            ),
-          ],
+
+          if (isParking)
+            _buildParkingContent(context, theme, cat)
+          else
+            _buildStandardContent(context, theme, cat, nearby),
         ],
       ),
+    );
+  }
+
+  // ── Parking-specific layout ───────────────────────────────────────────────
+
+  Widget _buildParkingContent(
+    BuildContext context,
+    ThemeData theme,
+    MapCategory cat,
+  ) {
+    final gate = _closestGate(building.location);
+    // Rough haversine (degree-based) for display; good enough for a label.
+    final dist = const Distance();
+    final gateLatLng = LatLng(gate.lat, gate.lng);
+    final metersToGate =
+        dist.as(LengthUnit.Meter, building.location, gateLatLng);
+    final costLabel = _parkingCostLabel(building);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Primary action — directions first for a parking lot.
+        FilledButton.icon(
+          onPressed: () => _openDirections(building.location, building.name),
+          icon: const Icon(Symbols.directions_car_rounded),
+          label: const Text('Get directions to this lot'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(56),
+            backgroundColor: cat.color,
+            foregroundColor: cat.color.computeLuminance() < 0.5
+                ? Colors.white
+                : FairColors.ink,
+            textStyle: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+
+        // Description
+        if (building.description.isNotEmpty) ...[
+          Text(
+            building.description,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              height: 1.45,
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+
+        // Cost row
+        _MetaRow(
+          icon: Symbols.payments_rounded,
+          label: 'Cost: $costLabel',
+          tone: _MetaTone.neutral,
+        ),
+
+        // Closest gate row
+        _MetaRow(
+          icon: Symbols.door_front_rounded,
+          label:
+              'Closest gate: ${gate.name} (${_walkTime(metersToGate)} once parked)',
+          tone: _MetaTone.neutral,
+        ),
+
+        // Accessibility
+        _MetaRow(
+          icon: Symbols.accessible_rounded,
+          label: (building.wheelchairAccessible == true)
+              ? 'Accessible spaces available'
+              : 'Limited accessibility',
+          tone: (building.wheelchairAccessible == true)
+              ? _MetaTone.positive
+              : _MetaTone.warning,
+        ),
+
+        if (building.altNames.isNotEmpty)
+          _MetaRow(
+            icon: Symbols.label_rounded,
+            label: 'Also known as: ${building.altNames.join(', ')}',
+          ),
+      ],
+    );
+  }
+
+  // ── Standard (non-parking) layout ────────────────────────────────────────
+
+  Widget _buildStandardContent(
+    BuildContext context,
+    ThemeData theme,
+    MapCategory cat,
+    List<Vendor> nearby,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (building.description.isNotEmpty) ...[
+          Text(
+            building.description,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              height: 1.45,
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: 18),
+        ],
+        _MetaRow(
+          icon: Symbols.accessible_rounded,
+          label: (building.wheelchairAccessible == true)
+              ? 'Wheelchair accessible'
+              : 'Limited accessibility',
+          tone: (building.wheelchairAccessible == true)
+              ? _MetaTone.positive
+              : _MetaTone.warning,
+        ),
+        if (building.nursingRoom)
+          const _MetaRow(
+            icon: Symbols.child_friendly_rounded,
+            label: 'Nursing room available',
+            tone: _MetaTone.positive,
+          ),
+        if (building.altNames.isNotEmpty)
+          _MetaRow(
+            icon: Symbols.label_rounded,
+            label: 'Also known as: ${building.altNames.join(', ')}',
+          ),
+        if (building.amenities.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text('Amenities', style: theme.textTheme.titleSmall),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final a in building.amenities)
+                _Pill(label: a, color: theme.colorScheme.secondary),
+            ],
+          ),
+        ],
+        const SizedBox(height: 20),
+        FilledButton.icon(
+          onPressed: () => _openDirections(building.location, building.name),
+          icon: const Icon(Symbols.directions_rounded),
+          label: const Text('Get directions'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(52),
+            backgroundColor: cat.color,
+            foregroundColor: cat.color.computeLuminance() < 0.5
+                ? Colors.white
+                : FairColors.ink,
+          ),
+        ),
+        if (nearby.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          Text(
+            'Nearby vendors',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          ...nearby.map(
+            (v) => _VendorRow(
+              vendor: v,
+              onTap: onVendorTap == null ? null : () => onVendorTap!(v),
+            ),
+          ),
+        ],
+      ],
     );
   }
 
@@ -217,100 +339,6 @@ class BuildingDetailSheet extends ConsumerWidget {
     } catch (_) {
       // Silently swallow — failing to launch shouldn't crash the sheet.
     }
-  }
-}
-
-/// Pull up to 5 events happening at this building today or later. Used by
-/// the building sheet so a fairgoer tapping the Cattle Barn sees "Open
-/// Class Dairy judging 1:00 PM today" before they decide whether to walk in.
-List<FairEvent> _eventsHereSoon(
-  List<FairEvent> all,
-  String buildingId, {
-  int limit = 5,
-}) {
-  final now = DateTime.now();
-  final upcoming = <FairEvent>[];
-  for (final e in all) {
-    if (e.buildingId != buildingId) continue;
-    if (e.end.isBefore(now)) continue;
-    upcoming.add(e);
-  }
-  upcoming.sort((a, b) => a.start.compareTo(b.start));
-  return upcoming.take(limit).toList(growable: false);
-}
-
-class _EventRow extends StatelessWidget {
-  const _EventRow({required this.event});
-  final FairEvent event;
-
-  String get _whenLabel {
-    final now = DateTime.now();
-    final isToday = event.start.year == now.year &&
-        event.start.month == now.month &&
-        event.start.day == now.day;
-    final time = DateFormat.jm().format(event.start);
-    if (event.isLiveAt(now)) {
-      final endsAt = DateFormat.jm().format(event.end);
-      return 'Now → $endsAt';
-    }
-    if (isToday) return 'Today · $time';
-    return '${DateFormat.MMMd().format(event.start)} · $time';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final color = FairColors.category[event.category] ?? FairColors.lakeBlue;
-    final isLive = event.isLiveAt(DateTime.now());
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: scheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: scheme.outlineVariant),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 8,
-              height: 36,
-              decoration: BoxDecoration(
-                color: isLive ? FairColors.success : color,
-                borderRadius: BorderRadius.circular(4),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    event.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    _whenLabel,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: isLive ? FairColors.success : scheme.onSurfaceVariant,
-                      fontWeight: isLive ? FontWeight.w700 : FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }
 
@@ -511,163 +539,6 @@ class _VendorRow extends StatelessWidget {
                 Icon(
                   Symbols.chevron_right_rounded,
                   color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Small pill listing one breed shown at this barn. Distinct from `_Pill`
-/// (which is reused for category and amenity badges) so the breed wrap can
-/// stay tight even with 10+ entries.
-class _BreedChip extends StatelessWidget {
-  const _BreedChip({required this.label, required this.color});
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: color.withValues(alpha: 0.25)),
-      ),
-      child: Text(
-        label,
-        style: theme.textTheme.labelSmall?.copyWith(
-          color: color.computeLuminance() < 0.45 ? color : FairColors.ink,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-}
-
-/// "Did you know?" tile that rotates through the exhibit's [funFacts] —
-/// auto-advances every 6s and also advances on tap so a curious fairgoer
-/// can fly through them. Stateful so the timer survives sheet rebuilds.
-class _FunFactTile extends StatefulWidget {
-  const _FunFactTile({required this.facts, required this.accent});
-  final List<String> facts;
-  final Color accent;
-
-  @override
-  State<_FunFactTile> createState() => _FunFactTileState();
-}
-
-class _FunFactTileState extends State<_FunFactTile> {
-  int _index = 0;
-  Timer? _timer;
-
-  @override
-  void initState() {
-    super.initState();
-    _startTimer();
-  }
-
-  @override
-  void didUpdateWidget(covariant _FunFactTile oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.facts != widget.facts) {
-      _index = 0;
-    }
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  void _startTimer() {
-    _timer?.cancel();
-    if (widget.facts.length <= 1) return;
-    _timer = Timer.periodic(const Duration(seconds: 6), (_) => _advance());
-  }
-
-  void _advance() {
-    if (!mounted || widget.facts.isEmpty) return;
-    setState(() {
-      _index = (_index + 1) % widget.facts.length;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final fact = widget.facts[_index.clamp(0, widget.facts.length - 1)];
-    return Semantics(
-      label: 'Did you know? $fact',
-      button: widget.facts.length > 1,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: widget.facts.length > 1
-              ? () {
-                  _advance();
-                  _startTimer();
-                }
-              : null,
-          child: Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: widget.accent.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: widget.accent.withValues(alpha: 0.25)),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Symbols.lightbulb_rounded,
-                  size: 22,
-                  color: widget.accent,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Did you know?',
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: widget.accent.computeLuminance() < 0.45
-                              ? widget.accent
-                              : FairColors.ink,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 250),
-                        child: Text(
-                          fact,
-                          key: ValueKey<int>(_index),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            height: 1.4,
-                            color: theme.colorScheme.onSurface,
-                          ),
-                        ),
-                      ),
-                      if (widget.facts.length > 1) ...[
-                        const SizedBox(height: 6),
-                        Text(
-                          '${_index + 1} of ${widget.facts.length} · tap for more',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
                 ),
               ],
             ),

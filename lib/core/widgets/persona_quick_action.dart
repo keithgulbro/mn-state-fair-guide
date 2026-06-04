@@ -42,68 +42,73 @@ class PersonaQuickAction extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: borderRadius,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 132),
-            child: Stack(
-              children: [
-                // Soft accent puddle behind the icon — keeps things
-                // dynamic without resorting to gradients.
-                Positioned(
-                  top: -20,
-                  right: -20,
-                  child: Container(
-                    width: 96,
-                    height: 96,
-                    decoration: BoxDecoration(
-                      color: accent.withValues(alpha: 0.12),
-                      shape: BoxShape.circle,
+          // Wrap in a Stack so the accent puddle and border overlay can be
+          // Positioned behind the content. The outer ConstrainedBox enforces a
+          // minimum tap-target height; the inner Column uses mainAxisSize.min
+          // so it never overflows when the Stack passes loose constraints.
+          child: Stack(
+            children: [
+              // Soft accent puddle behind the icon — keeps things
+              // dynamic without resorting to gradients.
+              Positioned(
+                top: -20,
+                right: -20,
+                child: Container(
+                  width: 96,
+                  height: 96,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+              // Outline-style card border.
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: borderRadius,
+                    border: Border.all(
+                      color: scheme.outlineVariant,
                     ),
                   ),
                 ),
-                // Outline-style card border.
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: borderRadius,
-                      border: Border.all(
-                        color: scheme.outlineVariant,
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(16),
+              ),
+              // Content: non-positioned so it naturally sizes the Stack.
+              // ConstrainedBox enforces a minimum tap-target height;
+              // mainAxisSize.min prevents the Column from expanding to
+              // the loose infinite height the Stack provides.
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 100),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
-                        width: 56,
-                        height: 56,
+                        width: 40,
+                        height: 40,
                         decoration: BoxDecoration(
-                          color: accent,
-                          borderRadius: BorderRadius.circular(16),
+                          color: accent.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Icon(
-                          icon,
-                          size: 32,
-                          color: Colors.white,
-                        ),
+                        child: Icon(icon, size: 22, color: accent),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 10),
                       Text(
                         title,
-                        style: theme.textTheme.titleMedium?.copyWith(
+                        style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
-                        maxLines: 2,
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 3),
                       Text(
                         subtitle,
-                        style: theme.textTheme.bodySmall?.copyWith(
+                        style: theme.textTheme.labelSmall?.copyWith(
                           color: scheme.onSurfaceVariant,
+                          height: 1.3,
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -111,8 +116,8 @@ class PersonaQuickAction extends StatelessWidget {
                     ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

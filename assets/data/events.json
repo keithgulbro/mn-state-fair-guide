@@ -70,7 +70,8 @@
       "location_building_id": "grandstand",
       "description": "Classic '60s hitmakers Tommy James & The Shondells co-headline with Herman's Hermits starring Peter Noone.",
       "free_or_ticketed": "ticketed",
-      "ticket_price_range": "$33 - $53.75"
+      "ticket_price_range": "$33 - $53.75",
+      "title": "Tommy James & The Shondells with Herman's Hermits starring Peter Noone"
     },
     {
       "id": "concert-rod-stewart",
@@ -130,7 +131,8 @@
       "location_building_id": "grandstand",
       "description": "Three legendary R&B and hip-hop acts on one stage: TLC, Salt-N-Pepa, and En Vogue. IT'S ICONIC.",
       "free_or_ticketed": "ticketed",
-      "ticket_price_range": "$59 - $127.75"
+      "ticket_price_range": "$59 - $127.75",
+      "sold_out": true
     },
     {
       "id": "amateur-talent-finals",
@@ -210,7 +212,7 @@
       "date": "2026-08-27",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily 14-block parade with marching bands, floats, animals, royalty, and specialty units. Starts near the Haunted House, goes north on Cosgrove, west on Randall, south on Underwood.",
+      "description": "Daily 14-block parade starting at 2 PM with marching bands, floats, animals, royalty, and specialty units. Route: starts near the Haunted House, goes north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -220,7 +222,7 @@
       "date": "2026-08-28",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily parade through the fairgrounds. Different marching bands each day.",
+      "description": "Daily parade at 2 PM through the fairgrounds. Different marching bands each day. Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -230,7 +232,7 @@
       "date": "2026-08-29",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily parade with bands, floats, and royalty.",
+      "description": "Daily parade at 2 PM with bands, floats, and royalty. Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -240,7 +242,7 @@
       "date": "2026-08-30",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily parade through the fairgrounds.",
+      "description": "Daily parade at 2 PM through the fairgrounds. Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -250,7 +252,7 @@
       "date": "2026-08-31",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily parade through the fairgrounds.",
+      "description": "Daily parade at 2 PM through the fairgrounds (Seniors Day). Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -260,7 +262,7 @@
       "date": "2026-09-01",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily parade with marching bands.",
+      "description": "Daily parade at 2 PM with marching bands (Military Appreciation Day). Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -270,7 +272,7 @@
       "date": "2026-09-02",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily parade with marching bands.",
+      "description": "Daily parade at 2 PM with marching bands (Kids Day). Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -280,7 +282,7 @@
       "date": "2026-09-03",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily parade.",
+      "description": "Daily parade at 2 PM with bands, floats, and royalty (2nd Seniors Day). Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -290,7 +292,7 @@
       "date": "2026-09-04",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily parade.",
+      "description": "Daily parade at 2 PM through the fairgrounds. Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -300,7 +302,7 @@
       "date": "2026-09-05",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily parade.",
+      "description": "Daily parade at 2 PM through the fairgrounds. Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -310,7 +312,7 @@
       "date": "2026-09-06",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "Daily parade.",
+      "description": "Daily parade at 2 PM with bands and floats. Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -320,7 +322,7 @@
       "date": "2026-09-07",
       "start_time": "14:00",
       "end_time": "15:30",
-      "description": "The last parade of the 2026 fair.",
+      "description": "The final parade of the 2026 fair, starting at 2 PM. Route: north on Cosgrove, west on Randall, south on Underwood.",
       "free_or_ticketed": "free"
     },
     {
@@ -341,7 +343,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch Princess Kay and her court get carved out of 90-pound blocks of butter in the rotating refrigerated display case at the Dairy Building.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
       "free_or_ticketed": "free"
     },
     {
@@ -351,9 +353,17 @@
       "date": "2026-08-27",
       "start_time": "09:00",
       "end_time": "16:00",
-      "location_building_id": "cattle-barn",
-      "description": "First days of the fair feature 4-H youth showing beef cattle. Ribbons awarded.",
-      "free_or_ticketed": "free"
+      "location_building_id": "warner-coliseum",
+      "description": "4-H youth show beef cattle breeds at the Lee & Rose Warner Coliseum. 4-H cattle are on the fairgrounds August 27–30 (the first four fair days). Judging happens inside the Coliseum under bright lights — free to watch from the bleachers. Look for Angus, Hereford, and Simmental breeds. The Purple Ribbon Auction on the last 4-H livestock day sends champion animals to market and has raised $1.3M+ for 4-H scholarships.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "livestock",
+        "cattle",
+        "beef",
+        "free",
+        "youth"
+      ]
     },
     {
       "id": "4h-dairy-cattle-show",
@@ -362,9 +372,17 @@
       "date": "2026-08-28",
       "start_time": "09:00",
       "end_time": "16:00",
-      "location_building_id": "cattle-barn",
-      "description": "4-H dairy cattle judging. See young Minnesotans show off their hard-working dairy cows.",
-      "free_or_ticketed": "free"
+      "location_building_id": "warner-coliseum",
+      "description": "4-H youth show Holstein, Jersey, Brown Swiss, and other dairy breeds at Warner Coliseum. Part of the 4-H cattle encampment August 27–30. The Cattle Barn is open 8 AM–8 PM during this period; walk the stalls any time to meet the animals up close. Coliseum judging is free.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "livestock",
+        "cattle",
+        "dairy",
+        "free",
+        "youth"
+      ]
     },
     {
       "id": "open-class-dairy",
@@ -373,9 +391,16 @@
       "date": "2026-08-31",
       "start_time": "09:00",
       "end_time": "16:00",
-      "location_building_id": "cattle-barn",
-      "description": "Middle days of the fair: open-class adult dairy cattle competitions. Holsteins, Jerseys, Guernseys, Brown Swiss, and more.",
-      "free_or_ticketed": "free"
+      "location_building_id": "warner-coliseum",
+      "description": "Open class dairy cattle competition — August 31 through September 3. Open to all exhibitors (not just 4-H youth). Features elite dairy breeds from across Minnesota and the Midwest. Cattle Barn closes at noon on August 30 for the transition from 4-H to open class.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "livestock",
+        "cattle",
+        "dairy",
+        "open-class",
+        "free"
+      ]
     },
     {
       "id": "ffa-beef-cattle",
@@ -385,18 +410,26 @@
       "start_time": "09:00",
       "end_time": "16:00",
       "location_building_id": "cattle-barn",
-      "description": "Final days of the fair: FFA youth and open class beef cattle competitions.",
-      "free_or_ticketed": "free"
+      "description": "FFA and open class beef cattle competition — September 4 through 7. FFA (Future Farmers of America) youth show alongside adult open-class exhibitors. Final days of the cattle show; cattle barn closes at noon on September 7 (Labor Day) for early loadout.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "ffa",
+        "livestock",
+        "cattle",
+        "beef",
+        "open-class",
+        "free"
+      ]
     },
     {
       "id": "llama-costume-contest",
-      "name": "4-H Llama Costume Contest",
+      "name": "4-H Llama-Alpaca Costume Contest",
       "category": "competition",
-      "date": "2026-09-02",
+      "date": "2026-09-03",
       "start_time": "18:00",
-      "end_time": "20:00",
+      "end_time": "19:30",
       "location_building_id": "warner-coliseum",
-      "description": "Adorable contest where 4-H kids dress up their llamas in costumes. Crowd favorite!",
+      "description": "The fan-favorite event of livestock week — 4-H youth dress their llamas and alpacas in elaborate costumes and parade through Warner Coliseum. Sep 3 at 6:00 PM. Confirmed location: Lee & Rose Warner Coliseum (not Compeer Arena). Free to watch. Arrive early for a seat — this one fills up.",
       "free_or_ticketed": "free"
     },
     {
@@ -450,9 +483,700 @@
       "date": "2026-05-21",
       "start_time": "11:00",
       "end_time": "19:00",
-      "description": "4-day preview event with 40+ food vendors, rides, and live music. Runs May 21-24, 2026.",
+      "description": "Pre-fair 4-day preview event with 40+ food vendors, rides, and live music. Runs May 21-24, 2026. Note: this event has already passed — the main State Fair runs August 27–September 7.",
       "free_or_ticketed": "ticketed",
       "ticket_url": "https://www.etix.com/ticket/p/67155318/"
+    },
+    {
+      "id": "princess-kay-butter-08-28",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-08-28",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "princess-kay-butter-08-29",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-08-29",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "princess-kay-butter-08-30",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-08-30",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "princess-kay-butter-08-31",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-08-31",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "princess-kay-butter-09-01",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-09-01",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "princess-kay-butter-09-02",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-09-02",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "princess-kay-butter-09-03",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-09-03",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "princess-kay-butter-09-04",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-09-04",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "princess-kay-butter-09-05",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-09-05",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "princess-kay-butter-09-06",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-09-06",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "princess-kay-butter-09-07",
+      "name": "Princess Kay Butter Sculpting (Daily)",
+      "category": "demo",
+      "date": "2026-09-07",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "dairy-building",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "free_or_ticketed": "free",
+      "sensory_tags": [],
+      "tags": [
+        "dairy",
+        "art",
+        "free",
+        "family"
+      ]
+    },
+    {
+      "id": "horse-show-08-28",
+      "name": "Horse Shows at Warner Coliseum (Daily)",
+      "category": "competition",
+      "date": "2026-08-28",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "horse-show-08-29",
+      "name": "Horse Shows at Warner Coliseum (Daily)",
+      "category": "competition",
+      "date": "2026-08-29",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "horse-show-08-30",
+      "name": "Horse Shows at Warner Coliseum (Daily)",
+      "category": "competition",
+      "date": "2026-08-30",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "horse-show-08-31",
+      "name": "Horse Shows at Warner Coliseum (Daily)",
+      "category": "competition",
+      "date": "2026-08-31",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "horse-show-09-01",
+      "name": "Horse Shows at Warner Coliseum (Daily)",
+      "category": "competition",
+      "date": "2026-09-01",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "horse-show-09-02",
+      "name": "Horse Shows at Warner Coliseum (Daily)",
+      "category": "competition",
+      "date": "2026-09-02",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "horse-show-09-03",
+      "name": "Horse Shows at Warner Coliseum (Daily)",
+      "category": "competition",
+      "date": "2026-09-03",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "horse-show-09-04",
+      "name": "Horse Shows at Warner Coliseum (Daily)",
+      "category": "competition",
+      "date": "2026-09-04",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "horse-show-09-05",
+      "name": "Horse Shows at Warner Coliseum (Daily)",
+      "category": "competition",
+      "date": "2026-09-05",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "horse-show-09-06",
+      "name": "Horse Shows at Warner Coliseum (Daily)",
+      "category": "competition",
+      "date": "2026-09-06",
+      "start_time": "10:00",
+      "end_time": "21:00",
+      "location_building_id": "warner-coliseum",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "4h-swine-show",
+      "name": "4-H Swine Show (MN Junior Barrow Classic)",
+      "category": "competition",
+      "date": "2026-08-31",
+      "start_time": "08:00",
+      "end_time": "17:00",
+      "location_building_id": "christensen-pavilion",
+      "description": "4-H swine competitions at the Robert A. Christensen Pavilion (1227 Stevens St), Aug 31–Sep 3. West Ring: 4-H MN Junior Barrow Classic — Showmanship (Aug 31, 5 PM), Skill-a-thon (Sep 1, 8:30 AM), Prospect Barrows (Sep 1, 1:30 PM), Barrow Classic Show (Sep 2, 8 AM). East Ring: open class breeding swine (Sep 1) and barrow show (Sep 2). Times from 2025 — verify against 2026 premium book. Free to watch.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "livestock",
+        "swine",
+        "pigs",
+        "free",
+        "youth"
+      ],
+      "_notes": "Date approximate — 4-H swine typically judged on a Saturday during first weekend per 2025 pattern. Verify against 2026 official schedule."
+    },
+    {
+      "id": "4h-sheep-show",
+      "name": "4-H Sheep Show",
+      "category": "competition",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "17:00",
+      "location_building_id": "sheep-poultry-barn",
+      "description": "4-H sheep competitions at the Sheep Barn. Wool breeds (Hampshire, Suffolk, Rambouillet) show Aug 27–30; meat breeds show Aug 31–Sep 3. Notable events: Lamb Lead (Aug 27, 5 PM), Dress-a-Sheep Contest (Aug 30, 9 AM — kids dress a lamb; huge crowd pleaser), Supreme Champion selection (Aug 29, 7 PM and Sep 2, 3 PM). Free to walk through any time. Times from 2025 premium book — verify 2026 dates when released.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "livestock",
+        "sheep",
+        "lambs",
+        "free",
+        "youth"
+      ],
+      "_notes": "Date approximate — 4-H sheep typically judged Thursday per 2025 pattern."
+    },
+    {
+      "id": "4h-poultry-show",
+      "name": "4-H Poultry Show",
+      "category": "competition",
+      "date": "2026-08-28",
+      "start_time": "10:00",
+      "end_time": "15:00",
+      "location_building_id": "sheep-poultry-barn",
+      "description": "4-H youth show chickens, ducks, turkeys, geese, and pigeons in the Sheep & Poultry Barn. The 4-H Minnesota Meats poultry contest typically runs on a Friday morning. Dozens of breeds — from standard Leghorns to exotic Silkies and Cochins. Free to watch and walk through.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "livestock",
+        "poultry",
+        "chickens",
+        "free",
+        "youth"
+      ],
+      "_notes": "Date approximate — poultry typically judged Friday per 2025 pattern."
+    },
+    {
+      "id": "4h-rabbit-show",
+      "name": "4-H Rabbit & Cavy Show",
+      "category": "competition",
+      "date": "2026-08-27",
+      "start_time": "08:00",
+      "end_time": "17:00",
+      "location_building_id": "sheep-poultry-barn",
+      "description": "4-H youth show rabbits (and cavies/guinea pigs) in the Sheep & Poultry Barn. One of the most popular exhibits for kids — dozens of fluffy breeds from Holland Lops to Flemish Giants. Free to walk through. Rabbits are typically on the fairgrounds during the first days of the fair.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "livestock",
+        "rabbits",
+        "free",
+        "youth",
+        "kid_friendly"
+      ],
+      "_notes": "Date approximate — rabbits typically shown in first days of fair."
+    },
+    {
+      "id": "4h-dairy-goat-show",
+      "name": "4-H Dairy Goat Show",
+      "category": "competition",
+      "date": "2026-08-29",
+      "start_time": "09:00",
+      "end_time": "16:00",
+      "location_building_id": "christensen-pavilion",
+      "description": "4-H dairy goat and meat goat show in the Sheep & Poultry Barn. Alpine, Nubian, LaMancha, and other dairy breeds compete alongside meat goat breeds. One of the quieter, more personal livestock shows — great for kids who want to pet goats from up close (when handlers allow). Free.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "livestock",
+        "goats",
+        "free",
+        "youth",
+        "kid_friendly"
+      ],
+      "_notes": "Date approximate."
+    },
+    {
+      "id": "4h-llama-alpaca-show",
+      "name": "4-H Llama & Alpaca Show",
+      "category": "competition",
+      "date": "2026-09-02",
+      "start_time": "09:00",
+      "end_time": "17:00",
+      "location_building_id": "compeer-arena",
+      "description": "4-H llama & alpaca competitions at the Horse Barn and Compeer Arena (1871 Judson Ave), Sep 2–4. Events include halter, showmanship, obstacle course, and public relations judging. The 4-H Llama-Alpaca Costume Contest (the crowd favorite) is at Warner Coliseum on Sep 2 at 6 PM. Alpaca and llama showmanship typically runs Sep 3–4 mornings. Free.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "livestock",
+        "llama",
+        "alpaca",
+        "free",
+        "youth",
+        "kid_friendly"
+      ]
+    },
+    {
+      "id": "4h-share-the-fun",
+      "name": "4-H Share the Fun Showcase",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "18:30",
+      "end_time": "20:00",
+      "location_building_id": "4h-building",
+      "description": "4-H youth perform song, dance, skits, music, magic, puppetry, and gymnastics on the Erickson Stage (2nd floor, 4-H Building, 1412 Cosgrove St). Performances at 6:30 PM on encampment days (approximately 5 dates spread across the fair). Each county club presents during their assigned encampment. Free to watch — no registration needed for spectators. Check the 4-H Building schedule board.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "performance",
+        "music",
+        "dance",
+        "free",
+        "youth",
+        "family"
+      ],
+      "_notes": "Performances happen throughout the fair; this entry covers the full program. Check 4-H Building schedule for specific county times."
+    },
+    {
+      "id": "4h-building-exhibits",
+      "name": "4-H Building Youth Exhibits",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "location_building_id": "4h-building",
+      "description": "Over 1,800 judged youth exhibits across 31+ project categories fill the 4-H Building ground floor: aerospace, photography, clothing & textiles, STEM/engineering design, food & nutrition, visual arts, horticulture, conservation, and more. In 2025, 4,154 4-H youth participated and 2,900+ animals were shown. Browse ribbons and champion projects from youth across all 87 Minnesota counties. Free admission.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "youth",
+        "exhibit",
+        "arts",
+        "stem",
+        "food",
+        "clothing",
+        "free"
+      ],
+      "_notes": "Exhibits run the full 12 days of the fair, 9 AM - 9 PM (8 PM Labor Day)."
+    },
+    {
+      "id": "4h-dairy-showcase",
+      "name": "4-H Dairy Showcase",
+      "category": "competition",
+      "date": "2026-08-29",
+      "start_time": "09:00",
+      "end_time": "16:00",
+      "location_building_id": "cattle-barn",
+      "description": "The Minnesota 4-H Dairy Showcase recognizes youth who demonstrate excellence in dairy cattle production and management. In 2025, the program awarded $75,000 to 35 youth participants. Judging at Warner Coliseum; cattle on display in the Cattle Barn.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "livestock",
+        "dairy",
+        "cattle",
+        "scholarship",
+        "free",
+        "youth"
+      ]
+    },
+    {
+      "id": "kemps-little-farm-hands-daily",
+      "name": "Kemps Little Farm Hands (Daily)",
+      "category": "kids",
+      "date": "2026-08-27",
+      "start_time": "08:00",
+      "end_time": "19:00",
+      "location_building_id": "kemps-little-farm-hands",
+      "description": "Free hands-on farm experience for kids ages 3–10 at the corner of Wright Ave & Underwood St. Children harvest crops, collect eggs, perform farm chores, and use their 'earnings' to shop at a simulated farmers market. Lines form early on weekends. Completely free, no ticket needed. Open all 12 fair days, 8 AM–7 PM. Sponsored by Kemps, Cub Foods, and Cargill.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "kids",
+        "family",
+        "free",
+        "farm",
+        "interactive",
+        "kid_friendly"
+      ],
+      "_notes": "Hours: 8 AM–7 PM per Kemps/fair official sources (some sources say 9 AM-8 PM; 8-7 is more commonly cited). Runs all 12 fair days."
+    },
+    {
+      "id": "purple-ribbon-auction",
+      "name": "4-H Purple Ribbon Livestock Auction",
+      "category": "special_event",
+      "date": "2026-08-29",
+      "start_time": "18:00",
+      "end_time": "20:30",
+      "location_building_id": "compeer-arena",
+      "description": "The climactic event of 4-H livestock week — champion animals from the 4-H shows are auctioned to buyers who support Minnesota youth agriculture. ~115 top youth exhibitors participate. The 2025 auction raised a record $1,285,000 and set 8 new individual record prices. Scholarship ceremony: 4 PM same day (42 youth received $130,000 in 2025). Location: Compeer Arena (1871 Judson Ave). Free to watch. Date approximate — typically Saturday of 4-H encampment.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "livestock",
+        "auction",
+        "scholarship",
+        "free",
+        "youth"
+      ],
+      "_notes": "Date approximate — Purple Ribbon Auction typically happens at the end of 4-H livestock week (after Aug 27-30 cattle judging). Verify 2026 date."
+    },
+    {
+      "id": "equimania-horse-exhibit",
+      "name": "EquiMania! Interactive Horse Exhibit",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "location_building_id": "horse-barn",
+      "description": "EquiMania! is an interactive, educational exhibit at the Horse Barn that teaches visitors about horses — breeds, care, history, and the horse-human bond. Hands-on activities for all ages. The adjacent Aisle of Breeds lets you meet Clydesdarts, Arabians, Paint Horses, and Quarter Horses up close. Free, runs all 12 days.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "horses",
+        "exhibit",
+        "interactive",
+        "free",
+        "family",
+        "kid_friendly"
+      ]
+    },
+    {
+      "id": "state-arts-in",
+      "name": "State Arts-In (SAI) — 4-H Musical Theater",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "10:00",
+      "end_time": "20:00",
+      "location_building_id": "4h-building",
+      "description": "The Minnesota State Arts-In is a 22-day intensive theater experience for 4-H youth in grades 9+. Youth perform a full musical on the main stage at the 4-H Building (1412 Cosgrove St) throughout all 12 fair days. Tracks include performing, technical theater, band, and costuming. Family preview: Aug 20 at 12:30 PM (pre-fair). Public performances during the fair are free and open to all visitors. One of the fair's hidden gems.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "theater",
+        "music",
+        "performance",
+        "youth",
+        "free"
+      ],
+      "_notes": "Runs all 12 fair days with multiple performances. Exact schedule varies."
+    },
+    {
+      "id": "dress-a-sheep",
+      "name": "Dress-a-Sheep Contest",
+      "category": "competition",
+      "date": "2026-08-30",
+      "start_time": "09:00",
+      "end_time": "11:00",
+      "location_building_id": "sheep-poultry-barn",
+      "description": "Kids dress up a lamb in a costume — one of the most delightfully absurd and beloved events at the fair. Aug 30 at 9 AM at the Sheep Barn. Free to watch, enormous crowd pleaser for families. 4-H youth manage the lambs.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "sheep",
+        "livestock",
+        "kids",
+        "free",
+        "family",
+        "kid_friendly"
+      ],
+      "_notes": "Date confirmed from 2025 schedule — verify 2026. Aug 30 is Sunday, 4th day of fair."
+    },
+    {
+      "id": "lamb-lead",
+      "name": "4-H Lamb Lead",
+      "category": "competition",
+      "date": "2026-08-27",
+      "start_time": "17:00",
+      "end_time": "18:30",
+      "location_building_id": "sheep-poultry-barn",
+      "description": "The Lamb Lead is a showmanship class for the youngest 4-H sheep exhibitors — children as young as 7 walk their lambs in front of judges. Happens Aug 27 at 5 PM at the Sheep Barn. A genuinely heartwarming event and a great intro to livestock shows for families. Free to watch.",
+      "free_or_ticketed": "free",
+      "tags": [
+        "4h",
+        "sheep",
+        "livestock",
+        "youth",
+        "free",
+        "family",
+        "kid_friendly"
+      ],
+      "_notes": "Date/time confirmed from 2025 schedule."
+    },
+    {
+      "id": "concert-cece-winans",
+      "type": "concert",
+      "title": "CeCe Winans: More Than This World Tour",
+      "location_building_id": "grandstand",
+      "start": "2026-09-07T15:00:00",
+      "end": "2026-09-07T17:00:00",
+      "description": "18-time Grammy winner CeCe Winans closes the 2026 Grandstand series on Labor Day with her 'More Than This World' tour. Showtime 3:00 PM — note the earlier start time for Labor Day.",
+      "tickets_required": true,
+      "ticket_price_range": "$37–$59.25",
+      "is_new": false,
+      "keywords": [
+        "gospel",
+        "concert",
+        "grandstand",
+        "labor day",
+        "cece winans"
+      ]
     }
   ]
 }

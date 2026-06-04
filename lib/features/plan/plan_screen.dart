@@ -25,7 +25,9 @@ import '../map/map_focus.dart';
 class PlanScreen extends ConsumerWidget {
   const PlanScreen({super.key});
 
-  static const _fairAddress = '1265 Snelling Ave N, Falcon Heights, MN 55108';
+  // Official USPS mailing address per mnstatefair.org/about/contact-us.
+  // The fairgrounds straddle Falcon Heights/St. Paul — official mail uses St. Paul.
+  static const _fairAddress = '1265 Snelling Ave N, St. Paul, MN 55108';
   static const _fairLat = 44.9806;
   static const _fairLng = -93.1697;
 
@@ -62,7 +64,8 @@ class PlanScreen extends ConsumerWidget {
       number: 18,
       name: 'Gate 18',
       landmark: 'Larpenteur & Cleveland',
-      detail: 'Northwest corner near Machinery Hill — quieter morning entry.',
+      detail:
+          'Northwest corner — closest to the Machinery Hill lot (lot-machinery-hill). Quieter morning entry.',
       latitude: 44.9820,
       longitude: -93.1740,
     ),
@@ -225,11 +228,11 @@ class PlanScreen extends ConsumerWidget {
                 const SizedBox(height: 10),
                 const _TransportRow(
                   icon: Symbols.directions_car_rounded,
-                  iconColor: FairColors.brand,
+                  iconColor: FairColors.lakeBlue,
                   title: 'Drive & park',
                   pill: '\$20 / day',
                   body:
-                      '4 paid on-site lots (Snelling Main, Como South, Larpenteur N, Machinery Hill). Arrive before 9 AM on weekends — lots fill fast.',
+                      'Lots on all four sides: Snelling Ave (east), Cleveland Ave lots B/C/D (west), Como Ave (south), and Larpenteur Ave (north). Arrive before 9 AM on weekends. On packed days the Camel Lot (University of Minnesota campus, ~½ mile north) opens as overflow — shuttle or short walk to the gates.',
                 ),
                 const SizedBox(height: 8),
                 const _TransportRow(
@@ -294,6 +297,14 @@ class PlanScreen extends ConsumerWidget {
                 _SectionTitle(label: 'Things to know'),
                 const SizedBox(height: 10),
                 const _ThingsToKnowList(),
+                const SizedBox(height: 28),
+
+                // ─────────────────────────────────────────────────
+                // Strollers, wagons & families
+                // ─────────────────────────────────────────────────
+                _SectionTitle(label: 'Strollers, wagons & families'),
+                const SizedBox(height: 10),
+                const _StrollerCard(),
                 const SizedBox(height: 28),
 
                 // ─────────────────────────────────────────────────
@@ -435,10 +446,10 @@ class _SectionTitle extends StatelessWidget {
     final theme = Theme.of(context);
     return Text(
       label,
-      style: theme.textTheme.titleSmall?.copyWith(
-        color: theme.colorScheme.onSurfaceVariant,
-        letterSpacing: 0.4,
-        fontWeight: FontWeight.w600,
+      style: theme.textTheme.titleMedium?.copyWith(
+        color: FairColors.inkSoft,
+        letterSpacing: 0.2,
+        fontWeight: FontWeight.w700,
       ),
     );
   }
@@ -517,7 +528,7 @@ class _DateLocationCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        '1265 Snelling Ave N\nFalcon Heights, MN 55108',
+                        '1265 Snelling Ave N\nSt. Paul, MN 55108',
                         style: theme.textTheme.bodyMedium,
                       ),
                     ),
@@ -608,35 +619,40 @@ class _AdvanceBuyBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [FairColors.brand, FairColors.brandDark],
+          colors: [
+            FairColors.harvestAmberLight,
+            FairColors.harvestAmber,
+            FairColors.harvestAmberDark,
+          ],
+          stops: [0.0, 0.55, 1.0],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color: FairColors.brand.withValues(alpha: 0.25),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
+            color: FairColors.harvestAmber.withValues(alpha: 0.30),
+            blurRadius: 18,
+            offset: const Offset(0, 7),
           ),
         ],
       ),
       child: Row(
         children: [
           Container(
-            width: 40,
-            height: 40,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(10),
+              color: Colors.white.withValues(alpha: 0.22),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               Symbols.bolt_rounded,
               color: Colors.white,
-              size: 22,
+              size: 24,
             ),
           ),
           const SizedBox(width: 12),
@@ -644,17 +660,25 @@ class _AdvanceBuyBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Save \$3 — buy in advance',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: Colors.white,
+                RichText(
+                  text: TextSpan(
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: Colors.white,
+                    ),
+                    children: const [
+                      TextSpan(
+                        text: 'Save \$3 ',
+                        style: TextStyle(fontWeight: FontWeight.w900),
+                      ),
+                      TextSpan(text: '— buy in advance'),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 3),
                 Text(
                   '\$17 per person (ages 5+) through Aug 26',
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.9),
+                    color: Colors.white.withValues(alpha: 0.92),
                   ),
                 ),
               ],
@@ -726,7 +750,7 @@ class _PriceTable extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
-              'Gate prices for regular days. Discount days listed below.',
+              'Gate prices for regular days. Opening Day and discount days below.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -753,20 +777,26 @@ class _DiscountDayChips extends StatelessWidget {
     return Wrap(
       spacing: 8,
       runSpacing: 8,
+      // All discount days verified from mnstatefair.org/discounts
       children: const [
         _DiscountChip(
+          label: 'Opening Day',
+          subLabel: r'Adults $18, Kids/Seniors $15  ·  Aug 27',
+          color: FairColors.barnRed,
+        ),
+        _DiscountChip(
           label: 'Seniors',
-          subLabel: r'$15  ·  Aug 31, Sep 3',
+          subLabel: r'$15  ·  Aug 27, Aug 31, Sep 3',
           color: Color(0xFF1D4ED8),
         ),
         _DiscountChip(
           label: 'Kids',
-          subLabel: r'$15  ·  Sep 2, Sep 7',
+          subLabel: r'$15  ·  Aug 27, Sep 2, Sep 7',
           color: Color(0xFFDB2777),
         ),
         _DiscountChip(
           label: 'Military',
-          subLabel: r'$15  ·  Sep 1',
+          subLabel: r'$15  ·  Sep 1 (active, retired & veteran)',
           color: FairColors.success,
         ),
       ],
@@ -921,26 +951,48 @@ class _AccessibilityList extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    const items = <(IconData, String)>[
+    const items = <(IconData, Color, String, String?)>[
       (
         Symbols.local_parking_rounded,
-        'ADA parking at all on-site lots'
+        FairColors.lakeBlue,
+        'ADA parking at all on-site lots',
+        'Show your disability plate or placard at the entry booth.',
       ),
       (
         Symbols.accessible_forward_rounded,
-        'Wheelchair & mobility scooter rental available'
+        FairColors.pineGreen,
+        'Wheelchair & mobility scooter rental',
+        'Kiosks near Gate 5, Gate 12, and Gate 16. Power scooters ~\$50–\$65/day; wheelchairs ~\$20/day.',
+      ),
+      (
+        Symbols.elevator_rounded,
+        FairColors.cornYellowDark,
+        'Elevator & ramp access throughout',
+        'Multi-level buildings (Grandstand, Food Building) have elevators. Most paths are paved.',
       ),
       (
         Symbols.pets_rounded,
-        'Service animals welcome'
+        FairColors.dirtBrown,
+        'Service animals welcome',
+        'ADA-recognized service animals are permitted everywhere. Emotional-support animals are not.',
       ),
       (
         Symbols.psychology_rounded,
-        'Sensory-friendly resources available'
+        FairColors.midwayPink,
+        'Sensory-friendly resources',
+        'Noise-reduction ear protection and sensory kits available at Info Booths. Quiet rest spaces on the grounds.',
       ),
       (
         Symbols.sign_language_rounded,
-        'ASL interpreters available by request'
+        FairColors.brand,
+        'ASL interpreters by request',
+        'Available for select ticketed events. Request at least 48 hours in advance via mnstatefair.org.',
+      ),
+      (
+        Symbols.hearing_rounded,
+        FairColors.amber,
+        'Hearing loops at major venues',
+        'T-coil hearing loop systems installed at the Grandstand and Bandshell.',
       ),
     ];
     return Container(
@@ -953,21 +1005,144 @@ class _AccessibilityList extends StatelessWidget {
       child: Column(
         children: [
           for (var i = 0; i < items.length; i++) ...[
-            if (i > 0)
-              Divider(height: 1, color: scheme.outlineVariant),
+            if (i > 0) Divider(height: 1, color: scheme.outlineVariant),
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
+              padding: const EdgeInsets.symmetric(vertical: 12),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(items[i].$1,
-                      size: 18, color: FairColors.slate600),
-                  const SizedBox(width: 10),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: items[i].$2.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(items[i].$1, size: 18, color: items[i].$2),
+                  ),
+                  const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      items[i].$2,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: scheme.onSurface,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          items[i].$3,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        if (items[i].$4 != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            items[i].$4!,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                              height: 1.35,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// Stroller & family card
+// ───────────────────────────────────────────────────────────────────────────
+
+class _StrollerCard extends StatelessWidget {
+  const _StrollerCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    const items = <(IconData, String, String)>[
+      (
+        Symbols.child_friendly_rounded,
+        'Strollers & wagons welcome everywhere',
+        'No formal check or valet — bring yours through any gate.',
+      ),
+      (
+        Symbols.straighten_rounded,
+        'Umbrella strollers best indoors',
+        'Larger strollers work fine on paths; some building doorways are tight.',
+      ),
+      (
+        Symbols.route_rounded,
+        'Flattest route: Gate 16 → Dan Patch Ave',
+        'Paved, wide, and stroller-friendly. Avoid Machinery Hill for rough terrain.',
+      ),
+      (
+        Symbols.wc_rounded,
+        'Family restrooms have stroller space',
+        'All family restrooms include space to maneuver. Nursing Mothers\' Pavilion has stroller parking outside.',
+      ),
+      (
+        Symbols.place_rounded,
+        'Changing tables in all family restrooms',
+        'Look for the family restroom symbol (👨‍👩‍👧) on the fair map — all have changing surfaces.',
+      ),
+      (
+        Symbols.local_hospital_rounded,
+        'First aid welcomes stroller families',
+        'Both first aid stations (East and West) are accessible and staffed for minor kid situations.',
+      ),
+    ];
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: scheme.outlineVariant),
+      ),
+      child: Column(
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) Divider(height: 1, color: scheme.outlineVariant),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: FairColors.midwayPink.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(items[i].$1,
+                        size: 18, color: FairColors.midwayPink),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          items[i].$2,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          items[i].$3,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

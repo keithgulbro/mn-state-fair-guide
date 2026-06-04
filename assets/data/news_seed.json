@@ -1,10 +1,28 @@
 {
   "_meta": {
     "purpose": "Curated, always-available news items shown on the news feed. Merged with live RSS at runtime; these are the bedrock so the screen never looks empty.",
-    "last_updated": "2026-05-20",
+    "last_updated": "2026-06-03",
     "next_update_after": "Each new public Fair announcement — add a new item rather than editing existing ones so reading-progress can be tracked."
   },
   "items": [
+    {
+      "id": "seed::4h-building-renovation-2026",
+      "title": "4-H Building $35M renovation campaign launches",
+      "summary": "The Minnesota State Fair has kicked off a $35M capital campaign to renovate the historic 4-H Building after the 2026 fair closes. A $10M anchor gift from the Cargill family has already been secured, covering nearly a third of the goal.",
+      "source": "Minnesota State Fair",
+      "published_at": "2026-06-02T09:00:00-05:00",
+      "url": "https://www.mnstatefair.org/updates/",
+      "tag": "official"
+    },
+    {
+      "id": "seed::2026-fair-preview-mpr",
+      "title": "The Great Minnesota Get-Together is almost here",
+      "summary": "With the 2026 State Fair just under 90 days away, organizers say attendance is tracking strong and the new-foods list is the longest in a decade. Gates open Aug. 27 at the Falcon Heights fairgrounds.",
+      "source": "MPR News",
+      "published_at": "2026-06-01T07:00:00-05:00",
+      "url": "https://www.mprnews.org/topic/minnesota-state-fair",
+      "tag": "news"
+    },
     {
       "id": "seed::2026-grandstand-lineup",
       "title": "2026 Grandstand lineup announced",
@@ -17,7 +35,7 @@
     {
       "id": "seed::admission-pricing-2026",
       "title": "2026 advance admission tickets on sale",
-      "summary": "Adult advance tickets are $17 (vs. $20 at the gate). Kid and senior tickets discounted through Aug. 26.",
+      "summary": "Adult advance tickets are $17 (vs. $20 at the gate). Kid and senior tickets discounted through Aug. 26. Buy early — advance pricing ends the day before opening day.",
       "source": "Minnesota State Fair",
       "published_at": "2026-05-01T08:00:00-05:00",
       "url": "https://www.mnstatefair.org/tickets/admission-tickets",
@@ -26,7 +44,7 @@
     {
       "id": "seed::dates-2026",
       "title": "The Fair returns Aug. 27 – Sept. 7, 2026",
-      "summary": "Twelve days of food, livestock, music, and rides — wrapping on Labor Day. Mark your calendar.",
+      "summary": "Twelve days of food, livestock, music, and rides at the Falcon Heights fairgrounds — wrapping on Labor Day, Sept. 7. The fair runs daily from 6 a.m. to midnight. Mark your calendar.",
       "source": "Minnesota State Fair",
       "published_at": "2025-10-01T09:00:00-05:00",
       "url": "https://www.mnstatefair.org/",

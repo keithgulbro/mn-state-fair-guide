@@ -48,7 +48,7 @@ class Persona {
   static const Persona explorer = Persona(
     id: 'explorer',
     label: 'First-time fairgoer',
-    tagline: 'Show me the must-dos.',
+    tagline: 'Just tell me where to start and what to try.',
     icon: Symbols.travel_explore_rounded,
     color: FairColors.barnRed,
     searchHints: [
@@ -69,7 +69,7 @@ class Persona {
   static const Persona foodie = Persona(
     id: 'foodie',
     label: 'Foodie',
-    tagline: 'I came for the new foods.',
+    tagline: 'I came for the food. All 1,600+ options of it.',
     icon: Symbols.restaurant_rounded,
     color: FairColors.barnRed,
     searchHints: [
@@ -87,7 +87,7 @@ class Persona {
   static const Persona family = Persona(
     id: 'family',
     label: 'Family with kids',
-    tagline: 'Things to do with little ones.',
+    tagline: 'Strollers, nursing rooms, Kidway, and patience.',
     icon: Symbols.family_restroom_rounded,
     color: FairColors.midwayPink,
     searchHints: [
@@ -105,7 +105,7 @@ class Persona {
   static const Persona teen = Persona(
     id: 'teen',
     label: 'Teen',
-    tagline: 'Midway, new food, repeat.',
+    tagline: 'New food, Midway, and things to post about.',
     icon: Symbols.skateboarding_rounded,
     color: FairColors.cornYellowDark,
     searchHints: [
@@ -122,7 +122,7 @@ class Persona {
   static const Persona livestock = Persona(
     id: 'livestock',
     label: 'Livestock + 4-H',
-    tagline: 'Animals, ribbons, and barns.',
+    tagline: 'Barns, ribbons, and the Purple Ribbon Auction.',
     icon: Symbols.pets_rounded,
     color: FairColors.dirtBrown,
     searchHints: [
@@ -144,7 +144,7 @@ class Persona {
   static const Persona music = Persona(
     id: 'music',
     label: 'Music lover',
-    tagline: 'Show me tonight\'s show.',
+    tagline: 'Grandstand or bust. Show me tonight\'s lineup.',
     icon: Symbols.music_note_rounded,
     color: FairColors.lakeBlueDark,
     searchHints: [
@@ -161,7 +161,7 @@ class Persona {
   static const Persona accessibility = Persona(
     id: 'accessibility',
     label: 'Accessibility-first',
-    tagline: 'Show me what\'s easy to get to.',
+    tagline: 'Scooters, ADA parking, and routes that work for me.',
     icon: Symbols.accessible_rounded,
     color: FairColors.pineGreen,
     searchHints: [
@@ -182,6 +182,42 @@ class Persona {
     skipsByDefault: ['midway'],
   );
 
+  static const Persona driver = Persona(
+    id: 'driver',
+    label: 'Driving here',
+    tagline: 'Which lot, which gate, how early do I need to leave?',
+    icon: Symbols.directions_car_rounded,
+    color: FairColors.dirtBrown,
+    searchHints: [
+      'Parking lots',
+      'Gate 1',
+      'Gate 9',
+      'Paid parking',
+      'Handicap parking',
+      'Best time to arrive',
+    ],
+    featuredCategories: ['parking', 'gate', 'info'],
+    skipsByDefault: ['transit'],
+  );
+
+  static const Persona transitRider = Persona(
+    id: 'transitRider',
+    label: 'Taking transit',
+    tagline: 'Free Park & Ride, Gate 16, first bus 8 AM.',
+    icon: Symbols.directions_bus_rounded,
+    color: FairColors.lakeBlue,
+    searchHints: [
+      'Park & Ride',
+      'Gate 16',
+      'Metro Transit',
+      'Bus schedule',
+      'Light rail',
+      'Shuttle',
+    ],
+    featuredCategories: ['transit', 'gate', 'info'],
+    skipsByDefault: ['parking'],
+  );
+
   static const List<Persona> all = [
     explorer,
     foodie,
@@ -190,6 +226,8 @@ class Persona {
     livestock,
     music,
     accessibility,
+    driver,
+    transitRider,
   ];
 
   static Persona byId(String id) =>
