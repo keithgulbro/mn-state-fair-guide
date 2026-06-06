@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
@@ -10,14 +9,12 @@ import '../../core/theme/fair_colors.dart';
 import '../../core/widgets/category_chip.dart';
 import '../../core/widgets/fair_button.dart';
 import '../../core/widgets/fair_card.dart';
-import '../../core/widgets/fair_photo.dart';
 import '../../core/widgets/section_header.dart';
 import '../../data/models/building.dart';
 import '../../data/models/event.dart';
 import '../../data/models/new_food.dart';
 import '../../data/models/vendor.dart';
 import '../../data/repositories/fair_repository.dart';
-import '../map/map_focus.dart';
 import '../search/search_index.dart';
 import 'favorites.dart';
 
@@ -129,24 +126,14 @@ class _BuildingBody {
     final theme = Theme.of(context);
     final data = ref.watch(fairDataProvider).valueOrNull;
     final nearby = data == null ? <Vendor>[] : _nearbyVendors(data, building);
-    final photo = FairPhotos.byBuildingId[building.id];
 
     return [
-      // ── Photo header ──────────────────────────────────────────────────
-      if (photo != null) ...[
-        _PhotoHeader(photo: photo),
-        const SizedBox(height: 20),
-      ],
-
-      // ── Title + tags ──────────────────────────────────────────────────
       Text(building.name, style: theme.textTheme.displaySmall),
       const SizedBox(height: 10),
       Wrap(
         spacing: 8,
         runSpacing: 6,
         children: [
-          // Category chip color comes from the building's own category,
-          // not from a fixed brand color.
           CategoryChip(
             label: _humanCategory(building.category),
             category: building.category,
@@ -156,12 +143,6 @@ class _BuildingBody {
               label: 'Accessible',
               icon: Symbols.accessible_rounded,
               color: FairColors.success,
-            )
-          else if (building.wheelchairAccessible == false)
-            const CategoryChip(
-              label: 'Limited access',
-              icon: Symbols.accessible_forward_rounded,
-              color: FairColors.warning,
             ),
           if (building.nursingRoom)
             const CategoryChip(
@@ -171,48 +152,33 @@ class _BuildingBody {
             ),
         ],
       ),
-
-      // ── Description ───────────────────────────────────────────────────
-      if (building.description.isNotEmpty) ...[
-        const SizedBox(height: 16),
+      const SizedBox(height: 16),
+      if (building.description.isNotEmpty)
         Text(building.description, style: theme.textTheme.bodyLarge),
-      ],
-
-      // ── Amenities ─────────────────────────────────────────────────────
-      if (building.amenities.isNotEmpty) ...[
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          children: [
-            for (final a in building.amenities)
-              CategoryChip(
-                label: _humanAmenity(a),
-                icon: _amenityIcon(a),
-                color: FairColors.lakeBlue,
-              ),
-          ],
-        ),
-      ],
-
-      // ── Mini-map ──────────────────────────────────────────────────────
-      const SizedBox(height: 20),
-      _DetailMiniMap(
-        location: building.location,
-        label: building.name,
-        onShowOnMap: () {
-          ref.read(mapFocusProvider.notifier).focusBuilding(building);
-          GoRouter.of(context).go('/map');
-        },
-        onDirections: () => _openDirections(building.location, building.name),
+      const SizedBox(height: 16),
+      Row(
+        children: [
+          Expanded(
+            child: FairButton.primary(
+              label: 'Show on map',
+              icon: Symbols.map_rounded,
+              onPressed: () => GoRouter.of(context).go('/map'),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: FairButton.secondary(
+              label: 'Get directions',
+              icon: Symbols.directions_rounded,
+              onPressed: () => _openDirections(building.location, building.name),
+            ),
+          ),
+        ],
       ),
-
-      // ── Nearby vendors ────────────────────────────────────────────────
       if (nearby.isNotEmpty) ...[
-        const SizedBox(height: 28),
+        const SizedBox(height: 24),
         const SectionHeader(
-          title: 'Vendors nearby',
-          subtitle: 'Stands closest to this building',
+          title: 'Nearby vendors',
           padding: EdgeInsets.fromLTRB(0, 0, 0, 8),
         ),
         for (final v in nearby)
@@ -226,6 +192,12 @@ class _BuildingBody {
             ),
           ),
       ],
+
+      // ── Suggest an update ─────────────────────────────────────────────
+      const SizedBox(height: 24),
+      const Divider(),
+      const SizedBox(height: 16),
+      _SuggestBuildingUpdateButton(building: building),
     ];
   }
 
@@ -249,23 +221,12 @@ class _VendorBody {
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final data = ref.watch(fairDataProvider).valueOrNull;
     final nearest = data != null && vendor.nearestBuildingId != null
         ? data.buildingById[vendor.nearestBuildingId!]
         : null;
-    // Photo: check by vendor ID first, then fuzzy name lookup.
-    final photo = FairPhotos.byVendorId[vendor.id] ??
-        FairPhotos.lookupVendorPhotoByName(vendor.name);
 
     return [
-      // ── Photo header ──────────────────────────────────────────────────
-      if (photo != null) ...[
-        _PhotoHeader(photo: photo),
-        const SizedBox(height: 20),
-      ],
-
-      // ── Title + tags ──────────────────────────────────────────────────
       Text(vendor.name, style: theme.textTheme.displaySmall),
       const SizedBox(height: 10),
       Wrap(
@@ -276,11 +237,6 @@ class _VendorBody {
             label: _vendorCategoryLabel(vendor),
             category: _vendorCategoryKey(vendor),
           ),
-          if (vendor.subcategory.isNotEmpty)
-            CategoryChip(
-              label: _humanSubcategory(vendor.subcategory),
-              category: vendor.category,
-            ),
           if (vendor.isNew)
             const CategoryChip(
               label: 'New this year',
@@ -292,252 +248,203 @@ class _VendorBody {
               label: 'Cash only',
               icon: Symbols.payments_rounded,
               color: FairColors.warning,
-            )
-          else
-            const CategoryChip(
-              label: 'Cards accepted',
-              icon: Symbols.credit_card_rounded,
-              color: FairColors.success,
             ),
         ],
       ),
-
-      // ── Signature item ────────────────────────────────────────────────
-      // Uses harvestAmber (brand) — warm, celebratory, not the food-red.
-      if (vendor.signatureItem != null && vendor.signatureItem!.isNotEmpty) ...[
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-          decoration: BoxDecoration(
-            color: FairColors.harvestAmber.withValues(alpha: 0.07),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-                color: FairColors.harvestAmber.withValues(alpha: 0.3)),
-          ),
-          child: Row(
-            children: [
-              const Icon(Symbols.local_fire_department_rounded,
-                  color: FairColors.harvestAmber, size: 22),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'SIGNATURE ITEM',
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: FairColors.harvestAmberDark,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.8,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      vendor.signatureItem!,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+      const SizedBox(height: 16),
+      if (vendor.signatureItem != null && vendor.signatureItem!.isNotEmpty)
+        FairCard.flat(
+          leadingIcon: Symbols.local_fire_department_rounded,
+          leadingIconColor: FairColors.barnRed,
+          title: 'Signature: ${vendor.signatureItem}',
+          subtitle: 'Order this if it\'s your first time.',
         ),
-      ],
-
-      // ── Location info ─────────────────────────────────────────────────
-      if (vendor.locationDescription.isNotEmpty ||
-          nearest != null) ...[
-        const SizedBox(height: 16),
-        if (vendor.locationDescription.isNotEmpty)
-          _InfoRow(
-            icon: Symbols.location_on_rounded,
-            label: vendor.locationDescription,
-          ),
-        if (nearest != null)
-          _InfoRow(
-            icon: Symbols.apartment_rounded,
-            label: 'Near ${nearest.name}',
-          ),
-      ],
-
-      // ── Website ───────────────────────────────────────────────────────
-      if (vendor.website != null && vendor.website!.isNotEmpty) ...[
-        const SizedBox(height: 8),
-        _InfoRow(
-          icon: Symbols.open_in_new_rounded,
-          label: vendor.website!,
-          onTap: () => _openUrl(vendor.website!),
-        ),
-      ],
-
-      // ── Mini-map ──────────────────────────────────────────────────────
-      const SizedBox(height: 20),
-      _DetailMiniMap(
-        location: vendor.location,
-        label: vendor.name,
-        onShowOnMap: () {
-          ref.read(mapFocusProvider.notifier).focusVendor(vendor);
-          GoRouter.of(context).go('/map');
-        },
-        onDirections: () => _openDirections(vendor.location, vendor.name),
-      ),
-
-      // ── Menu guide ────────────────────────────────────────────────────
-      if (vendor.menu.isNotEmpty) ...[
-        const SizedBox(height: 28),
+      if (vendor.locationDescription.isNotEmpty) ...[
+        const SizedBox(height: 12),
         Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            const Icon(Symbols.location_on_rounded,
+                color: FairColors.lakeBlue, size: 20),
+            const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                'On the menu (guide only)',
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+              child: Text(vendor.locationDescription,
+                  style: theme.textTheme.bodyMedium),
             ),
           ],
         ),
+      ],
+      if (nearest != null) ...[
         const SizedBox(height: 8),
-        // Disclaimer — scraped data may not be current year. Wrapped in a
-        // light amber/butter card so it catches the eye without alarming.
-        Container(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-          decoration: BoxDecoration(
-            color: FairColors.butter,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-                color: FairColors.harvestAmber.withValues(alpha: 0.25)),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Symbols.info_rounded,
-                  size: 16, color: FairColors.harvestAmberDark),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'Menu is a general guide. Items and prices vary — confirm at the stand.',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: FairColors.harvestAmberDark,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-              ),
-            ],
-          ),
+        Row(
+          children: [
+            const Icon(Symbols.apartment_rounded,
+                color: FairColors.lakeBlue, size: 20),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text('Near ${nearest.name}',
+                  style: theme.textTheme.bodyMedium),
+            ),
+          ],
         ),
-        const SizedBox(height: 12),
+      ],
+      const SizedBox(height: 16),
+      Row(
+        children: [
+          Expanded(
+            child: FairButton.primary(
+              label: 'Show on map',
+              icon: Symbols.map_rounded,
+              onPressed: () => GoRouter.of(context).go('/map'),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: FairButton.secondary(
+              label: 'Get directions',
+              icon: Symbols.directions_rounded,
+              onPressed: () => _openDirections(vendor.location, vendor.name),
+            ),
+          ),
+        ],
+      ),
+      if (vendor.menu.isNotEmpty) ...[
+        const SizedBox(height: 24),
+        const SectionHeader(
+          title: 'On the menu',
+          padding: EdgeInsets.fromLTRB(0, 0, 0, 8),
+        ),
         for (final m in vendor.menu)
           Padding(
-            padding: const EdgeInsets.only(bottom: 1),
-            // Pass showPrice: false — prices from scraped data are not
-            // verified for the current year and could be wrong.
-            child: _MenuRow(item: m, theme: theme, scheme: scheme,
-                showPrice: false),
+            padding: const EdgeInsets.only(bottom: 8),
+            child: FairCard.flat(
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(m.name, style: theme.textTheme.titleSmall),
+                        if (m.description != null &&
+                            m.description!.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(m.description!,
+                              style: theme.textTheme.bodySmall),
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (m.formattedPrice.isNotEmpty)
+                    Text(m.formattedPrice,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: FairColors.barnRed,
+                          fontWeight: FontWeight.w700,
+                        )),
+                ],
+              ),
+            ),
           ),
       ],
+
+      // ── Suggest an update ─────────────────────────────────────────────
+      const SizedBox(height: 24),
+      const Divider(),
+      const SizedBox(height: 16),
+      _SuggestUpdateButton(vendor: vendor),
     ];
   }
 }
 
-class _MenuRow extends StatelessWidget {
-  const _MenuRow({
-    required this.item,
-    required this.theme,
-    required this.scheme,
-    this.showPrice = false,
-  });
-  final MenuItem item;
-  final ThemeData theme;
-  final ColorScheme scheme;
-  // Prices from scraped data may not reflect current year — hide by default
-  // unless we have a verified source.
-  final bool showPrice;
+// ---------------------------------------------------------------------------
+// Suggest an update button (vendor + building)
+// ---------------------------------------------------------------------------
+
+class _SuggestUpdateButton extends StatelessWidget {
+  const _SuggestUpdateButton({required this.vendor});
+  final Vendor vendor;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        item.name,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    if (item.isNew) ...[
-                      const SizedBox(width: 6),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: FairColors.cornYellowDark
-                              .withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          'NEW',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: FairColors.cornYellowDark,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 9,
-                          ),
-                        ),
-                      ),
-                    ],
-                    if (item.isSignature) ...[
-                      const SizedBox(width: 6),
-                      Icon(
-                        Symbols.star_rounded,
-                        size: 14,
-                        color: FairColors.barnRed,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              // Only show price if explicitly opted in AND data is current.
-              if (showPrice && item.formattedPrice.isNotEmpty) ...[
-                const SizedBox(width: 12),
-                Text(
-                  item.formattedPrice,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: FairColors.barnRed,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ],
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Is something wrong?',
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
           ),
-          if (item.description != null && item.description!.isNotEmpty) ...[
-            const SizedBox(height: 2),
-            Text(
-              item.description!,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: scheme.onSurfaceVariant,
-              ),
-            ),
-          ],
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: Divider(height: 1),
+        ),
+        const SizedBox(height: 6),
+        OutlinedButton.icon(
+          onPressed: () => _openEmail(context),
+          icon: const Icon(Icons.edit_outlined, size: 16),
+          label: const Text('Suggest an update'),
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            textStyle: theme.textTheme.labelMedium,
           ),
-        ],
-      ),
+        ),
+      ],
     );
+  }
+
+  void _openEmail(BuildContext context) {
+    final subject = Uri.encodeComponent('Vendor update: ${vendor.name}');
+    final body = Uri.encodeComponent(
+      'Hi,\n\nI found an issue with the ${vendor.name} listing in the MN State Fair app.\n\n'
+      'Vendor ID: ${vendor.id}\n'
+      'What needs updating:\n\n'
+      '[Describe the correction here]\n\n'
+      'Thank you!',
+    );
+    final uri = Uri.parse('mailto:updates@mnstatefair.guide?subject=$subject&body=$body');
+    launchUrl(uri);
+  }
+}
+
+class _SuggestBuildingUpdateButton extends StatelessWidget {
+  const _SuggestBuildingUpdateButton({required this.building});
+  final Building building;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Is something wrong?',
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 6),
+        OutlinedButton.icon(
+          onPressed: () => _openEmail(context),
+          icon: const Icon(Icons.edit_outlined, size: 16),
+          label: const Text('Suggest an update'),
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            textStyle: theme.textTheme.labelMedium,
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _openEmail(BuildContext context) {
+    final subject = Uri.encodeComponent('Building update: ${building.name}');
+    final body = Uri.encodeComponent(
+      'Hi,\n\nI found an issue with the ${building.name} listing in the MN State Fair app.\n\n'
+      'Building ID: ${building.id}\n'
+      'What needs updating:\n\n'
+      '[Describe the correction here]\n\n'
+      'Thank you!',
+    );
+    final uri = Uri.parse('mailto:updates@mnstatefair.guide?subject=$subject&body=$body');
+    launchUrl(uri);
   }
 }
 
@@ -620,22 +527,6 @@ class _EventBody {
         const SizedBox(height: 16),
         Text(event.description, style: theme.textTheme.bodyLarge),
       ],
-
-      // Mini-map only when we have a venue location.
-      if (building != null) ...[
-        const SizedBox(height: 20),
-        _DetailMiniMap(
-          location: building.location,
-          label: building.name,
-          onShowOnMap: () {
-            ref.read(mapFocusProvider.notifier).focusBuilding(building);
-            GoRouter.of(context).go('/map');
-          },
-          onDirections: () =>
-              _openDirections(building.location, building.name),
-        ),
-      ],
-
       const SizedBox(height: 20),
       Consumer(builder: (context, ref, _) {
         final fav = ref.watch(favoritesProvider).contains(id);
@@ -748,10 +639,7 @@ class _NewFoodBody {
         FairButton.primary(
           label: 'Find the vendor',
           icon: Symbols.map_rounded,
-          onPressed: () {
-            ref.read(mapFocusProvider.notifier).focusVendor(vendor);
-            GoRouter.of(context).go('/map');
-          },
+          onPressed: () => GoRouter.of(context).go('/map'),
         ),
       ] else
         FairCard.flat(
@@ -823,315 +711,9 @@ class _MenuItemBody {
       FairButton.primary(
         label: 'Show on map',
         icon: Symbols.map_rounded,
-        onPressed: () {
-          if (vendor != null) {
-            ref.read(mapFocusProvider.notifier).focusVendor(vendor);
-          }
-          GoRouter.of(context).go('/map');
-        },
+        onPressed: () => GoRouter.of(context).go('/map'),
       ),
     ];
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Mini-map widget
-// ---------------------------------------------------------------------------
-
-/// A compact, non-interactive map tile that previews the location.
-/// Tapping the map surface navigates to the full-screen map.
-/// The two buttons below are the primary CTAs.
-class _DetailMiniMap extends StatelessWidget {
-  const _DetailMiniMap({
-    required this.location,
-    required this.label,
-    required this.onShowOnMap,
-    required this.onDirections,
-  });
-
-  final LatLng location;
-  final String label;
-  final VoidCallback onShowOnMap;
-  final VoidCallback onDirections;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // Map tile.
-        ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-          child: SizedBox(
-            height: 180,
-            child: Stack(
-              children: [
-                FlutterMap(
-                  options: MapOptions(
-                    initialCenter: location,
-                    initialZoom: 17.5,
-                    // No gestures — this is a preview, not an interactive map.
-                    interactionOptions: const InteractionOptions(
-                      flags: InteractiveFlag.none,
-                    ),
-                    backgroundColor: scheme.surfaceContainer,
-                  ),
-                  children: [
-                    TileLayer(
-                      urlTemplate:
-                          'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      userAgentPackageName: 'com.mnstatefair.app',
-                      maxNativeZoom: 19,
-                      retinaMode: true,
-                    ),
-                    MarkerLayer(
-                      markers: [
-                        Marker(
-                          point: location,
-                          width: 36,
-                          height: 36,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              // barnRed pin — high contrast, stands out on map.
-                              color: FairColors.barnRed,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                  color: Colors.white, width: 2.5),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Color(0x44000000),
-                                  blurRadius: 8,
-                                  offset: Offset(0, 3),
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Symbols.location_on_rounded,
-                              color: Colors.white,
-                              size: 18,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                // Invisible tap overlay — tapping the map goes to full map.
-                Positioned.fill(
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: onShowOnMap,
-                      child: Align(
-                        alignment: Alignment.bottomRight,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 6),
-                            decoration: BoxDecoration(
-                              // Warm dark tint — more Minnesota harvest than
-                              // a cold black overlay.
-                              color: FairColors.harvestAmberDark
-                                  .withValues(alpha: 0.82),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Symbols.open_in_full_rounded,
-                                    color: Colors.white, size: 13),
-                                SizedBox(width: 5),
-                                Text(
-                                  'Open map',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                // OSM attribution (required).
-                Positioned(
-                  left: 4,
-                  bottom: 4,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 5, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.75),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: const Text(
-                      '© OpenStreetMap',
-                      style: TextStyle(fontSize: 9, color: Color(0xFF444444)),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-
-        // Action buttons strip.
-        Container(
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainer,
-            borderRadius:
-                const BorderRadius.vertical(bottom: Radius.circular(16)),
-            border: Border.all(color: scheme.outlineVariant),
-          ),
-          child: IntrinsicHeight(
-            child: Row(
-              children: [
-                Expanded(
-                  child: _MapActionButton(
-                    icon: Symbols.map_rounded,
-                    label: 'Show on map',
-                    color: FairColors.barnRed,
-                    onTap: onShowOnMap,
-                  ),
-                ),
-                VerticalDivider(
-                    width: 1, color: scheme.outlineVariant),
-                Expanded(
-                  child: _MapActionButton(
-                    icon: Symbols.directions_rounded,
-                    label: 'Get directions',
-                    color: FairColors.lakeBlue,
-                    onTap: onDirections,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _MapActionButton extends StatelessWidget {
-  const _MapActionButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.color,
-  });
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final c = color ?? FairColors.barnRed;
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 20, color: c),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: c,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Photo header widget
-// ---------------------------------------------------------------------------
-
-class _PhotoHeader extends StatelessWidget {
-  const _PhotoHeader({required this.photo});
-  final FairPhoto photo;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: Stack(
-        children: [
-          SizedBox(
-            height: 200,
-            width: double.infinity,
-            child: FairNetworkImage(photo: photo, fit: BoxFit.cover),
-          ),
-          Positioned(
-            right: 8,
-            bottom: 8,
-            child: PhotoAttributionChip(photo: photo),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Shared info row (used in vendor + building bodies)
-// ---------------------------------------------------------------------------
-
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({
-    required this.icon,
-    required this.label,
-    this.onTap,
-  });
-  final IconData icon;
-  final String label;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final widget = Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 18, color: FairColors.lakeBlue),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              label,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: onTap != null
-                    ? FairColors.lakeBlue
-                    : theme.colorScheme.onSurface,
-                decoration:
-                    onTap != null ? TextDecoration.underline : null,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-    if (onTap != null) {
-      return GestureDetector(onTap: onTap, child: widget);
-    }
-    return widget;
   }
 }
 
@@ -1292,63 +874,4 @@ String _humanTag(String tag) {
       .split(' ')
       .map((w) => w.isEmpty ? w : (w[0].toUpperCase() + w.substring(1)))
       .join(' ');
-}
-
-String _humanSubcategory(String sub) {
-  final s = sub.replaceAll('-', ' ').replaceAll('_', ' ');
-  if (s.isEmpty) return '';
-  return s[0].toUpperCase() + s.substring(1);
-}
-
-String _humanAmenity(String a) {
-  switch (a.toLowerCase()) {
-    case 'restroom':
-    case 'restrooms':
-      return 'Restrooms';
-    case 'accessible_restroom':
-    case 'accessible restroom':
-      return 'Accessible restroom';
-    case 'nursing_room':
-    case 'nursing room':
-      return 'Nursing room';
-    case 'first_aid':
-    case 'first aid':
-      return 'First aid';
-    case 'atm':
-      return 'ATM';
-    case 'water':
-    case 'water_fountain':
-      return 'Water refill';
-    case 'seating':
-      return 'Seating';
-    case 'wifi':
-      return 'Wi-Fi';
-    default:
-      return _humanSubcategory(a);
-  }
-}
-
-IconData _amenityIcon(String a) {
-  switch (a.toLowerCase()) {
-    case 'restroom':
-    case 'restrooms':
-      return Symbols.wc_rounded;
-    case 'accessible_restroom':
-      return Symbols.accessible_rounded;
-    case 'nursing_room':
-      return Symbols.child_care_rounded;
-    case 'first_aid':
-      return Symbols.medical_services_rounded;
-    case 'atm':
-      return Symbols.local_atm_rounded;
-    case 'water':
-    case 'water_fountain':
-      return Symbols.water_drop_rounded;
-    case 'seating':
-      return Symbols.chair_rounded;
-    case 'wifi':
-      return Symbols.wifi_rounded;
-    default:
-      return Symbols.check_circle_rounded;
-  }
 }

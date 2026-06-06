@@ -1,15 +1,58 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/building.dart';
 import '../models/event.dart';
 import '../models/fair_info.dart';
-import '../models/livestock_exhibit.dart';
 import '../models/new_food.dart';
 import '../models/vendor.dart';
+
+// ---------------------------------------------------------------------------
+// Top-level decode helpers for compute() — must be free functions (not
+// closures) so Flutter can send them to a background isolate.
+// ---------------------------------------------------------------------------
+
+/// Decodes a JSON string that holds a list of [Building] objects.
+List<Building> _decodeBuildings(String src) {
+  final raw = json.decode(src);
+  final list = raw is List
+      ? raw
+      : (raw is Map ? (raw['buildings'] as List? ?? const []) : const []);
+  final out = <Building>[];
+  for (final item in list) {
+    if (item is Map<String, dynamic>) {
+      try {
+        out.add(Building.fromJson(item));
+      } catch (_) {
+        // Skip malformed entries.
+      }
+    }
+  }
+  return out;
+}
+
+/// Decodes a JSON string that holds a list of [Vendor] objects.
+List<Vendor> _decodeVendors(String src) {
+  final raw = json.decode(src);
+  final list = raw is List
+      ? raw
+      : (raw is Map ? (raw['vendors'] as List? ?? const []) : const []);
+  final out = <Vendor>[];
+  for (final item in list) {
+    if (item is Map<String, dynamic>) {
+      try {
+        out.add(Vendor.fromJson(item));
+      } catch (_) {
+        // Skip malformed entries.
+      }
+    }
+  }
+  return out;
+}
 
 /// Loads the bundled fair data from `assets/data/*.json`.
 ///
@@ -34,43 +77,60 @@ class FairRepository {
   }
 
   Future<FairData> _hydrate() async {
-    final info = await _loadInfo();
-    final buildings = await _loadList(
-      'assets/data/buildings.json',
-      'buildings',
-      Building.fromJson,
-    );
-    final vendors = await _loadList(
-      'assets/data/vendors.json',
-      'vendors',
-      Vendor.fromJson,
-    );
-    final events = await _loadList(
-      'assets/data/events.json',
-      'events',
-      FairEvent.fromJson,
-    );
-    final newFoods = await _loadList(
-      'assets/data/new_foods_2026.json',
-      'new_foods',
-      NewFood.fromJson,
-      fallbackPath: 'assets/data/new_foods_2025.json',
-    );
-    final livestockExhibits = await _loadList(
-      'assets/data/livestock.json',
-      'exhibits',
-      LivestockExhibit.fromJson,
-    );
+    // All six asset reads are issued in parallel with Future.wait so the wall
+    // time is determined by the slowest file rather than the sum of all files.
+    //
+    // The two largest files (vendors ~94 KB, buildings ~58 KB) additionally
+    // decode their JSON on a background isolate via compute(), keeping the
+    // main thread free to render the loading skeleton without jank.
+    final results = await Future.wait([
+      _loadInfo(),               // index 0
+      _loadBuildingsParallel(), // index 1  — compute() isolate
+      _loadVendorsParallel(),   // index 2  — compute() isolate
+      _loadList(                 // index 3
+        'assets/data/events.json',
+        'events',
+        FairEvent.fromJson,
+      ),
+      _loadList(                 // index 4
+        'assets/data/new_foods_2026.json',
+        'new_foods',
+        NewFood.fromJson,
+        fallbackPath: 'assets/data/new_foods_2025.json',
+      ),
+    ]);
+
     final data = FairData(
-      info: info,
-      buildings: buildings,
-      vendors: vendors,
-      events: events,
-      newFoods: newFoods,
-      livestockExhibits: livestockExhibits,
+      info: results[0] as FairInfo,
+      buildings: results[1] as List<Building>,
+      vendors: results[2] as List<Vendor>,
+      events: results[3] as List<FairEvent>,
+      newFoods: results[4] as List<NewFood>,
     );
     _cache = data;
     return data;
+  }
+
+  /// Reads buildings.json from the asset bundle, then decodes on a background
+  /// isolate so the main thread stays responsive.
+  Future<List<Building>> _loadBuildingsParallel() async {
+    try {
+      final txt = await _bundle.loadString('assets/data/buildings.json');
+      return compute(_decodeBuildings, txt);
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// Reads vendors.json from the asset bundle, then decodes on a background
+  /// isolate so the main thread stays responsive.
+  Future<List<Vendor>> _loadVendorsParallel() async {
+    try {
+      final txt = await _bundle.loadString('assets/data/vendors.json');
+      return compute(_decodeVendors, txt);
+    } catch (_) {
+      return const [];
+    }
   }
 
   Future<FairInfo> _loadInfo() async {
@@ -131,29 +191,17 @@ class FairData {
     required this.vendors,
     required this.events,
     required this.newFoods,
-    this.livestockExhibits = const [],
   })  : buildingById = {for (final b in buildings) b.id: b},
-        vendorById = {for (final v in vendors) v.id: v},
-        livestockByBuildingId = {
-          for (final l in livestockExhibits)
-            if (l.buildingId.isNotEmpty) l.buildingId: l,
-        };
+        vendorById = {for (final v in vendors) v.id: v};
 
   final FairInfo info;
   final List<Building> buildings;
   final List<Vendor> vendors;
   final List<FairEvent> events;
   final List<NewFood> newFoods;
-  final List<LivestockExhibit> livestockExhibits;
 
   final Map<String, Building> buildingById;
   final Map<String, Vendor> vendorById;
-
-  /// Indexed by building id — note multiple exhibits can share a building
-  /// (e.g. the Sheep & Poultry Barn houses sheep, poultry, rabbits, goats).
-  /// This map keeps only the last-loaded exhibit per building; UI code that
-  /// wants every exhibit at a building should filter [livestockExhibits].
-  final Map<String, LivestockExhibit> livestockByBuildingId;
 
   Iterable<FairEvent> eventsOn(DateTime day) =>
       events.where((e) => e.occursOn(day));

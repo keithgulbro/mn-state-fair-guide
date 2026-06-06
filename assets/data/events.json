@@ -8,7 +8,7 @@
       "https://www.mnstatefair.org/animals/cattle/"
     ],
     "scrape_date": "2026-05-20",
-    "notes": "Grandstand 2026 concert lineup announced Nov 17, 2025. Daily events schedule patterned on 2025 (the 2026 schedule was not yet published as of scrape date — official site says 'has not yet been updated for 2026'). Animal judging dates approximated from the 2025 schedule with date shift; verify against official competition books closer to fair time."
+    "notes": "Grandstand 2026 concert lineup announced Nov 17, 2025. Daily events schedule patterned on 2025 (the 2026 schedule was not yet published as of scrape date \u2014 official site says 'has not yet been updated for 2026'). Animal judging dates approximated from the 2025 schedule with date shift; verify against official competition books closer to fair time."
   },
   "events": [
     {
@@ -343,7 +343,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free"
     },
     {
@@ -354,7 +354,7 @@
       "start_time": "09:00",
       "end_time": "16:00",
       "location_building_id": "warner-coliseum",
-      "description": "4-H youth show beef cattle breeds at the Lee & Rose Warner Coliseum. 4-H cattle are on the fairgrounds August 27–30 (the first four fair days). Judging happens inside the Coliseum under bright lights — free to watch from the bleachers. Look for Angus, Hereford, and Simmental breeds. The Purple Ribbon Auction on the last 4-H livestock day sends champion animals to market and has raised $1.3M+ for 4-H scholarships.",
+      "description": "4-H youth show beef cattle breeds at the Lee & Rose Warner Coliseum. 4-H cattle are on the fairgrounds August 27\u201330 (the first four fair days). Judging happens inside the Coliseum under bright lights \u2014 free to watch from the bleachers. Look for Angus, Hereford, and Simmental breeds. The Purple Ribbon Auction on the last 4-H livestock day sends champion animals to market and has raised $1.3M+ for 4-H scholarships.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -373,7 +373,7 @@
       "start_time": "09:00",
       "end_time": "16:00",
       "location_building_id": "warner-coliseum",
-      "description": "4-H youth show Holstein, Jersey, Brown Swiss, and other dairy breeds at Warner Coliseum. Part of the 4-H cattle encampment August 27–30. The Cattle Barn is open 8 AM–8 PM during this period; walk the stalls any time to meet the animals up close. Coliseum judging is free.",
+      "description": "4-H youth show Holstein, Jersey, Brown Swiss, and other dairy breeds at Warner Coliseum. Part of the 4-H cattle encampment August 27\u201330. The Cattle Barn is open 8 AM\u20138 PM during this period; walk the stalls any time to meet the animals up close. Coliseum judging is free.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -392,7 +392,7 @@
       "start_time": "09:00",
       "end_time": "16:00",
       "location_building_id": "warner-coliseum",
-      "description": "Open class dairy cattle competition — August 31 through September 3. Open to all exhibitors (not just 4-H youth). Features elite dairy breeds from across Minnesota and the Midwest. Cattle Barn closes at noon on August 30 for the transition from 4-H to open class.",
+      "description": "Open class dairy cattle competition \u2014 August 31 through September 3. Open to all exhibitors (not just 4-H youth). Features elite dairy breeds from across Minnesota and the Midwest. Cattle Barn closes at noon on August 30 for the transition from 4-H to open class.",
       "free_or_ticketed": "free",
       "tags": [
         "livestock",
@@ -410,7 +410,7 @@
       "start_time": "09:00",
       "end_time": "16:00",
       "location_building_id": "cattle-barn",
-      "description": "FFA and open class beef cattle competition — September 4 through 7. FFA (Future Farmers of America) youth show alongside adult open-class exhibitors. Final days of the cattle show; cattle barn closes at noon on September 7 (Labor Day) for early loadout.",
+      "description": "FFA and open class beef cattle competition \u2014 September 4 through 7. FFA (Future Farmers of America) youth show alongside adult open-class exhibitors. Final days of the cattle show; cattle barn closes at noon on September 7 (Labor Day) for early loadout.",
       "free_or_ticketed": "free",
       "tags": [
         "ffa",
@@ -429,7 +429,7 @@
       "start_time": "18:00",
       "end_time": "19:30",
       "location_building_id": "warner-coliseum",
-      "description": "The fan-favorite event of livestock week — 4-H youth dress their llamas and alpacas in elaborate costumes and parade through Warner Coliseum. Sep 3 at 6:00 PM. Confirmed location: Lee & Rose Warner Coliseum (not Compeer Arena). Free to watch. Arrive early for a seat — this one fills up.",
+      "description": "The fan-favorite event of livestock week \u2014 4-H youth dress their llamas and alpacas in elaborate costumes and parade through Warner Coliseum. Sep 3 at 6:00 PM. Confirmed location: Lee & Rose Warner Coliseum (not Compeer Arena). Free to watch. Arrive early for a seat \u2014 this one fills up.",
       "free_or_ticketed": "free"
     },
     {
@@ -450,7 +450,7 @@
       "date": "2026-08-27",
       "start_time": "11:00",
       "end_time": "16:00",
-      "location_building_id": "leinie-lodge-bandshell",
+      "location_building_id": "luther-auto-bandshell",
       "description": "Daily preliminary rounds of Minnesota's biggest amateur talent contest at the bandshell.",
       "free_or_ticketed": "free"
     },
@@ -483,7 +483,7 @@
       "date": "2026-05-21",
       "start_time": "11:00",
       "end_time": "19:00",
-      "description": "Pre-fair 4-day preview event with 40+ food vendors, rides, and live music. Runs May 21-24, 2026. Note: this event has already passed — the main State Fair runs August 27–September 7.",
+      "description": "Pre-fair 4-day preview event with 40+ food vendors, rides, and live music. Runs May 21-24, 2026. Note: this event has already passed \u2014 the main State Fair runs August 27\u2013September 7.",
       "free_or_ticketed": "ticketed",
       "ticket_url": "https://www.etix.com/ticket/p/67155318/"
     },
@@ -495,7 +495,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -513,7 +513,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -531,7 +531,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -549,7 +549,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -567,7 +567,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -585,7 +585,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -603,7 +603,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -621,7 +621,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -639,7 +639,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -657,7 +657,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -675,7 +675,7 @@
       "start_time": "10:00",
       "end_time": "20:00",
       "location_building_id": "dairy-building",
-      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day — free to watch.",
+      "description": "Watch sculptor Linda Christensen carve the current Princess Kay of the Milky Way contestant into a 90-lb butter bust inside the refrigerated showcase at the Dairy Building. A new finalist is sculpted each day \u2014 free to watch.",
       "free_or_ticketed": "free",
       "sensory_tags": [],
       "tags": [
@@ -693,7 +693,7 @@
       "start_time": "10:00",
       "end_time": "21:00",
       "location_building_id": "warner-coliseum",
-      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend \u2014 check the daily schedule board at the Coliseum entrance for specific class times.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -710,7 +710,7 @@
       "start_time": "10:00",
       "end_time": "21:00",
       "location_building_id": "warner-coliseum",
-      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend \u2014 check the daily schedule board at the Coliseum entrance for specific class times.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -727,7 +727,7 @@
       "start_time": "10:00",
       "end_time": "21:00",
       "location_building_id": "warner-coliseum",
-      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend \u2014 check the daily schedule board at the Coliseum entrance for specific class times.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -744,7 +744,7 @@
       "start_time": "10:00",
       "end_time": "21:00",
       "location_building_id": "warner-coliseum",
-      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend \u2014 check the daily schedule board at the Coliseum entrance for specific class times.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -761,7 +761,7 @@
       "start_time": "10:00",
       "end_time": "21:00",
       "location_building_id": "warner-coliseum",
-      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend \u2014 check the daily schedule board at the Coliseum entrance for specific class times.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -778,7 +778,7 @@
       "start_time": "10:00",
       "end_time": "21:00",
       "location_building_id": "warner-coliseum",
-      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend \u2014 check the daily schedule board at the Coliseum entrance for specific class times.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -795,7 +795,7 @@
       "start_time": "10:00",
       "end_time": "21:00",
       "location_building_id": "warner-coliseum",
-      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend \u2014 check the daily schedule board at the Coliseum entrance for specific class times.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -812,7 +812,7 @@
       "start_time": "10:00",
       "end_time": "21:00",
       "location_building_id": "warner-coliseum",
-      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend \u2014 check the daily schedule board at the Coliseum entrance for specific class times.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -829,7 +829,7 @@
       "start_time": "10:00",
       "end_time": "21:00",
       "location_building_id": "warner-coliseum",
-      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend \u2014 check the daily schedule board at the Coliseum entrance for specific class times.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -846,7 +846,7 @@
       "start_time": "10:00",
       "end_time": "21:00",
       "location_building_id": "warner-coliseum",
-      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend — check the daily schedule board at the Coliseum entrance for specific class times.",
+      "description": "Draft horses, light horses, and competitive shows daily at the Lee & Rose Warner Coliseum. Free to attend \u2014 check the daily schedule board at the Coliseum entrance for specific class times.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -863,7 +863,7 @@
       "start_time": "08:00",
       "end_time": "17:00",
       "location_building_id": "christensen-pavilion",
-      "description": "4-H swine competitions at the Robert A. Christensen Pavilion (1227 Stevens St), Aug 31–Sep 3. West Ring: 4-H MN Junior Barrow Classic — Showmanship (Aug 31, 5 PM), Skill-a-thon (Sep 1, 8:30 AM), Prospect Barrows (Sep 1, 1:30 PM), Barrow Classic Show (Sep 2, 8 AM). East Ring: open class breeding swine (Sep 1) and barrow show (Sep 2). Times from 2025 — verify against 2026 premium book. Free to watch.",
+      "description": "4-H swine competitions at the Robert A. Christensen Pavilion (1227 Stevens St), Aug 31\u2013Sep 3. West Ring: 4-H MN Junior Barrow Classic \u2014 Showmanship (Aug 31, 5 PM), Skill-a-thon (Sep 1, 8:30 AM), Prospect Barrows (Sep 1, 1:30 PM), Barrow Classic Show (Sep 2, 8 AM). East Ring: open class breeding swine (Sep 1) and barrow show (Sep 2). Times from 2025 \u2014 verify against 2026 premium book. Free to watch.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -873,7 +873,7 @@
         "free",
         "youth"
       ],
-      "_notes": "Date approximate — 4-H swine typically judged on a Saturday during first weekend per 2025 pattern. Verify against 2026 official schedule."
+      "_notes": "Date approximate \u2014 4-H swine typically judged on a Saturday during first weekend per 2025 pattern. Verify against 2026 official schedule."
     },
     {
       "id": "4h-sheep-show",
@@ -883,7 +883,7 @@
       "start_time": "09:00",
       "end_time": "17:00",
       "location_building_id": "sheep-poultry-barn",
-      "description": "4-H sheep competitions at the Sheep Barn. Wool breeds (Hampshire, Suffolk, Rambouillet) show Aug 27–30; meat breeds show Aug 31–Sep 3. Notable events: Lamb Lead (Aug 27, 5 PM), Dress-a-Sheep Contest (Aug 30, 9 AM — kids dress a lamb; huge crowd pleaser), Supreme Champion selection (Aug 29, 7 PM and Sep 2, 3 PM). Free to walk through any time. Times from 2025 premium book — verify 2026 dates when released.",
+      "description": "4-H sheep competitions at the Sheep Barn. Wool breeds (Hampshire, Suffolk, Rambouillet) show Aug 27\u201330; meat breeds show Aug 31\u2013Sep 3. Notable events: Lamb Lead (Aug 27, 5 PM), Dress-a-Sheep Contest (Aug 30, 9 AM \u2014 kids dress a lamb; huge crowd pleaser), Supreme Champion selection (Aug 29, 7 PM and Sep 2, 3 PM). Free to walk through any time. Times from 2025 premium book \u2014 verify 2026 dates when released.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -893,7 +893,7 @@
         "free",
         "youth"
       ],
-      "_notes": "Date approximate — 4-H sheep typically judged Thursday per 2025 pattern."
+      "_notes": "Date approximate \u2014 4-H sheep typically judged Thursday per 2025 pattern."
     },
     {
       "id": "4h-poultry-show",
@@ -903,7 +903,7 @@
       "start_time": "10:00",
       "end_time": "15:00",
       "location_building_id": "sheep-poultry-barn",
-      "description": "4-H youth show chickens, ducks, turkeys, geese, and pigeons in the Sheep & Poultry Barn. The 4-H Minnesota Meats poultry contest typically runs on a Friday morning. Dozens of breeds — from standard Leghorns to exotic Silkies and Cochins. Free to watch and walk through.",
+      "description": "4-H youth show chickens, ducks, turkeys, geese, and pigeons in the Sheep & Poultry Barn. The 4-H Minnesota Meats poultry contest typically runs on a Friday morning. Dozens of breeds \u2014 from standard Leghorns to exotic Silkies and Cochins. Free to watch and walk through.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -913,7 +913,7 @@
         "free",
         "youth"
       ],
-      "_notes": "Date approximate — poultry typically judged Friday per 2025 pattern."
+      "_notes": "Date approximate \u2014 poultry typically judged Friday per 2025 pattern."
     },
     {
       "id": "4h-rabbit-show",
@@ -923,7 +923,7 @@
       "start_time": "08:00",
       "end_time": "17:00",
       "location_building_id": "sheep-poultry-barn",
-      "description": "4-H youth show rabbits (and cavies/guinea pigs) in the Sheep & Poultry Barn. One of the most popular exhibits for kids — dozens of fluffy breeds from Holland Lops to Flemish Giants. Free to walk through. Rabbits are typically on the fairgrounds during the first days of the fair.",
+      "description": "4-H youth show rabbits (and cavies/guinea pigs) in the Sheep & Poultry Barn. One of the most popular exhibits for kids \u2014 dozens of fluffy breeds from Holland Lops to Flemish Giants. Free to walk through. Rabbits are typically on the fairgrounds during the first days of the fair.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -933,7 +933,7 @@
         "youth",
         "kid_friendly"
       ],
-      "_notes": "Date approximate — rabbits typically shown in first days of fair."
+      "_notes": "Date approximate \u2014 rabbits typically shown in first days of fair."
     },
     {
       "id": "4h-dairy-goat-show",
@@ -943,7 +943,7 @@
       "start_time": "09:00",
       "end_time": "16:00",
       "location_building_id": "christensen-pavilion",
-      "description": "4-H dairy goat and meat goat show in the Sheep & Poultry Barn. Alpine, Nubian, LaMancha, and other dairy breeds compete alongside meat goat breeds. One of the quieter, more personal livestock shows — great for kids who want to pet goats from up close (when handlers allow). Free.",
+      "description": "4-H dairy goat and meat goat show in the Sheep & Poultry Barn. Alpine, Nubian, LaMancha, and other dairy breeds compete alongside meat goat breeds. One of the quieter, more personal livestock shows \u2014 great for kids who want to pet goats from up close (when handlers allow). Free.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -963,7 +963,7 @@
       "start_time": "09:00",
       "end_time": "17:00",
       "location_building_id": "compeer-arena",
-      "description": "4-H llama & alpaca competitions at the Horse Barn and Compeer Arena (1871 Judson Ave), Sep 2–4. Events include halter, showmanship, obstacle course, and public relations judging. The 4-H Llama-Alpaca Costume Contest (the crowd favorite) is at Warner Coliseum on Sep 2 at 6 PM. Alpaca and llama showmanship typically runs Sep 3–4 mornings. Free.",
+      "description": "4-H llama & alpaca competitions at the Horse Barn and Compeer Arena (1871 Judson Ave), Sep 2\u20134. Events include halter, showmanship, obstacle course, and public relations judging. The 4-H Llama-Alpaca Costume Contest (the crowd favorite) is at Warner Coliseum on Sep 2 at 6 PM. Alpaca and llama showmanship typically runs Sep 3\u20134 mornings. Free.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -983,7 +983,7 @@
       "start_time": "18:30",
       "end_time": "20:00",
       "location_building_id": "4h-building",
-      "description": "4-H youth perform song, dance, skits, music, magic, puppetry, and gymnastics on the Erickson Stage (2nd floor, 4-H Building, 1412 Cosgrove St). Performances at 6:30 PM on encampment days (approximately 5 dates spread across the fair). Each county club presents during their assigned encampment. Free to watch — no registration needed for spectators. Check the 4-H Building schedule board.",
+      "description": "4-H youth perform song, dance, skits, music, magic, puppetry, and gymnastics on the Erickson Stage (2nd floor, 4-H Building, 1412 Cosgrove St). Performances at 6:30 PM on encampment days (approximately 5 dates spread across the fair). Each county club presents during their assigned encampment. Free to watch \u2014 no registration needed for spectators. Check the 4-H Building schedule board.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -1046,7 +1046,7 @@
       "start_time": "08:00",
       "end_time": "19:00",
       "location_building_id": "kemps-little-farm-hands",
-      "description": "Free hands-on farm experience for kids ages 3–10 at the corner of Wright Ave & Underwood St. Children harvest crops, collect eggs, perform farm chores, and use their 'earnings' to shop at a simulated farmers market. Lines form early on weekends. Completely free, no ticket needed. Open all 12 fair days, 8 AM–7 PM. Sponsored by Kemps, Cub Foods, and Cargill.",
+      "description": "Free hands-on farm experience for kids ages 3\u201310 at the corner of Wright Ave & Underwood St. Children harvest crops, collect eggs, perform farm chores, and use their 'earnings' to shop at a simulated farmers market. Lines form early on weekends. Completely free, no ticket needed. Open all 12 fair days, 8 AM\u20137 PM. Sponsored by Kemps, Cub Foods, and Cargill.",
       "free_or_ticketed": "free",
       "tags": [
         "kids",
@@ -1056,7 +1056,7 @@
         "interactive",
         "kid_friendly"
       ],
-      "_notes": "Hours: 8 AM–7 PM per Kemps/fair official sources (some sources say 9 AM-8 PM; 8-7 is more commonly cited). Runs all 12 fair days."
+      "_notes": "Hours: 8 AM\u20137 PM per Kemps/fair official sources (some sources say 9 AM-8 PM; 8-7 is more commonly cited). Runs all 12 fair days."
     },
     {
       "id": "purple-ribbon-auction",
@@ -1066,7 +1066,7 @@
       "start_time": "18:00",
       "end_time": "20:30",
       "location_building_id": "compeer-arena",
-      "description": "The climactic event of 4-H livestock week — champion animals from the 4-H shows are auctioned to buyers who support Minnesota youth agriculture. ~115 top youth exhibitors participate. The 2025 auction raised a record $1,285,000 and set 8 new individual record prices. Scholarship ceremony: 4 PM same day (42 youth received $130,000 in 2025). Location: Compeer Arena (1871 Judson Ave). Free to watch. Date approximate — typically Saturday of 4-H encampment.",
+      "description": "The climactic event of 4-H livestock week \u2014 champion animals from the 4-H shows are auctioned to buyers who support Minnesota youth agriculture. ~115 top youth exhibitors participate. The 2025 auction raised a record $1,285,000 and set 8 new individual record prices. Scholarship ceremony: 4 PM same day (42 youth received $130,000 in 2025). Location: Compeer Arena (1871 Judson Ave). Free to watch. Date approximate \u2014 typically Saturday of 4-H encampment.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -1076,7 +1076,7 @@
         "free",
         "youth"
       ],
-      "_notes": "Date approximate — Purple Ribbon Auction typically happens at the end of 4-H livestock week (after Aug 27-30 cattle judging). Verify 2026 date."
+      "_notes": "Date approximate \u2014 Purple Ribbon Auction typically happens at the end of 4-H livestock week (after Aug 27-30 cattle judging). Verify 2026 date."
     },
     {
       "id": "equimania-horse-exhibit",
@@ -1086,7 +1086,7 @@
       "start_time": "09:00",
       "end_time": "21:00",
       "location_building_id": "horse-barn",
-      "description": "EquiMania! is an interactive, educational exhibit at the Horse Barn that teaches visitors about horses — breeds, care, history, and the horse-human bond. Hands-on activities for all ages. The adjacent Aisle of Breeds lets you meet Clydesdarts, Arabians, Paint Horses, and Quarter Horses up close. Free, runs all 12 days.",
+      "description": "EquiMania! is an interactive, educational exhibit at the Horse Barn that teaches visitors about horses \u2014 breeds, care, history, and the horse-human bond. Hands-on activities for all ages. The adjacent Aisle of Breeds lets you meet Clydesdarts, Arabians, Paint Horses, and Quarter Horses up close. Free, runs all 12 days.",
       "free_or_ticketed": "free",
       "tags": [
         "horses",
@@ -1099,7 +1099,7 @@
     },
     {
       "id": "state-arts-in",
-      "name": "State Arts-In (SAI) — 4-H Musical Theater",
+      "name": "State Arts-In (SAI) \u2014 4-H Musical Theater",
       "category": "exhibit",
       "date": "2026-08-27",
       "start_time": "10:00",
@@ -1125,7 +1125,7 @@
       "start_time": "09:00",
       "end_time": "11:00",
       "location_building_id": "sheep-poultry-barn",
-      "description": "Kids dress up a lamb in a costume — one of the most delightfully absurd and beloved events at the fair. Aug 30 at 9 AM at the Sheep Barn. Free to watch, enormous crowd pleaser for families. 4-H youth manage the lambs.",
+      "description": "Kids dress up a lamb in a costume \u2014 one of the most delightfully absurd and beloved events at the fair. Aug 30 at 9 AM at the Sheep Barn. Free to watch, enormous crowd pleaser for families. 4-H youth manage the lambs.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -1136,7 +1136,7 @@
         "family",
         "kid_friendly"
       ],
-      "_notes": "Date confirmed from 2025 schedule — verify 2026. Aug 30 is Sunday, 4th day of fair."
+      "_notes": "Date confirmed from 2025 schedule \u2014 verify 2026. Aug 30 is Sunday, 4th day of fair."
     },
     {
       "id": "lamb-lead",
@@ -1146,7 +1146,7 @@
       "start_time": "17:00",
       "end_time": "18:30",
       "location_building_id": "sheep-poultry-barn",
-      "description": "The Lamb Lead is a showmanship class for the youngest 4-H sheep exhibitors — children as young as 7 walk their lambs in front of judges. Happens Aug 27 at 5 PM at the Sheep Barn. A genuinely heartwarming event and a great intro to livestock shows for families. Free to watch.",
+      "description": "The Lamb Lead is a showmanship class for the youngest 4-H sheep exhibitors \u2014 children as young as 7 walk their lambs in front of judges. Happens Aug 27 at 5 PM at the Sheep Barn. A genuinely heartwarming event and a great intro to livestock shows for families. Free to watch.",
       "free_or_ticketed": "free",
       "tags": [
         "4h",
@@ -1166,9 +1166,9 @@
       "location_building_id": "grandstand",
       "start": "2026-09-07T15:00:00",
       "end": "2026-09-07T17:00:00",
-      "description": "18-time Grammy winner CeCe Winans closes the 2026 Grandstand series on Labor Day with her 'More Than This World' tour. Showtime 3:00 PM — note the earlier start time for Labor Day.",
+      "description": "18-time Grammy winner CeCe Winans closes the 2026 Grandstand series on Labor Day with her 'More Than This World' tour. Showtime 3:00 PM \u2014 note the earlier start time for Labor Day.",
       "tickets_required": true,
-      "ticket_price_range": "$37–$59.25",
+      "ticket_price_range": "$37\u2013$59.25",
       "is_new": false,
       "keywords": [
         "gospel",
@@ -1176,6 +1176,399 @@
         "grandstand",
         "labor day",
         "cece winans"
+      ],
+      "date": "2026-09-07",
+      "start_time": "15:00",
+      "end_time": "17:00",
+      "category": "concert"
+    },
+    {
+      "id": "aisle-of-breeds",
+      "name": "Aisle of Breeds (Daily)",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "recurrence": "daily",
+      "recurrence_end": "2026-09-07",
+      "location_building_id": "horse-barn",
+      "description": "Walk through the Horse Barn's Aisle of Breeds and meet horses, mules, and donkeys of different breeds up close. Presented by the MN Horse Council. Free with fair admission \u2014 approximately 10,000 visitors daily.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "horses",
+        "breeds",
+        "horse barn",
+        "equine",
+        "free",
+        "exhibit"
+      ]
+    },
+    {
+      "id": "equimania",
+      "name": "EquiMania! Interactive Horse Exhibit (Daily)",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "recurrence": "daily",
+      "recurrence_end": "2026-09-07",
+      "location_building_id": "horse-barn",
+      "description": "Award-winning interactive horse education exhibit at the Horse Barn. Hands-on stations covering horse nutrition, behavior, anatomy, careers, and farm safety. Great for families and horse enthusiasts of all ages.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "horses",
+        "equine",
+        "education",
+        "interactive",
+        "horse barn",
+        "free"
+      ]
+    },
+    {
+      "id": "dnr-fish-pond",
+      "name": "DNR Fish Pond & Nature Exhibits (Daily)",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "recurrence": "daily",
+      "recurrence_end": "2026-09-07",
+      "location_building_id": "dnr-building",
+      "description": "The DNR Building features a live indoor fish pond with walleye, bass, northern pike, and other Minnesota fish species. DNR naturalists on hand daily. Also includes a climbable fire tower, wildlife exhibits, and free fishing information. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "DNR",
+        "fish",
+        "wildlife",
+        "nature",
+        "fishing",
+        "free",
+        "walleye",
+        "bass"
+      ]
+    },
+    {
+      "id": "bandshell-vertical-horizon-1",
+      "name": "Vertical Horizon \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-08-27",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-vertical-horizon-2",
+      "name": "Vertical Horizon \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-08-28",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-margo-price-1",
+      "name": "Margo Price \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-08-29",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-margo-price-2",
+      "name": "Margo Price \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-08-30",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-sugarhill-gang-1",
+      "name": "Sugarhill Gang + Melle Mel \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-08-31",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-sugarhill-gang-2",
+      "name": "Sugarhill Gang + Melle Mel \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-09-01",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-yacht-rock-1",
+      "name": "Yacht Rock Revue \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-09-02",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-yacht-rock-2",
+      "name": "Yacht Rock Revue \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-09-03",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-urban-classic-1",
+      "name": "REVELATION: Minneapolis Sound Retrospective \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-09-04",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-urban-classic-2",
+      "name": "REVELATION: Minneapolis Sound Retrospective \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-09-05",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-durry-1",
+      "name": "Durry \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-09-06",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "bandshell-durry-2",
+      "name": "Durry \u2014 Bandshell Tonight",
+      "category": "free_entertainment",
+      "date": "2026-09-07",
+      "start_time": "20:00",
+      "end_time": "22:00",
+      "location_building_id": "luther-auto-bandshell",
+      "description": "Free nightly Bandshell Tonight headliner. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "bandshell",
+        "free",
+        "concert",
+        "entertainment",
+        "Luther Auto"
+      ]
+    },
+    {
+      "id": "pryes-nur-d-1",
+      "name": "Nur-D \u2014 Pryes Stage at Schilling Amphitheater",
+      "category": "free_entertainment",
+      "date": "2026-08-27",
+      "start_time": "20:00",
+      "end_time": "22:00",
+      "location_building_id": "schilling-amphitheater",
+      "description": "Free evening headliner at the Pryes Stage at Schilling Amphitheater (west end of the fair). Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "schilling",
+        "pryes",
+        "free",
+        "concert",
+        "entertainment"
+      ]
+    },
+    {
+      "id": "pryes-nur-d-2",
+      "name": "Nur-D \u2014 Pryes Stage at Schilling Amphitheater",
+      "category": "free_entertainment",
+      "date": "2026-08-28",
+      "start_time": "20:00",
+      "end_time": "22:00",
+      "location_building_id": "schilling-amphitheater",
+      "description": "Free evening headliner at the Pryes Stage at Schilling Amphitheater (west end of the fair). Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "schilling",
+        "pryes",
+        "free",
+        "concert",
+        "entertainment"
+      ]
+    },
+    {
+      "id": "pryes-cactus-blossoms-1",
+      "name": "The Cactus Blossoms \u2014 Pryes Stage at Schilling Amphitheater",
+      "category": "free_entertainment",
+      "date": "2026-09-02",
+      "start_time": "20:00",
+      "end_time": "22:00",
+      "location_building_id": "schilling-amphitheater",
+      "description": "Free evening headliner at the Pryes Stage at Schilling Amphitheater (west end of the fair). Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "schilling",
+        "pryes",
+        "free",
+        "concert",
+        "entertainment"
+      ]
+    },
+    {
+      "id": "pryes-cactus-blossoms-2",
+      "name": "The Cactus Blossoms \u2014 Pryes Stage at Schilling Amphitheater",
+      "category": "free_entertainment",
+      "date": "2026-09-03",
+      "start_time": "20:00",
+      "end_time": "22:00",
+      "location_building_id": "schilling-amphitheater",
+      "description": "Free evening headliner at the Pryes Stage at Schilling Amphitheater (west end of the fair). Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "schilling",
+        "pryes",
+        "free",
+        "concert",
+        "entertainment"
+      ]
+    },
+    {
+      "id": "pryes-first-ave-1",
+      "name": "First Avenue Goes to the Fair \u2014 Pryes Stage",
+      "category": "free_entertainment",
+      "date": "2026-09-04",
+      "start_time": "20:00",
+      "end_time": "22:00",
+      "location_building_id": "schilling-amphitheater",
+      "description": "Free evening headliner at the Pryes Stage at Schilling Amphitheater (west end of the fair). Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "schilling",
+        "pryes",
+        "free",
+        "concert",
+        "entertainment"
+      ]
+    },
+    {
+      "id": "pryes-first-ave-2",
+      "name": "First Avenue Goes to the Fair \u2014 Pryes Stage",
+      "category": "free_entertainment",
+      "date": "2026-09-05",
+      "start_time": "20:00",
+      "end_time": "22:00",
+      "location_building_id": "schilling-amphitheater",
+      "description": "Free evening headliner at the Pryes Stage at Schilling Amphitheater (west end of the fair). Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "schilling",
+        "pryes",
+        "free",
+        "concert",
+        "entertainment"
       ]
     }
   ]

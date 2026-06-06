@@ -169,4 +169,36 @@ class FairColors {
     'landmark':      Color(0xFF5C5C5C),  // neutral gray
     'service':       Color(0xFF5C5C5C),  // neutral gray
   };
+
+  /// Dark-mode variants — higher contrast on near-black surfaces.
+  static const Map<String, Color> categoryDark = {
+    'food':          Color(0xFFE85950),
+    'sweet':         Color(0xFFD4698A),
+    'drink':         Color(0xFF4A88BD),
+    'livestock':     Color(0xFFBE8F5E),
+    'agriculture':   Color(0xFF73A077),
+    'midway':        Color(0xFFD4698A),
+    'kidway':        Color(0xFFCDA040),
+    'concert':       Color(0xFF7A8FAA),
+    'exhibit':       Color(0xFF4A88BD),
+    'entertainment': Color(0xFF7A8FAA),
+    'shopping':      Color(0xFF9E9E9E),
+    'info':          Color(0xFF9E9E9E),
+    'restroom':      Color(0xFF9E9E9E),
+    'firstaid':      Color(0xFFE85950),
+    'atm':           Color(0xFF73A077),
+    'parking':       Color(0xFF4A88BD),
+    'gate':          Color(0xFF9E9E9E),
+    'transit':       Color(0xFF4A88BD),
+    'ride':          Color(0xFFD4698A),
+    'stage':         Color(0xFF7A8FAA),
+    'landmark':      Color(0xFF9E9E9E),
+    'service':       Color(0xFF9E9E9E),
+  };
+
+  /// Returns the appropriate category accent color for the current brightness.
+  static Color categoryAccent(String key, {required bool isDark}) {
+    final map = isDark ? categoryDark : category;
+    return map[key] ?? (isDark ? const Color(0xFF9E9E9E) : const Color(0xFF5C5C5C));
+  }
 }

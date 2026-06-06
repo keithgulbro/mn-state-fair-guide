@@ -1935,7 +1935,7 @@ class IntentEngine {
       entities: sorted.take(3).toList(),
       spokenAnswer:
           'Mobility scooter rentals are at ${nearest.name}, about $eta from '
-          'here. Power scooters run ~\$50–\$65/day.',
+          'here. Power scooters run ~\$75/day.',
       richAnswer: '**Mobility scooter rental:** ${nearest.name}\n\n'
           '${nearest.description}\n\n_About $eta walk._\n\n'
           'Personal e-scooters are **not** permitted on the fairgrounds.',

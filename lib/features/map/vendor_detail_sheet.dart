@@ -2,15 +2,16 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/fair_colors.dart';
+import '../../data/models/building.dart';
 import '../../data/models/vendor.dart';
-import '../directory/detail_screen.dart';
-import '../directory/favorites.dart';
+import '../../data/repositories/fair_repository.dart';
 import 'category_filter.dart';
 
 /// Detail sheet for a tapped [Vendor]. The "Find on map" CTA closes the
@@ -32,33 +33,26 @@ class VendorDetailSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final cat = categoryFor(vendor.category);
+    final fairAsync = ref.watch(fairDataProvider);
+    final nearestBuilding = fairAsync.maybeWhen(
+      data: (d) {
+        if (vendor.nearestBuildingId != null) {
+          return d.buildingById[vendor.nearestBuildingId!];
+        }
+        return _nearestBuilding(d.buildings, vendor.location);
+      },
+      orElse: () => null,
+    );
+
     final menu = vendor.menu;
-
-    // Favorites — vendor key matches the format used by SearchHit in the directory.
-    final favKey = 'vendor:${vendor.id}';
-    final isFav = ref.watch(favoritesProvider).contains(favKey);
-
-    // Only show location text when it gives actionable information.
-    // Exclude generic strings that tell the user nothing useful:
-    //   "Multiple locations" → redirect to map
-    //   "Near [building/vendor]" → too vague, map shows it better
-    //   "Various locations" → same as multiple
-    final locText = vendor.locationDescription;
-    final locLower = locText.toLowerCase();
-    final hasSpecificLocation = locText.isNotEmpty &&
-        !locLower.startsWith('multiple') &&
-        !locLower.startsWith('various') &&
-        !locLower.startsWith('near ') &&
-        locText.length > 8;
+    final priceRange = _priceRangeOf(menu);
 
     return _SheetSurface(
       child: ListView(
         controller: scrollController,
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
         children: [
-          // ── Header row ───────────────────────────────────────────────
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -79,8 +73,11 @@ class VendorDetailSheet extends ConsumerWidget {
                           ),
                         ),
                         if (vendor.isNew) ...[
-                          const SizedBox(width: 6),
-                          _Pill(label: 'New', color: FairColors.cornYellowDark),
+                          const SizedBox(width: 8),
+                          _Pill(
+                            label: 'New',
+                            color: FairColors.cornYellowDark,
+                          ),
                         ],
                       ],
                     ),
@@ -93,43 +90,17 @@ class VendorDetailSheet extends ConsumerWidget {
                         if (vendor.subcategory.isNotEmpty)
                           _Pill(
                             label: _humanise(vendor.subcategory),
-                            color: scheme.secondary,
-                          ),
-                        if (vendor.cashOnly)
-                          _Pill(
-                            label: 'Cash only',
-                            color: FairColors.warning,
+                            color: theme.colorScheme.secondary,
                           ),
                       ],
                     ),
                   ],
                 ),
               ),
-              // ── Favorite star ─────────────────────────────────────────
-              Semantics(
-                button: true,
-                label: isFav ? 'Remove from favorites' : 'Save to favorites',
-                child: Material(
-                  color: Colors.transparent,
-                  borderRadius: BorderRadius.circular(999),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(999),
-                    onTap: () =>
-                        ref.read(favoritesProvider.notifier).toggle(favKey),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Icon(
-                        isFav
-                            ? Symbols.star_rounded
-                            : Symbols.star_outline_rounded,
-                        color: isFav
-                            ? FairColors.cornYellowDark
-                            : scheme.onSurfaceVariant,
-                        size: 26,
-                      ),
-                    ),
-                  ),
-                ),
+              IconButton(
+                tooltip: 'Share',
+                icon: const Icon(Icons.ios_share_rounded),
+                onPressed: () => _shareVendor(context, vendor),
               ),
               if (onClose != null)
                 IconButton(
@@ -139,49 +110,58 @@ class VendorDetailSheet extends ConsumerWidget {
                 ),
             ],
           ),
-
           const SizedBox(height: 18),
-
-          // ── Signature item ────────────────────────────────────────────
-          // Banner color comes from cat.color — already category-semantic.
-          if (vendor.signatureItem != null &&
-              vendor.signatureItem!.isNotEmpty) ...[
-            _SignatureBanner(text: vendor.signatureItem!, color: cat.color),
+          if (vendor.signatureItem != null) ...[
+            _SignatureBanner(
+              text: vendor.signatureItem!,
+              color: cat.color,
+            ),
             const SizedBox(height: 16),
           ],
-
-          // ── Location — only specific addresses, not "Multiple locations" ──
-          if (hasSpecificLocation)
+          if (vendor.locationDescription.isNotEmpty)
             _MetaRow(
               icon: Symbols.location_on_rounded,
-              label: locText,
-            )
-          else if (!hasSpecificLocation && onFindOnMap != null)
-            _MetaRow(
-              icon: Symbols.location_on_rounded,
-              label: 'Multiple stands — tap "Find on map" to see all locations',
-              muted: true,
+              label: vendor.locationDescription,
             ),
-
+          if (nearestBuilding != null)
+            _MetaRow(
+              icon: Symbols.apartment_rounded,
+              label: 'Near ${nearestBuilding.name}',
+            ),
+          if (priceRange != null)
+            _MetaRow(
+              icon: Symbols.payments_rounded,
+              label: priceRange,
+            ),
+          _MetaRow(
+            icon: vendor.cashOnly
+                ? Symbols.money_rounded
+                : Symbols.credit_card_rounded,
+            label: vendor.cashOnly
+                ? 'Cash only'
+                : (vendor.acceptsCards
+                    ? 'Cards accepted'
+                    : 'Payment unknown'),
+          ),
           const SizedBox(height: 20),
-
-          // ── Action buttons ────────────────────────────────────────────
-          if (onFindOnMap != null)
-            FilledButton.icon(
-              onPressed: onFindOnMap,
-              icon: const Icon(Symbols.my_location_rounded),
-              label: const Text('Find on map'),
-              style: FilledButton.styleFrom(
-                backgroundColor: cat.color,
-                foregroundColor: cat.color.computeLuminance() < 0.5
-                    ? Colors.white
-                    : FairColors.ink,
-                minimumSize: const Size.fromHeight(52),
-              ),
-            ),
-          const SizedBox(height: 10),
           Row(
             children: [
+              if (onFindOnMap != null)
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: onFindOnMap,
+                    icon: const Icon(Symbols.my_location_rounded),
+                    label: const Text('Find on map'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: cat.color,
+                      foregroundColor: cat.color.computeLuminance() < 0.5
+                          ? Colors.white
+                          : FairColors.ink,
+                      minimumSize: const Size.fromHeight(52),
+                    ),
+                  ),
+                ),
+              if (onFindOnMap != null) const SizedBox(width: 12),
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () =>
@@ -189,29 +169,12 @@ class VendorDetailSheet extends ConsumerWidget {
                   icon: const Icon(Symbols.directions_rounded),
                   label: const Text('Directions'),
                   style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => DetailScreen(payload: vendor),
-                    ),
-                  ),
-                  icon: const Icon(Symbols.open_in_new_rounded, size: 18),
-                  label: const Text('Full details'),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
+                    minimumSize: const Size.fromHeight(52),
                   ),
                 ),
               ),
             ],
           ),
-
-          // ── Menu guide ────────────────────────────────────────────────
           if (menu.isNotEmpty) ...[
             const SizedBox(height: 24),
             _MenuExpander(items: menu, accent: cat.color),
@@ -223,6 +186,27 @@ class VendorDetailSheet extends ConsumerWidget {
 
   static String _humanise(String s) =>
       s.replaceAll('_', ' ').replaceAll('-', ' ');
+
+  static Future<void> _shareVendor(BuildContext context, Vendor vendor) async {
+    final name = vendor.name;
+    final description = (vendor.signatureItem?.isNotEmpty == true)
+        ? 'Known for: ${vendor.signatureItem}'
+        : '';
+    final location = vendor.locationDescription;
+
+    final text = StringBuffer();
+    text.writeln('🎪 $name at the MN State Fair');
+    if (description.isNotEmpty) text.writeln(description);
+    if (location.isNotEmpty) text.writeln('📍 $location');
+    text.writeln('#MNStateFair #GreatMNGetTogether');
+
+    await Clipboard.setData(ClipboardData(text: text.toString().trim()));
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Copied to clipboard!')),
+      );
+    }
+  }
 
   static Future<void> _openDirections(LatLng p, String label) async {
     final lat = p.latitude.toStringAsFixed(6);
@@ -238,6 +222,29 @@ class VendorDetailSheet extends ConsumerWidget {
     } catch (_) {/* ignore */}
   }
 
+  static String? _priceRangeOf(List<MenuItem> items) {
+    final priced = items.where((m) => m.priceCents != null).toList();
+    if (priced.isEmpty) return null;
+    priced.sort((a, b) => a.priceCents!.compareTo(b.priceCents!));
+    final lo = priced.first.formattedPrice;
+    final hi = priced.last.formattedPrice;
+    return lo == hi ? lo : '$lo – $hi';
+  }
+}
+
+Building? _nearestBuilding(List<Building> bs, LatLng anchor) {
+  if (bs.isEmpty) return null;
+  final dist = const Distance();
+  Building? best;
+  double bestD = double.infinity;
+  for (final b in bs) {
+    final d = dist.as(LengthUnit.Meter, anchor, b.location);
+    if (d < bestD) {
+      bestD = d;
+      best = b;
+    }
+  }
+  return best;
 }
 
 class _MenuExpander extends StatefulWidget {
@@ -432,12 +439,11 @@ class _SheetSurface extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(height: 10),
-          // Drag handle — warm harvestAmber tint for a friendlier pull-to-dismiss.
           Container(
             width: 44,
             height: 5,
             decoration: BoxDecoration(
-              color: FairColors.harvestAmber.withValues(alpha: 0.45),
+              color: theme.colorScheme.outline,
               borderRadius: BorderRadius.circular(999),
             ),
           ),
@@ -504,16 +510,12 @@ class _Pill extends StatelessWidget {
 }
 
 class _MetaRow extends StatelessWidget {
-  const _MetaRow({required this.icon, required this.label, this.muted = false});
+  const _MetaRow({required this.icon, required this.label});
   final IconData icon;
   final String label;
-  final bool muted;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final color = muted
-        ? theme.colorScheme.onSurfaceVariant
-        : theme.colorScheme.onSurface;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -524,7 +526,9 @@ class _MetaRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: theme.textTheme.bodyMedium?.copyWith(color: color),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurface,
+              ),
             ),
           ),
         ],

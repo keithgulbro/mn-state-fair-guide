@@ -95,17 +95,12 @@ const List<QuickFilter> kQuickFilters = [
     emoji: '🧀',
     query: 'cheese curds',
   ),
-  // Label says "New this year" rather than a hard-coded year because the
-  // 2026 new-food list isn't populated yet and we fall back to 2025 data.
-  // Revisit once the 2026 dataset is live; the tag filter uses 'new_2025' /
-  // 'new_2025_vendor' as the canonical source of truth.
   QuickFilter(
     id: 'new-2026',
-    label: 'New this year',
+    label: 'New in 2026',
     emoji: '✨',
     query: 'new',
     kinds: {SearchHitKind.newFood},
-    menuItemTagAny: {'new_2025', 'new_2025_vendor'},
   ),
   QuickFilter(
     id: 'mini-donuts',
@@ -141,15 +136,25 @@ const List<QuickFilter> kQuickFilters = [
   ),
   QuickFilter(
     id: 'animals',
-    label: 'Animals',
+    label: 'Livestock',
     emoji: '🐄',
-    query: 'animals livestock barn cattle sheep horse',
+    query: 'cattle barn livestock horse swine sheep llama alpaca poultry',
+    kinds: {SearchHitKind.building, SearchHitKind.event},
+    buildingCategoryAny: {'livestock'},
   ),
   QuickFilter(
     id: 'kids',
     label: 'Kids',
     emoji: '🧒',
     query: 'kids family children',
+  ),
+  QuickFilter(
+    id: '4h',
+    label: '4-H',
+    emoji: '🏆',
+    query: '4-H livestock cattle swine sheep llama purple ribbon youth',
+    kinds: {SearchHitKind.building, SearchHitKind.event},
+    buildingCategoryAny: {'livestock', 'exhibit'},
   ),
   QuickFilter(
     id: 'drinks',
@@ -163,14 +168,5 @@ const List<QuickFilter> kQuickFilters = [
     emoji: '🚻',
     query: 'restroom',
     kinds: {SearchHitKind.building},
-  ),
-  // Logistics: gates + lots cluster near Cleveland, Snelling, and Como Ave.
-  QuickFilter(
-    id: 'parking',
-    label: 'Parking',
-    emoji: '🅿️',
-    query: 'parking lot gate entrance Cleveland Snelling Como',
-    kinds: {SearchHitKind.building},
-    buildingCategoryAny: {'parking', 'gate'},
   ),
 ];

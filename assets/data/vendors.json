@@ -72,7 +72,7 @@
       "famous_for": "The single best-known fair food. Sells over 3 million cookies in 12 days.",
       "cash_only": false,
       "accepts_cards": true,
-      "description": "The most beloved fair tradition since 1976. Warm chocolate chip cookies by the bucket — over 3 million sold during the 12-day fair at peak. Lines are long for good reason."
+      "description": "The most beloved fair tradition since 1976. Warm chocolate chip cookies by the bucket \u2014 over 3 million sold during the 12-day fair at peak. Lines are long for good reason."
     },
     {
       "id": "sweet-marthas-grandstand",
@@ -121,7 +121,7 @@
       ],
       "cash_only": false,
       "accepts_cards": true,
-      "description": "The most beloved fair tradition since 1976. Warm chocolate chip cookies by the bucket — over 3 million sold during the 12-day fair at peak. Lines are long for good reason."
+      "description": "The most beloved fair tradition since 1976. Warm chocolate chip cookies by the bucket \u2014 over 3 million sold during the 12-day fair at peak. Lines are long for good reason."
     },
     {
       "id": "sweet-marthas-north-end",
@@ -170,7 +170,7 @@
       ],
       "cash_only": false,
       "accepts_cards": true,
-      "description": "The most beloved fair tradition since 1976. Warm chocolate chip cookies by the bucket — over 3 million sold during the 12-day fair at peak. Lines are long for good reason."
+      "description": "The most beloved fair tradition since 1976. Warm chocolate chip cookies by the bucket \u2014 over 3 million sold during the 12-day fair at peak. Lines are long for good reason."
     },
     {
       "id": "pronto-pups",
@@ -185,7 +185,7 @@
         {
           "name": "Pronto Pup",
           "price": 5.0,
-          "description": "The original Pronto Pup — a hot dog dipped in a pancake-flour batter (NOT cornmeal), deep fried. A Minnesota State Fair institution since 1947.",
+          "description": "The original Pronto Pup \u2014 a hot dog dipped in a pancake-flour batter (NOT cornmeal), deep fried. A Minnesota State Fair institution since 1947.",
           "tags": [
             "meat",
             "on_a_stick",
@@ -303,7 +303,7 @@
         "sugar",
         "donuts"
       ],
-      "description": "Fresh hot mini donuts dusted in cinnamon sugar — a fairgrounds classic. Find Tiny Tim stands scattered across the grounds for a quick, sweet snack any time of day."
+      "description": "Fresh hot mini donuts dusted in cinnamon sugar \u2014 a fairgrounds classic. Find Tiny Tim stands scattered across the grounds for a quick, sweet snack any time of day."
     },
     {
       "id": "fluffys-donuts",
@@ -325,9 +325,9 @@
           ]
         },
         {
-          "name": "Hot Honey Jalapeño Popper Donut",
+          "name": "Hot Honey Jalape\u00f1o Popper Donut",
           "price": 7.0,
-          "description": "Yeast donut with jalapeño cream cheese, bacon, pickled jalapeños, and hot honey.",
+          "description": "Yeast donut with jalape\u00f1o cream cheese, bacon, pickled jalape\u00f1os, and hot honey.",
           "tags": [
             "savory_sweet",
             "spicy",
@@ -345,9 +345,9 @@
         "sweet",
         "dessert",
         "spicy",
-        "jalapeño"
+        "jalape\u00f1o"
       ],
-      "description": "Hand-cut yeast donuts fried fresh to order, with rotating flavors from classic glazed to the adventurous Hot Honey Jalapeño Popper. One of the most creative donut stands at the fair."
+      "description": "Hand-cut yeast donuts fried fresh to order, with rotating flavors from classic glazed to the adventurous Hot Honey Jalape\u00f1o Popper. One of the most creative donut stands at the fair."
     },
     {
       "id": "saras-tipsy-pies",
@@ -395,7 +395,7 @@
         "sweet",
         "dessert"
       ],
-      "description": "Boozy pie slices made with real spirits — bourbon apple, drunken cherry, and more. Sara's has been making the case that pie and cocktails belong together, one slice at a time."
+      "description": "Boozy pie slices made with real spirits \u2014 bourbon apple, drunken cherry, and more. Sara's has been making the case that pie and cocktails belong together, one slice at a time."
     },
     {
       "id": "hangar",
@@ -651,7 +651,7 @@
         "ellsworth",
         "iconic"
       ],
-      "description": "Fresh-battered and fried Wisconsin Ellsworth cheddar cheese curds — squeaky, golden, and piping hot. The quintessential Minnesota State Fair snack."
+      "description": "Fresh-battered and fried Wisconsin Ellsworth cheddar cheese curds \u2014 squeaky, golden, and piping hot. The quintessential Minnesota State Fair snack."
     },
     {
       "id": "blue-barn",
@@ -825,7 +825,7 @@
         "cranberry",
         "brie"
       ],
-      "description": "Slow-roasted turkey hand-pulled and served on soft buns with cranberry sauce. Operating at the fair since 1958 — one of the longest-running turkey vendors in fair history."
+      "description": "Slow-roasted turkey hand-pulled and served on soft buns with cranberry sauce. Operating at the fair since 1958 \u2014 one of the longest-running turkey vendors in fair history."
     },
     {
       "id": "petersons-pork-chops",
@@ -859,7 +859,7 @@
         "grilled",
         "minnesota"
       ],
-      "description": "Thick, bone-in pork chops grilled on a stick — a simple, satisfying fair classic. Peterson's has been serving Minnesotans their pork chop fix for decades across multiple fairgrounds locations."
+      "description": "Thick, bone-in pork chops grilled on a stick \u2014 a simple, satisfying fair classic. Peterson's has been serving Minnesotans their pork chop fix for decades across multiple fairgrounds locations."
     },
     {
       "id": "big-fat-bacon",
@@ -1087,7 +1087,7 @@
         "fried candy",
         "sweet"
       ],
-      "description": "Your favorite candy bars — Snickers, Milky Way, Oreos — coated in batter and plunged into hot oil. A beloved indulgence that proves frying makes everything better."
+      "description": "Your favorite candy bars \u2014 Snickers, Milky Way, Oreos \u2014 coated in batter and plunged into hot oil. A beloved indulgence that proves frying makes everything better."
     },
     {
       "id": "mannys-tortas",
@@ -1118,9 +1118,9 @@
           ]
         },
         {
-          "name": "Piña Colada in Pineapple",
+          "name": "Pi\u00f1a Colada in Pineapple",
           "price": 12.0,
-          "description": "Non-alcoholic piña colada served in a hollowed-out fresh pineapple.",
+          "description": "Non-alcoholic pi\u00f1a colada served in a hollowed-out fresh pineapple.",
           "tags": [
             "drink",
             "kid_friendly"
@@ -1138,7 +1138,7 @@
         "tacos",
         "pina colada"
       ],
-      "description": "Authentic Mexican tortas and tacos al pastor from a Twin Cities institution. Manny's brings the flavors of the Mercado to the fairgrounds, plus a fun piña colada served in a fresh pineapple."
+      "description": "Authentic Mexican tortas and tacos al pastor from a Twin Cities institution. Manny's brings the flavors of the Mercado to the fairgrounds, plus a fun pi\u00f1a colada served in a fresh pineapple."
     },
     {
       "id": "australian-battered-potatoes",
@@ -1170,7 +1170,7 @@
         "fried",
         "chips"
       ],
-      "description": "Thick-cut potato slices coated in a light, crispy batter and deep fried — an Australian-style take on the potato chip. Choose from a variety of dipping sauces. A fair staple near the Dairy Building."
+      "description": "Thick-cut potato slices coated in a light, crispy batter and deep fried \u2014 an Australian-style take on the potato chip. Choose from a variety of dipping sauces. A fair staple near the Dairy Building."
     },
     {
       "id": "demetris-greek",
@@ -1221,7 +1221,7 @@
         "spanakopita",
         "loukoumades"
       ],
-      "description": "Lamb gyros, spanakopita, and loukoumades (Greek honey donuts) served hot from Demetri's — one of the fairgrounds' longest-running Greek food stands. Authentic Mediterranean flavors at every bite."
+      "description": "Lamb gyros, spanakopita, and loukoumades (Greek honey donuts) served hot from Demetri's \u2014 one of the fairgrounds' longest-running Greek food stands. Authentic Mediterranean flavors at every bite."
     },
     {
       "id": "dinos-gyros",
@@ -1356,7 +1356,7 @@
         "pulled pork",
         "hawaiian"
       ],
-      "description": "Slow-smoked BBQ from a West End staple — pulled pork sandwiches, ribs, and rotating specials like the Hawaiian Hula Kalua Pork with banana chips and pickled cucumbers."
+      "description": "Slow-smoked BBQ from a West End staple \u2014 pulled pork sandwiches, ribs, and rotating specials like the Hawaiian Hula Kalua Pork with banana chips and pickled cucumbers."
     },
     {
       "id": "afro-deli",
@@ -1442,7 +1442,7 @@
         "mac and cheese",
         "yams"
       ],
-      "description": "Soul food comfort in a bowl — seasoned chicken over rice with collard greens, mac & cheese, and candied yams. One of the most satisfying full meals at the fair."
+      "description": "Soul food comfort in a bowl \u2014 seasoned chicken over rice with collard greens, mac & cheese, and candied yams. One of the most satisfying full meals at the fair."
     },
     {
       "id": "union-hmong-kitchen",
@@ -1577,7 +1577,7 @@
         "pickle dog",
         "pastrami"
       ],
-      "description": "Classic ballpark fare on the south side of the Grandstand — foot-long hot dogs, nachos, and the quirky Pickle Dog (a dill pickle wrapped in cream cheese and pastrami). A no-fuss crowd-pleaser."
+      "description": "Classic ballpark fare on the south side of the Grandstand \u2014 foot-long hot dogs, nachos, and the quirky Pickle Dog (a dill pickle wrapped in cream cheese and pastrami). A no-fuss crowd-pleaser."
     },
     {
       "id": "minneapple-pie",
@@ -1609,7 +1609,7 @@
         "sweet",
         "dessert"
       ],
-      "description": "A hand-held, deep-fried apple pie dusted in cinnamon sugar — a portable, flaky treat that puts a Minnesota spin on a classic dessert. Available at multiple stands throughout the fair."
+      "description": "A hand-held, deep-fried apple pie dusted in cinnamon sugar \u2014 a portable, flaky treat that puts a Minnesota spin on a classic dessert. Available at multiple stands throughout the fair."
     },
     {
       "id": "el-burrito-mercado",
@@ -1695,7 +1695,7 @@
         "fawaffle",
         "vegan"
       ],
-      "description": "Plant-based Mediterranean street food featuring creamy hummus plates, falafel, and the signature Fawaffle — falafel pressed waffle-style, served with tahini and hummus. Fully vegan-friendly."
+      "description": "Plant-based Mediterranean street food featuring creamy hummus plates, falafel, and the signature Fawaffle \u2014 falafel pressed waffle-style, served with tahini and hummus. Fully vegan-friendly."
     },
     {
       "id": "shanghai-henris",
@@ -1825,7 +1825,7 @@
         "sweet",
         "dessert"
       ],
-      "description": "Safe-to-eat edible cookie dough scooped into cups and loaded with toppings — a kid (and adult) favorite. Try the Birthday Cake Cookie Dough on a stick for a festive, portable treat."
+      "description": "Safe-to-eat edible cookie dough scooped into cups and loaded with toppings \u2014 a kid (and adult) favorite. Try the Birthday Cake Cookie Dough on a stick for a festive, portable treat."
     },
     {
       "id": "spinning-wylde",
@@ -1866,7 +1866,7 @@
         "sweet",
         "dessert"
       ],
-      "description": "Artisan cotton candy in inventive flavors, spun fresh on site. Also serves the Croffle Cloud — a croissant-waffle hybrid topped with whipped cream, fruit, and cotton candy puffs."
+      "description": "Artisan cotton candy in inventive flavors, spun fresh on site. Also serves the Croffle Cloud \u2014 a croissant-waffle hybrid topped with whipped cream, fruit, and cotton candy puffs."
     },
     {
       "id": "green-mill",
@@ -1948,7 +1948,7 @@
         "plant-based",
         "fake meat"
       ],
-      "description": "Plant-based meats from the groundbreaking Minneapolis vegan butcher shop. The Herbivorous Butcher proves fair food can be fully vegan — their Freaky Fryday and BLT are legitimately craveable."
+      "description": "Plant-based meats from the groundbreaking Minneapolis vegan butcher shop. The Herbivorous Butcher proves fair food can be fully vegan \u2014 their Freaky Fryday and BLT are legitimately craveable."
     },
     {
       "id": "bridgemans",
@@ -1990,7 +1990,7 @@
         "dairy",
         "minnesota"
       ],
-      "description": "A Minnesota ice cream institution since 1936. Bridgeman's brings over-the-top sundaes — including the legendary Lalapalooza — to multiple fair locations. All dairy, all Minnesota."
+      "description": "A Minnesota ice cream institution since 1936. Bridgeman's brings over-the-top sundaes \u2014 including the legendary Lalapalooza \u2014 to multiple fair locations. All dairy, all Minnesota."
     },
     {
       "id": "tasti-whip",
@@ -2076,7 +2076,7 @@
         "dairy",
         "sweet"
       ],
-      "description": "Hand-scooped ice cream and creative dairy desserts at the West End Market. Don't miss Grandma Doreen's Dessert Dog — ice cream sandwiched in coffee cake with strawberry-rhubarb jam, on a stick."
+      "description": "Hand-scooped ice cream and creative dairy desserts at the West End Market. Don't miss Grandma Doreen's Dessert Dog \u2014 ice cream sandwiched in coffee cake with strawberry-rhubarb jam, on a stick."
     },
     {
       "id": "grannys-apples",
@@ -2126,7 +2126,7 @@
         "lemonade",
         "sweet"
       ],
-      "description": "Whole caramel apples and fresh-squeezed lemonade — two fair essentials in one spot. Try the seasonal Green Apple Sucker Ice Cream, a tart-sweet treat that's become a fair favorite."
+      "description": "Whole caramel apples and fresh-squeezed lemonade \u2014 two fair essentials in one spot. Try the seasonal Green Apple Sucker Ice Cream, a tart-sweet treat that's become a fair favorite."
     },
     {
       "id": "loon-lake-iced-tea",
@@ -2167,7 +2167,7 @@
         "pickle",
         "drink"
       ],
-      "description": "Fresh-brewed iced tea in a wide range of flavors — from classic sweet tea to the adventurous Dill Pickle Iced Tea. A refreshing and affordable way to stay hydrated across the fairgrounds."
+      "description": "Fresh-brewed iced tea in a wide range of flavors \u2014 from classic sweet tea to the adventurous Dill Pickle Iced Tea. A refreshing and affordable way to stay hydrated across the fairgrounds."
     },
     {
       "id": "mn-farmers-union",
@@ -2251,7 +2251,7 @@
         "asian",
         "tofuego"
       ],
-      "description": "Asian-inspired vegan bites that prove plant-based fair food can be bold and delicious. The Deep-Fried Tofuego Bites — crispy tofu in a tangy spicy sauce with pineapple slaw — are a must-try."
+      "description": "Asian-inspired vegan bites that prove plant-based fair food can be bold and delicious. The Deep-Fried Tofuego Bites \u2014 crispy tofu in a tangy spicy sauce with pineapple slaw \u2014 are a must-try."
     },
     {
       "id": "gass-station-grill",
@@ -2291,7 +2291,7 @@
         "cheeseburger",
         "smashburger"
       ],
-      "description": "A retro-styled burger stand on Carnes Ave serving classic cheeseburgers and the Smashadilla — a smashed beef and Gouda creation pressed into a tortilla. Simple, satisfying, and affordable."
+      "description": "A retro-styled burger stand on Carnes Ave serving classic cheeseburgers and the Smashadilla \u2014 a smashed beef and Gouda creation pressed into a tortilla. Simple, satisfying, and affordable."
     },
     {
       "id": "coasters",
@@ -2330,7 +2330,7 @@
         "uncrustable",
         "weird"
       ],
-      "description": "Classic burgers served with a side of pure weirdness. Coasters is famous for the Uncrustaburger — a beef patty sandwiched between two fried PB&J Uncrustables. Only at the fair."
+      "description": "Classic burgers served with a side of pure weirdness. Coasters is famous for the Uncrustaburger \u2014 a beef patty sandwiched between two fried PB&J Uncrustables. Only at the fair."
     },
     {
       "id": "magdalenas-chimney",
@@ -2362,7 +2362,7 @@
         "pastry",
         "sweet"
       ],
-      "description": "Hungarian chimney cakes (kürtőskalács) — pastry spirals baked on a rotisserie until golden, then filled with soft-serve ice cream. Magdalena's brings this Eastern European street food to Minnesota."
+      "description": "Hungarian chimney cakes (k\u00fcrt\u0151skal\u00e1cs) \u2014 pastry spirals baked on a rotisserie until golden, then filled with soft-serve ice cream. Magdalena's brings this Eastern European street food to Minnesota."
     },
     {
       "id": "beans-beignets",
@@ -2446,7 +2446,7 @@
         "pizza",
         "asian"
       ],
-      "description": "Filipino lumpia (spring rolls) with creative twists — Pizza Lumpia, Ube Banana French Toast Lumpia — celebrating the Philippines' rich food culture in the Twin Cities' growing Filipino community."
+      "description": "Filipino lumpia (spring rolls) with creative twists \u2014 Pizza Lumpia, Ube Banana French Toast Lumpia \u2014 celebrating the Philippines' rich food culture in the Twin Cities' growing Filipino community."
     },
     {
       "id": "greater-tater",
@@ -2478,7 +2478,7 @@
         "fried",
         "potato"
       ],
-      "description": "Jumbo-sized tater kegs — oversized tater tots stuffed with savory fillings and deep fried until golden. Greater Tater is a new vendor making a big impression with its crispy, pillowy potato creations."
+      "description": "Jumbo-sized tater kegs \u2014 oversized tater tots stuffed with savory fillings and deep fried until golden. Greater Tater is a new vendor making a big impression with its crispy, pillowy potato creations."
     },
     {
       "id": "urban-glow-mocktails",
@@ -2529,7 +2529,7 @@
         "growler",
         "drink"
       ],
-      "description": "Artisan craft mocktails for fair-goers who want a sophisticated non-alcoholic drink option. Urban Glow serves alcohol-free dirty martinis, mojitos, and cosmopolitans — just as festive without the buzz."
+      "description": "Artisan craft mocktails for fair-goers who want a sophisticated non-alcoholic drink option. Urban Glow serves alcohol-free dirty martinis, mojitos, and cosmopolitans \u2014 just as festive without the buzz."
     },
     {
       "id": "chocolate-strawberry-cup",
@@ -2612,7 +2612,7 @@
         "donut",
         "fried"
       ],
-      "description": "A classic combo stand — fresh fried cheese curds and hot mini donuts side by side. Solem's has satisfied fairgoers craving both sweet and savory for years, with a new Triple Chocolate Donut option."
+      "description": "A classic combo stand \u2014 fresh fried cheese curds and hot mini donuts side by side. Solem's has satisfied fairgoers craving both sweet and savory for years, with a new Triple Chocolate Donut option."
     },
     {
       "id": "rutanas",
@@ -2672,7 +2672,7 @@
         "italian",
         "pepperoni"
       ],
-      "description": "Straightforward, affordable pizza by the slice — classic cheese or pepperoni. Rick's R&J Concessions keeps it simple and satisfying for those who just need a quick, no-fuss slice."
+      "description": "Straightforward, affordable pizza by the slice \u2014 classic cheese or pepperoni. Rick's R&J Concessions keeps it simple and satisfying for those who just need a quick, no-fuss slice."
     },
     {
       "id": "hansens-amusement-foods",
@@ -2743,7 +2743,7 @@
         "dairy",
         "minnesota"
       ],
-      "description": "Minnesota's own Kemps dairy brand serves soft-serve cones at the fair — smooth, creamy, and affordable. A simple pleasure from a brand fairgoers have grown up with across the state."
+      "description": "Minnesota's own Kemps dairy brand serves soft-serve cones at the fair \u2014 smooth, creamy, and affordable. A simple pleasure from a brand fairgoers have grown up with across the state."
     },
     {
       "id": "oasis-grill",
@@ -2758,7 +2758,7 @@
         {
           "name": "Somali Street Fries",
           "price": 11.0,
-          "description": "Beef suqaar on fries with garlic and jalapeño.",
+          "description": "Beef suqaar on fries with garlic and jalape\u00f1o.",
           "tags": [
             "meat",
             "spicy",
@@ -2786,7 +2786,7 @@
         "midtown",
         "global market"
       ],
-      "description": "East African street food pop-up from Midtown Global Market, rotating in late August. Somali street fries — beef suqaar on fries with garlic and jalapeño — and crispy sambusas, Aug 21–26 only."
+      "description": "East African street food pop-up from Midtown Global Market, rotating in late August. Somali street fries \u2014 beef suqaar on fries with garlic and jalape\u00f1o \u2014 and crispy sambusas, Aug 21\u201326 only."
     },
     {
       "id": "irie-jamaican",
@@ -2839,7 +2839,7 @@
         "shrimp",
         "midtown"
       ],
-      "description": "Rotating Midtown Global Market pop-up bringing Jamaican flavors to the fair Aug 27–Sept 1. Slow-cooked jerk oxtail, coconut shrimp, and a refreshing ginger hibiscus drink straight from the island."
+      "description": "Rotating Midtown Global Market pop-up bringing Jamaican flavors to the fair Aug 27\u2013Sept 1. Slow-cooked jerk oxtail, coconut shrimp, and a refreshing ginger hibiscus drink straight from the island."
     },
     {
       "id": "minnesota-wine-country",
@@ -2885,8 +2885,8 @@
       "name": "Leinie Lodge",
       "category": "drink",
       "subcategory": "alcoholic",
-      "location_description": "1600 Cooper St — the Leinie Lodge Bandshell lawn (Cooper & Lee)",
-      "nearest_building_id": "leinie-lodge-bandshell",
+      "location_description": "1600 Cooper St \u2014 the Leinie Lodge Bandshell lawn (Cooper & Lee)",
+      "nearest_building_id": "luther-auto-bandshell",
       "latitude": 44.9789,
       "longitude": -93.174,
       "menu": [
@@ -2919,7 +2919,7 @@
         "shandy",
         "bandshell"
       ],
-      "description": "Beer and live music at the Leinenkugel's Bandshell lawn. Sip a Summer Shandy or sample a beer flight in an open-air setting — the Leinie Lodge is one of the fair's best spots to relax and catch live entertainment."
+      "description": "Beer and live music at the Leinenkugel's Bandshell lawn. Sip a Summer Shandy or sample a beer flight in an open-air setting \u2014 the Leinie Lodge is one of the fair's best spots to relax and catch live entertainment."
     },
     {
       "id": "cafe-caribe",
@@ -2983,7 +2983,7 @@
     },
     {
       "id": "french-creperie",
-      "name": "French Créperie",
+      "name": "French Cr\u00e9perie",
       "category": "food",
       "subcategory": "french",
       "location_description": "International Bazaar",
@@ -3020,7 +3020,7 @@
         "nutella",
         "bazaar"
       ],
-      "description": "Authentic French crepes made to order at the International Bazaar — sweet Nutella-banana or savory ham and cheese. A light, elegant option in a fair full of deep-fried everything."
+      "description": "Authentic French crepes made to order at the International Bazaar \u2014 sweet Nutella-banana or savory ham and cheese. A light, elegant option in a fair full of deep-fried everything."
     },
     {
       "id": "minnesota-state-fair-wear",
@@ -3028,7 +3028,7 @@
       "category": "merch",
       "subcategory": "souvenir",
       "location_description": "1677 Dan Patch Ave (Visitors Plaza)",
-      "nearest_building_id": "visitors-plaza",
+      "nearest_building_id": "merch-market",
       "latitude": 44.9794,
       "longitude": -93.1696,
       "menu": [
@@ -3124,7 +3124,7 @@
       "menu": [
         {
           "name": "Homemade Pie",
-          "description": "Fresh-baked pies — a Hamline Church signature since 1897. Selection rotates daily.",
+          "description": "Fresh-baked pies \u2014 a Hamline Church signature since 1897. Selection rotates daily.",
           "tags": [
             "sweet",
             "dessert",
@@ -3134,7 +3134,7 @@
         },
         {
           "name": "Full Plate Breakfast",
-          "description": "Eggs, meat, hash browns, toast — served 7 AM until they sell out.",
+          "description": "Eggs, meat, hash browns, toast \u2014 served 7 AM until they sell out.",
           "tags": [
             "meat",
             "savory"
@@ -3142,7 +3142,7 @@
         },
         {
           "name": "Hot Sandwich Plate",
-          "description": "Rotating hot sandwiches with sides — homestyle cooking, daily menu.",
+          "description": "Rotating hot sandwiches with sides \u2014 homestyle cooking, daily menu.",
           "tags": [
             "meat",
             "savory"
@@ -3150,15 +3150,321 @@
         },
         {
           "name": "Coffee",
-          "description": "Bottomless cup — a fairgoer staple.",
+          "description": "Bottomless cup \u2014 a fairgoer staple.",
           "tags": [
             "drink",
             "non_alcoholic"
           ]
         }
       ],
-      "_notes": "Longest consecutively running concession at the MN State Fair — since 1897. Operated by volunteers from Hamline United Methodist Church. Verified active 2025. Open 7 AM – 9 PM (8 PM Labor Day).",
+      "_notes": "Longest consecutively running concession at the MN State Fair \u2014 since 1897. Operated by volunteers from Hamline United Methodist Church. Verified active 2025. Open 7 AM \u2013 9 PM (8 PM Labor Day).",
       "description": "The oldest continuously-running concession at the fair, serving since 1897. Homemade pies, hotdishes, and egg coffee prepared by Hamline United Methodist Church volunteers."
+    },
+    {
+      "id": "que-viet",
+      "name": "Que Viet Concessions",
+      "category": "food",
+      "subcategory": "asian",
+      "description": "Vietnamese-American family recipes since 1980. Famous for their giant egg roll on a stick, garlic cream cheese wontons, crispy spring rolls, and Vietnamese iced coffee. One of the fair's most beloved vendors \u2014 earned $615K in 2024 alone. Family-owned and operated.",
+      "location_description": "East side of Cooper St near Dan Patch Ave",
+      "nearest_building_id": "food-building",
+      "is_new": false,
+      "cash_only": false,
+      "accepts_cards": true,
+      "keywords": [
+        "vietnamese",
+        "egg rolls",
+        "wontons",
+        "spring rolls",
+        "asian",
+        "coffee",
+        "iced coffee",
+        "que viet"
+      ],
+      "menu": [
+        {
+          "name": "Giant Egg Roll on a Stick",
+          "price_cents": 800,
+          "tags": [
+            "on_a_stick"
+          ]
+        },
+        {
+          "name": "Garlic Cream Cheese Wontons",
+          "price_cents": 900,
+          "tags": []
+        },
+        {
+          "name": "Vietnamese Iced Coffee",
+          "price_cents": 700,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "cheese-on-a-stick-lemonade",
+      "name": "Cheese on-a-Stick & Fresh Squeezed Lemonade",
+      "category": "food",
+      "subcategory": "snack",
+      "description": "A 50+ year Minnesota State Fair icon. Choose jalape\u00f1o or Swiss cheese deep-fried on a stick, paired with hand-squeezed fresh lemonade. One of the most photographed fair foods. Vegetarian-friendly.",
+      "location_description": "West side of Nelson St",
+      "nearest_building_id": "food-building",
+      "is_new": false,
+      "cash_only": false,
+      "accepts_cards": true,
+      "keywords": [
+        "cheese",
+        "stick",
+        "lemonade",
+        "fried cheese",
+        "jalapeno",
+        "swiss",
+        "vegetarian",
+        "on_a_stick"
+      ],
+      "menu": [
+        {
+          "name": "Jalape\u00f1o Cheese on a Stick",
+          "price_cents": 700,
+          "tags": [
+            "on_a_stick",
+            "vegetarian"
+          ]
+        },
+        {
+          "name": "Swiss Cheese on a Stick",
+          "price_cents": 700,
+          "tags": [
+            "on_a_stick",
+            "vegetarian"
+          ]
+        },
+        {
+          "name": "Fresh Squeezed Lemonade",
+          "price_cents": 500,
+          "tags": [
+            "vegetarian",
+            "vegan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dukes-poutine",
+      "name": "Duke's Poutine",
+      "category": "food",
+      "subcategory": "canadian",
+      "description": "The only poutine at the fair \u2014 Quebec-style hand-cut fries loaded with fresh cheese curds and rich gravy. Available in classic and loaded variations. Operating Minnesota/Iowa/Wisconsin fairs since 2010. Uniquely Canadian at an American state fair.",
+      "location_description": "Multiple fair locations",
+      "is_new": false,
+      "cash_only": false,
+      "accepts_cards": true,
+      "keywords": [
+        "poutine",
+        "fries",
+        "cheese curds",
+        "gravy",
+        "canadian",
+        "duke"
+      ],
+      "menu": [
+        {
+          "name": "Classic Poutine",
+          "price_cents": 1200,
+          "tags": []
+        },
+        {
+          "name": "Loaded Poutine",
+          "price_cents": 1500,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "kosharina",
+      "name": "Kosharina Egyptian Cuisine",
+      "category": "food",
+      "subcategory": "middle_eastern",
+      "description": "The only Egyptian cuisine at the fair. Koshari \u2014 Egypt's national dish \u2014 is a hearty, satisfying vegan blend of rice, pasta, chickpeas, lentils, caramelized onions, and spiced tomato sauce. Hibiscus iced tea and other Egyptian beverages available.",
+      "location_description": "South of Grandstand under the Grandstand Ramp",
+      "nearest_building_id": "grandstand",
+      "is_new": false,
+      "cash_only": false,
+      "accepts_cards": true,
+      "keywords": [
+        "egyptian",
+        "koshari",
+        "vegan",
+        "vegetarian",
+        "lentils",
+        "chickpeas",
+        "middle eastern",
+        "hibiscus"
+      ],
+      "menu": [
+        {
+          "name": "Koshari Bowl",
+          "price_cents": 1200,
+          "tags": [
+            "vegan",
+            "vegetarian",
+            "gluten_free"
+          ]
+        },
+        {
+          "name": "Hibiscus Iced Tea",
+          "price_cents": 600,
+          "tags": [
+            "vegan",
+            "vegetarian"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chans-eatery",
+      "name": "Chan's Eatery",
+      "category": "food",
+      "subcategory": "korean",
+      "description": "Korean corndogs done right \u2014 hot dogs and mozzarella dipped in a crispy panko batter, with optional Hot Cheetos coating for heat lovers. Plus mochi donuts in 8 rotating varieties and boba tea. One of the highest-buzz new vendors from 2024, back for 2026.",
+      "location_description": "East side of Underwood St between Murphy & Lee Ave",
+      "is_new": false,
+      "cash_only": false,
+      "accepts_cards": true,
+      "keywords": [
+        "korean",
+        "corndog",
+        "mochi",
+        "donuts",
+        "boba",
+        "tea",
+        "hot cheetos",
+        "panko"
+      ],
+      "menu": [
+        {
+          "name": "Korean Corndog",
+          "price_cents": 900,
+          "tags": []
+        },
+        {
+          "name": "Mochi Donut",
+          "price_cents": 500,
+          "tags": [
+            "vegetarian"
+          ]
+        },
+        {
+          "name": "Boba Tea",
+          "price_cents": 700,
+          "tags": [
+            "vegetarian"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libby-ice-cream",
+      "name": "Libby's Ice Cream & Co.",
+      "category": "food",
+      "subcategory": "ice_cream",
+      "description": "2025 Best Awards winner. Soft serve in 16 flavors, shakes, sundaes, and the iconic frozen chocolate-dipped banana on a stick. Open 9 AM\u201311 PM \u2014 stays open later than most fair vendors. Under the Grandstand Ramp on the south side.",
+      "location_description": "South of Grandstand, under the Grandstand Ramp",
+      "nearest_building_id": "grandstand",
+      "is_new": false,
+      "cash_only": false,
+      "accepts_cards": true,
+      "keywords": [
+        "ice cream",
+        "soft serve",
+        "frozen banana",
+        "sundae",
+        "malt",
+        "shake",
+        "16 flavors"
+      ],
+      "menu": [
+        {
+          "name": "Soft Serve Cone (16 flavors)",
+          "price_cents": 700,
+          "tags": [
+            "vegetarian"
+          ]
+        },
+        {
+          "name": "Chocolate-Dipped Frozen Banana on a Stick",
+          "price_cents": 800,
+          "tags": [
+            "vegetarian",
+            "on_a_stick"
+          ]
+        },
+        {
+          "name": "Malt or Shake",
+          "price_cents": 1000,
+          "tags": [
+            "vegetarian"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "el-sol-mexican",
+      "name": "El Sol Mexican Foods",
+      "category": "food",
+      "subcategory": "mexican",
+      "description": "Classic Mexican street food from a long-running fair vendor. Tacos, nachos, and Mexican rice plates. Vegetarian and meat options available. Open 9 AM\u20139 PM.",
+      "location_description": "Multiple fair locations",
+      "is_new": false,
+      "cash_only": false,
+      "accepts_cards": true,
+      "keywords": [
+        "mexican",
+        "tacos",
+        "nachos",
+        "rice",
+        "beans",
+        "vegetarian"
+      ],
+      "menu": []
+    },
+    {
+      "id": "paella-depot",
+      "name": "Paella Depot",
+      "category": "food",
+      "subcategory": "spanish",
+      "description": "Authentic chicken and chorizo paella cooked in a giant traditional pan, served with aguas frescas in 6 flavors. All menu items are gluten-free and dairy-free. A 2024 debut that earned a return for 2026.",
+      "location_description": "South side of Judson Ave between Clough & Nelson St",
+      "is_new": false,
+      "cash_only": false,
+      "accepts_cards": true,
+      "keywords": [
+        "paella",
+        "spanish",
+        "gluten free",
+        "dairy free",
+        "rice",
+        "chorizo",
+        "chicken",
+        "aguas frescas"
+      ],
+      "menu": [
+        {
+          "name": "Chicken & Chorizo Paella",
+          "price_cents": 1400,
+          "tags": [
+            "gluten_free"
+          ]
+        },
+        {
+          "name": "Aguas Frescas",
+          "price_cents": 600,
+          "tags": [
+            "gluten_free",
+            "vegan"
+          ]
+        }
+      ]
     }
   ]
 }

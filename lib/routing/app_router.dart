@@ -7,7 +7,6 @@ import '../features/home/home_screen.dart';
 import '../features/map/map_screen.dart';
 import '../features/news/news_screen.dart';
 import '../features/personas/persona_picker_screen.dart';
-import '../features/plan/plan_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/today/today_screen.dart';
 import 'fair_shell.dart';
@@ -27,7 +26,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/map',
             name: 'map',
-            builder: (context, state) => const MapScreen(),
+            builder: (context, state) {
+              final focusId = state.uri.queryParameters['focus'];
+              return MapScreen(initialFocusId: focusId);
+            },
           ),
           GoRoute(
             path: '/directory',
@@ -48,11 +50,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/news',
             name: 'news',
             builder: (context, state) => const NewsScreen(),
-          ),
-          GoRoute(
-            path: '/plan',
-            name: 'plan',
-            builder: (context, state) => const PlanScreen(),
           ),
           GoRoute(
             path: '/persona',

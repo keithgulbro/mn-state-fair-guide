@@ -47,7 +47,9 @@ class NewsService {
     ),
   ];
 
-  /// Returns a sorted (newest-first) deduplicated list of news items.
+  /// Returns a sorted, deduplicated list of news items.
+  /// Official announcements are pinned above general press coverage;
+  /// within each tier items are ordered newest-first.
   /// Cache TTL is `_refreshAfter`; pass `force: true` for pull-to-refresh.
   Future<List<NewsItem>> fetch({bool force = false}) async {
     final prefs = await SharedPreferences.getInstance();
@@ -69,27 +71,36 @@ class NewsService {
       }
     }
 
-    // RSS feeds (especially "search-style" URLs) often return outlets'
-    // FULL feed if the search parameter is ignored. Filter for items that
-    // actually mention the Fair before we let them on the screen — otherwise
-    // a Fair app shows random crime stories.
+    // RSS feeds (especially "search-style" URLs) often return an outlet's
+    // full feed if the search parameter is ignored. Filter for items that
+    // actually mention the Fair — otherwise a Fair app shows random stories.
     final relevant = results.where(_isFairRelevant).toList();
 
     // Bundled seed (curated stories) — always merge in so the screen has
     // useful content even when networks are offline (the user is likely on
-    // crowded fair Wi-Fi or weak LTE).
+    // crowded fair Wi-Fi or weak LTE). Seed items pass the relevance gate
+    // by definition, so skip the filter for them.
     relevant.addAll(await _loadSeed());
 
     final deduped = _dedupe(relevant);
-    deduped.sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
+    // Official MN State Fair announcements always appear before general press.
+    // Within each tier the list is newest-first.
+    deduped.sort((a, b) {
+      final tagRank = _tagRank(a.tag).compareTo(_tagRank(b.tag));
+      if (tagRank != 0) return tagRank;
+      return b.publishedAt.compareTo(a.publishedAt);
+    });
 
     await _writeCache(prefs, deduped);
     return deduped;
   }
 
+  /// Priority rank for the tag field — lower value sorts first.
+  static int _tagRank(String tag) => tag == 'official' ? 0 : 1;
+
   /// A news item is "Fair-relevant" if its title or summary mentions any of
-  /// these keywords (case-insensitive). The Official Fair source bypasses
-  /// the filter (everything they publish is on-topic by definition).
+  /// these keywords (case-insensitive). Official-source items bypass the
+  /// filter — everything they publish is on-topic by definition.
   static const _fairKeywords = <String>{
     'state fair',
     'great minnesota',
@@ -116,17 +127,11 @@ class NewsService {
   };
 
   static bool _isFairRelevant(NewsItem n) {
-    // Official-source items always allowed.
-    if (n.source.toLowerCase().contains('state fair') ||
-        n.tag == 'official') {
+    if (n.source.toLowerCase().contains('state fair') || n.tag == 'official') {
       return true;
     }
-    final haystack =
-        '${n.title.toLowerCase()} ${n.summary.toLowerCase()}';
-    for (final kw in _fairKeywords) {
-      if (haystack.contains(kw)) return true;
-    }
-    return false;
+    final haystack = '${n.title.toLowerCase()} ${n.summary.toLowerCase()}';
+    return _fairKeywords.any(haystack.contains);
   }
 
   // ---- helpers ---------------------------------------------------------

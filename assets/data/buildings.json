@@ -598,8 +598,8 @@
       "category": "exhibit",
       "description": "Opened in 2014, this exhibit hall tells the 150+ year story of the Minnesota State Fair with photos, video, and artifacts.",
       "address": "1841 Dan Patch Ave",
-      "latitude": 44.9808,
-      "longitude": -93.1715,
+      "latitude": 44.98135,
+      "longitude": -93.17628,
       "polygon": [
         [
           44.9791,
@@ -749,8 +749,8 @@
       "name": "FAN Central",
       "category": "info",
       "description": "Fair information center where you can ask questions and get the daily schedule.",
-      "latitude": 44.9794,
-      "longitude": -93.1696
+      "latitude": 44.98079,
+      "longitude": -93.17097
     },
     {
       "id": "friends-of-the-fair-pavilion",
@@ -765,8 +765,8 @@
       "name": "J.V. Bailey House",
       "category": "info",
       "description": "Historic 1916 cottage that's now the office of the State Fair Foundation. Originally a superintendent's residence.",
-      "latitude": 44.98,
-      "longitude": -93.1715,
+      "latitude": 44.9791,
+      "longitude": -93.16837,
       "year_built": 1916
     },
     {
@@ -793,8 +793,8 @@
       "category": "stage",
       "description": "Free concerts all day at the Schilling Amphitheater on the west side of the fair. Named the Pryes Stage (Pryes Brewing, Minneapolis) for 2026 \u2014 previously Schell's Stage. Outdoor lawn seating, great for relaxing while enjoying live music.",
       "address": "1839 W Dan Patch Ave",
-      "latitude": 44.9794,
-      "longitude": -93.1731
+      "latitude": 44.98158,
+      "longitude": -93.1776
     },
     {
       "id": "luther-auto-bandshell",
@@ -802,8 +802,8 @@
       "category": "stage",
       "description": "Free live music all day on the Bandshell stage \u2014 one of the best spots at the fair. The nightly \"Bandshell Tonight\" headliner slot starts at 8:30 PM. Lawn seating, great for families. West end of the fairgrounds near the Pryes Stage at Schilling Amphitheater. Previously known as Leinie Lodge Bandshell (until 2026) and Luther Auto Bandshell (new 2026 sponsor).",
       "address": "1302 Cooper St",
-      "latitude": 44.9789,
-      "longitude": -93.174
+      "latitude": 44.9802,
+      "longitude": -93.1716
     },
     {
       "id": "dan-patch-stage",
@@ -902,8 +902,8 @@
       "name": "Adventure Park",
       "category": "ride",
       "description": "Thrill-ride zone with extreme attractions like SkyFlyer, Slingshot, and bungee jump.",
-      "latitude": 44.9785,
-      "longitude": -93.1715
+      "latitude": 44.98033,
+      "longitude": -93.17489
     },
     {
       "id": "skyride-east",
@@ -974,24 +974,24 @@
       "name": "Carousel",
       "category": "ride",
       "description": "Classic painted-horse merry-go-round perfect for little kids.",
-      "latitude": 44.9799,
-      "longitude": -93.17
+      "latitude": 44.98073,
+      "longitude": -93.17284
     },
     {
       "id": "haunted-house",
       "name": "Haunted House",
       "category": "ride",
       "description": "Walk-through scary attraction. Open only during fair days.",
-      "latitude": 44.9787,
-      "longitude": -93.1682
+      "latitude": 44.97827,
+      "longitude": -93.1703
     },
     {
       "id": "butterfly-house",
       "name": "Butterfly House",
       "category": "exhibit",
       "description": "Walk through a tent filled with hundreds of live butterflies landing on you.",
-      "latitude": 44.9802,
-      "longitude": -93.1715
+      "latitude": 44.98156,
+      "longitude": -93.17081
     },
     {
       "id": "krazy-maze",
@@ -1023,8 +1023,8 @@
       "category": "food",
       "description": "Fresh sweet corn roasted over coals and slathered in butter. A fair classic.",
       "address": "1722 Dan Patch Ave",
-      "latitude": 44.9794,
-      "longitude": -93.1709
+      "latitude": 44.98084,
+      "longitude": -93.1716
     },
     {
       "id": "lulus-public-house",
@@ -1032,8 +1032,8 @@
       "category": "food",
       "description": "Big sit-down restaurant and bar at West End Market with sandwiches, beers, and live music.",
       "address": "1843 W Dan Patch Ave",
-      "latitude": 44.9794,
-      "longitude": -93.1733
+      "latitude": 44.9812,
+      "longitude": -93.17762
     },
     {
       "id": "blue-barn",
@@ -1041,8 +1041,8 @@
       "category": "food",
       "description": "Picturesque blue barn-themed restaurant in West End Market with farm-to-fair dishes.",
       "address": "1839 Dan Patch Ave",
-      "latitude": 44.9794,
-      "longitude": -93.1731
+      "latitude": 44.98111,
+      "longitude": -93.17608
     },
     {
       "id": "hangar",
@@ -1066,8 +1066,8 @@
       "name": "Mancini's al Fresco",
       "category": "food",
       "description": "Outdoor patio version of the legendary West 7th steakhouse. Steak sandwiches, pasta, and live music.",
-      "latitude": 44.9798,
-      "longitude": -93.1705
+      "latitude": 44.9801,
+      "longitude": -93.17174
     },
     {
       "id": "giggles-campfire-grill",
@@ -1090,8 +1090,8 @@
       "name": "Commissary Building",
       "category": "service",
       "description": "WPA-era 1938 supply warehouse for fair operations. Not generally open to the public.",
-      "latitude": 44.98,
-      "longitude": -93.1722,
+      "latitude": 44.97943,
+      "longitude": -93.17449,
       "year_built": 1938
     },
     {
@@ -1107,8 +1107,8 @@
       "name": "KARE 11 TV Barn",
       "category": "stage",
       "description": "Live local news broadcasts and cooking demos from KARE 11.",
-      "latitude": 44.9794,
-      "longitude": -93.1705
+      "latitude": 44.97913,
+      "longitude": -93.1718
     },
     {
       "id": "kstp-stage",
@@ -1585,8 +1585,8 @@
       "category": "service",
       "description": "East-side police substation for quick assistance on the Cosgrove St corridor. For emergencies dial 911.",
       "address": "1321 Cosgrove St",
-      "latitude": 44.9787,
-      "longitude": -93.1682,
+      "latitude": 44.98069,
+      "longitude": -93.16837,
       "wheelchair_accessible": true,
       "alt_names": [
         "Police",
