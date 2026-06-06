@@ -1609,6 +1609,254 @@
       "location_building_id": "cosgrove-stage",
       "description": "Cultural and dance performances all day on the Cosgrove Stage. Features 3 different groups per day including Irish dance, polka, salsa, folk dance, and more. Free with fair admission \u2014 check the daily schedule at the stage.",
       "free_or_ticketed": "free"
+    },
+    {
+      "id": "potted-plant-show",
+      "name": "Potted Plant Show \u2014 MN State Horticultural Society",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "date_end": "2026-08-28",
+      "location_building_id": "agriculture-horticulture-building",
+      "description": "Potted Plant Show \u2014 MN State Horticultural Society. Live flowers and arrangements on display and judged in the Agriculture Horticulture Building. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "flowers",
+        "horticulture",
+        "garden",
+        "ag-hort",
+        "exhibit",
+        "free"
+      ]
+    },
+    {
+      "id": "african-violet-show",
+      "name": "African Violet Society Show",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "date_end": "2026-08-28",
+      "location_building_id": "agriculture-horticulture-building",
+      "description": "African Violet Society Show. Live flowers and arrangements on display and judged in the Agriculture Horticulture Building. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "flowers",
+        "horticulture",
+        "garden",
+        "ag-hort",
+        "exhibit",
+        "free"
+      ]
+    },
+    {
+      "id": "gladiolus-society-show",
+      "name": "Minnesota Gladiolus Society Show",
+      "category": "exhibit",
+      "date": "2026-08-29",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "date_end": "2026-08-30",
+      "location_building_id": "agriculture-horticulture-building",
+      "description": "Minnesota Gladiolus Society Show. Live flowers and arrangements on display and judged in the Agriculture Horticulture Building. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "flowers",
+        "horticulture",
+        "garden",
+        "ag-hort",
+        "exhibit",
+        "free"
+      ]
+    },
+    {
+      "id": "state-fair-flower-show",
+      "name": "Minnesota State Fair Flower Show",
+      "category": "exhibit",
+      "date": "2026-08-31",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "date_end": "2026-09-01",
+      "location_building_id": "agriculture-horticulture-building",
+      "description": "Minnesota State Fair Flower Show. Live flowers and arrangements on display and judged in the Agriculture Horticulture Building. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "flowers",
+        "horticulture",
+        "garden",
+        "ag-hort",
+        "exhibit",
+        "free"
+      ]
+    },
+    {
+      "id": "garden-club-mpls-show",
+      "name": "Garden Club of Minneapolis Show",
+      "category": "exhibit",
+      "date": "2026-09-02",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "date_end": "2026-09-03",
+      "location_building_id": "agriculture-horticulture-building",
+      "description": "Garden Club of Minneapolis Show. Live flowers and arrangements on display and judged in the Agriculture Horticulture Building. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "flowers",
+        "horticulture",
+        "garden",
+        "ag-hort",
+        "exhibit",
+        "free"
+      ]
+    },
+    {
+      "id": "orchid-society-show",
+      "name": "Orchid Society of Minnesota Show",
+      "category": "exhibit",
+      "date": "2026-09-04",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "date_end": "2026-09-05",
+      "location_building_id": "agriculture-horticulture-building",
+      "description": "Orchid Society of Minnesota Show. Live flowers and arrangements on display and judged in the Agriculture Horticulture Building. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "flowers",
+        "horticulture",
+        "garden",
+        "ag-hort",
+        "exhibit",
+        "free"
+      ]
+    },
+    {
+      "id": "bonsai-society-show",
+      "name": "Minnesota Bonsai Society Show",
+      "category": "exhibit",
+      "date": "2026-09-04",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "date_end": "2026-09-05",
+      "location_building_id": "agriculture-horticulture-building",
+      "description": "Minnesota Bonsai Society Show. Live flowers and arrangements on display and judged in the Agriculture Horticulture Building. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "flowers",
+        "horticulture",
+        "garden",
+        "ag-hort",
+        "exhibit",
+        "free"
+      ]
+    },
+    {
+      "id": "dahlia-society-show",
+      "name": "Minnesota Dahlia Society Show",
+      "category": "exhibit",
+      "date": "2026-09-06",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "date_end": "2026-09-07",
+      "location_building_id": "agriculture-horticulture-building",
+      "description": "Minnesota Dahlia Society Show. Live flowers and arrangements on display and judged in the Agriculture Horticulture Building. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "flowers",
+        "horticulture",
+        "garden",
+        "ag-hort",
+        "exhibit",
+        "free"
+      ]
+    },
+    {
+      "id": "fine-arts-exhibition",
+      "name": "Fine Arts Exhibition (Daily)",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "recurrence": "daily",
+      "recurrence_end": "2026-09-07",
+      "location_building_id": "fine-arts-center",
+      "description": "Minnesota's largest juried art exhibition with 300+ works across 8 fine arts categories including photography, ceramics, painting, sculpture, textiles, and drawing. Works are available for purchase. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "art",
+        "photography",
+        "fine arts",
+        "exhibition",
+        "painting",
+        "sculpture",
+        "free"
+      ]
+    },
+    {
+      "id": "creative-activities-display",
+      "name": "Creative Activities Exhibits (Daily)",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "recurrence": "daily",
+      "recurrence_end": "2026-09-07",
+      "location_building_id": "creative-activities-building",
+      "description": "8,000+ items on display including award-winning quilts, baked goods, canned and preserved foods, needlecraft, woodworking, handcrafts, and garment making. One of the largest competitive exhibitions at the fair. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "quilts",
+        "baking",
+        "crafts",
+        "canning",
+        "woodworking",
+        "sewing",
+        "creative",
+        "exhibit",
+        "free"
+      ]
+    },
+    {
+      "id": "ffa-dairy-cattle-judging",
+      "name": "FFA Dairy Cattle Judging & Showmanship",
+      "category": "competition",
+      "date": "2026-08-30",
+      "start_time": "08:30",
+      "end_time": "12:00",
+      "location_building_id": "compeer-arena",
+      "description": "FFA youth compete in dairy cattle judging and showmanship at Compeer Arena (North Ring). Open to spectators \u2014 free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "FFA",
+        "dairy",
+        "cattle",
+        "judging",
+        "livestock",
+        "competition",
+        "free"
+      ]
+    },
+    {
+      "id": "crop-art-display",
+      "name": "Crop Art & Scarecrow Display (Daily)",
+      "category": "exhibit",
+      "date": "2026-08-27",
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "recurrence": "daily",
+      "recurrence_end": "2026-09-07",
+      "location_building_id": "agriculture-horticulture-building",
+      "description": "Intricate portraits and scenes created from Minnesota-grown seeds, stems, and plant parts \u2014 one of the oldest and most beloved fair traditions. Nearly 700 entries on display. Judging happens after the fair ends; winners announced Sep 10-11. Free with fair admission.",
+      "free_or_ticketed": "free",
+      "keywords": [
+        "crop art",
+        "seed art",
+        "scarecrow",
+        "ag-hort",
+        "exhibit",
+        "Minnesota",
+        "free"
+      ]
     }
   ]
 }

@@ -53,21 +53,21 @@ class PlanScreen extends ConsumerWidget {
     ),
     _GateEntry(
       number: 16,
-      name: 'Gate 16',
-      landmark: 'Como & Snelling — Transit Hub',
+      name: 'Gate 16 (Transit Hub)',
+      landmark: 'Randall Ave — West End',
       detail:
-          'Where Park & Ride buses, Metro Transit and Express buses drop off.',
-      latitude: 44.9802,
-      longitude: -93.1707,
+          'West End Transit Hub (1710 Randall Ave). All Park & Ride buses, Metro Transit, Express buses, and charter buses drop off here.',
+      latitude: 44.9804,
+      longitude: -93.1777,
     ),
     _GateEntry(
-      number: 18,
-      name: 'Gate 18',
-      landmark: 'Larpenteur & Cleveland',
+      number: 7,
+      name: 'Gate 7',
+      landmark: 'Como Ave (South)',
       detail:
-          'Northwest corner — closest to the Machinery Hill lot (lot-machinery-hill). Quieter morning entry.',
-      latitude: 44.9820,
-      longitude: -93.1740,
+          'South entrance off Como Ave. Closest to Como Ave South parking lots.',
+      latitude: 44.9773,
+      longitude: -93.1701,
     ),
   ];
 

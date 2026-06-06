@@ -139,7 +139,7 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
                     const SizedBox(height: 12),
                     SearchBarField(
                       controller: _controller,
-                      hintText: 'Try "cheese curds" or "Weird Al"',
+                      hintText: 'Try "parking", "4-H", "on a stick"...',
                       onChanged: _onSearchChanged,
                       onSubmit: _onSearchSubmit,
                       onClear: () => _onSearchChanged(''),
@@ -275,7 +275,7 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
   String _resultCountText(int n, String query) {
     if (n == 0) return 'No results for "$query".';
     final word = n == 1 ? 'result' : 'results';
-    return '$n $word for "$query"';
+    return '$n $word';
   }
 
   List<Widget> _buildIdleSlivers(BuildContext context) {
@@ -574,6 +574,24 @@ const List<_CategoryTileSpec> _kCategoryTiles = [
     color: FairColors.lakeBlue,
     fg: Colors.white,
     query: 'beer drinks bar',
+  ),
+  _CategoryTileSpec(
+    label: '4-H',
+    subtitle: 'Youth exhibits & livestock',
+    icon: Symbols.emoji_events_rounded,
+    categoryKey: 'livestock',
+    color: const Color(0xFF2E6B45),
+    fg: Colors.white,
+    query: '4-H youth livestock purple ribbon exhibit',
+  ),
+  _CategoryTileSpec(
+    label: 'Parking',
+    subtitle: 'Lots, gates, accessible spots',
+    icon: Symbols.local_parking_rounded,
+    categoryKey: 'parking',
+    color: FairColors.info,
+    fg: Colors.white,
+    query: 'parking lot gate entrance',
   ),
 ];
 
