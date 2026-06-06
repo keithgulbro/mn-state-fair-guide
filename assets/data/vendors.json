@@ -25,7 +25,7 @@
       "menu": [
         {
           "name": "Bucket of Cookies",
-          "price": 19.0,
+          "price": 20.0,
           "description": "Warm chocolate chip cookies piled high in a souvenir bucket - thousands of cookies!",
           "tags": [
             "sweet",
@@ -48,7 +48,7 @@
         },
         {
           "name": "All-You-Can-Drink Milk",
-          "price": 4.0,
+          "price": 3.0,
           "description": "Bottomless glass of cold milk to wash down those cookies.",
           "tags": [
             "drink",
@@ -86,7 +86,7 @@
       "menu": [
         {
           "name": "Bucket of Cookies",
-          "price": 19.0,
+          "price": 20.0,
           "description": "Warm chocolate chip cookies piled high.",
           "tags": [
             "sweet",
@@ -135,7 +135,7 @@
       "menu": [
         {
           "name": "Bucket of Cookies",
-          "price": 19.0,
+          "price": 20.0,
           "description": "Warm chocolate chip cookies in a bucket.",
           "tags": [
             "sweet",
@@ -184,7 +184,7 @@
       "menu": [
         {
           "name": "Pronto Pup",
-          "price": 5.0,
+          "price": 7.0,
           "description": "The original Pronto Pup \u2014 a hot dog dipped in a pancake-flour batter (NOT cornmeal), deep fried. A Minnesota State Fair institution since 1947.",
           "tags": [
             "meat",
@@ -755,7 +755,7 @@
       "menu": [
         {
           "name": "Roasted Corn on the Cob",
-          "price": 5.0,
+          "price": 5.5,
           "description": "Sweet Minnesota corn roasted over coals and slathered in butter.",
           "tags": [
             "vegetarian",
@@ -936,7 +936,7 @@
       "menu": [
         {
           "name": "Malt",
-          "price": 6.0,
+          "price": 9.0,
           "description": "Hand-mixed malt shake.",
           "tags": [
             "sweet",
@@ -965,7 +965,7 @@
         },
         {
           "name": "All-You-Can-Drink Milk",
-          "price": 4.0,
+          "price": 3.0,
           "description": "Bottomless glass of cold Minnesota milk.",
           "tags": [
             "drink",

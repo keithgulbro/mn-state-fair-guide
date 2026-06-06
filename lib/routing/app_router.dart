@@ -5,6 +5,7 @@ import '../features/ai_assistant/ask_screen.dart';
 import '../features/directory/directory_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/map/map_screen.dart';
+import '../features/plan/plan_screen.dart';
 import '../features/news/news_screen.dart';
 import '../features/personas/persona_picker_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -55,6 +56,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/persona',
             name: 'persona',
             builder: (context, state) => const PersonaPickerScreen(),
+          ),
+          GoRoute(
+            path: '/plan',
+            builder: (context, state) => const PlanScreen(),
           ),
           GoRoute(
             path: '/settings',

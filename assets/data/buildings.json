@@ -598,8 +598,8 @@
       "category": "exhibit",
       "description": "Opened in 2014, this exhibit hall tells the 150+ year story of the Minnesota State Fair with photos, video, and artifacts.",
       "address": "1841 Dan Patch Ave",
-      "latitude": 44.98135,
-      "longitude": -93.17628,
+      "latitude": 44.982,
+      "longitude": -93.1793,
       "polygon": [
         [
           44.9791,
@@ -689,8 +689,8 @@
       "category": "entertainment",
       "description": "Indoor event space on the north end of the fairgrounds. Hosts shopping, live music, and special programming.",
       "address": "1660 Murphy Ave",
-      "latitude": 44.9804,
-      "longitude": -93.1697,
+      "latitude": 44.98764,
+      "longitude": -93.16906,
       "polygon": [
         [
           44.9801,
@@ -739,8 +739,8 @@
       "name": "Kemps Little Farm Hands",
       "category": "exhibit",
       "description": "A free agricultural education exhibit for children ages 3\u201310 at the corner of Wright Ave & Underwood St. Kids put on work aprons, harvest crops in the 'Field of Knowledge' (sugar beets, wheat, corn, sunflowers), tend animals, and use their 'earnings' to shop at a simulated farmers market. Open all 12 fair days, 8 AM\u20137 PM. NOT affiliated with 4-H \u2014 run by the State Fair with sponsors Kemps, Cub Foods, Cargill, and MN Corn Growers. One of the most popular free activities for families.",
-      "latitude": 44.9788,
-      "longitude": -93.1715,
+      "latitude": 44.98553,
+      "longitude": -93.16981,
       "wheelchair_accessible": true,
       "address": "Corner of Wright Ave & Underwood St"
     },
@@ -802,8 +802,8 @@
       "category": "stage",
       "description": "Free live music all day on the Bandshell stage \u2014 one of the best spots at the fair. The nightly \"Bandshell Tonight\" headliner slot starts at 8:30 PM. Lawn seating, great for families. West end of the fairgrounds near the Pryes Stage at Schilling Amphitheater. Previously known as Leinie Lodge Bandshell (until 2026) and Luther Auto Bandshell (new 2026 sponsor).",
       "address": "1302 Cooper St",
-      "latitude": 44.9802,
-      "longitude": -93.1716
+      "latitude": 44.9833,
+      "longitude": -93.1691
     },
     {
       "id": "dan-patch-stage",
@@ -1058,8 +1058,8 @@
       "name": "O'Gara's at the Fair",
       "category": "food",
       "description": "Pop-up version of the famous St. Paul Irish pub with corned beef, Reubens, and shamrock shakes.",
-      "latitude": 44.9794,
-      "longitude": -93.1725
+      "latitude": 44.98085,
+      "longitude": -93.16841
     },
     {
       "id": "mancinis-al-fresco",
@@ -1074,8 +1074,8 @@
       "name": "Giggles' Campfire Grill",
       "category": "food",
       "description": "Wood-fired smoked meats and BBQ in the North Woods. Cabin-style seating around a fire pit.",
-      "latitude": 44.9802,
-      "longitude": -93.172
+      "latitude": 44.98562,
+      "longitude": -93.16862
     },
     {
       "id": "crossroads-chapel",
@@ -1291,9 +1291,9 @@
     },
     {
       "id": "accessible-parking-como",
-      "name": "Accessible Parking (Como Ave Lot)",
+      "name": "West Como Lot (ADA Parking)",
       "category": "parking",
-      "description": "ADA-accessible parking in the Como Ave South Lot, south of Como Avenue near Gate 7. Show disability plate or placard at the booth. Flat, paved lot with curb cuts to the gate. Cost: $20/day (same as general parking).",
+      "description": "West Como Lot \u2014 official on-site parking with ADA-designated spaces. Off Como Ave (south of fair). Valid disability certificate required for ADA spaces. General parking: $25/day.",
       "latitude": 44.9758,
       "longitude": -93.1695,
       "wheelchair_accessible": true,
@@ -1306,9 +1306,9 @@
     },
     {
       "id": "accessible-parking-snelling",
-      "name": "Accessible Parking (Snelling Ave Lot)",
+      "name": "East Como Lot (ADA Parking)",
       "category": "parking",
-      "description": "ADA-accessible parking in the Snelling Ave Main Lot, east of Snelling Avenue near Gate 5 (the main entrance). This is the largest on-site lot \u2014 arrive before 9 AM on weekends. Show disability plate or placard at the entry booth. Cost: $20/day.",
+      "description": "East Como Lot \u2014 official on-site parking with ADA-designated spaces. South side of fairgrounds, east section off Snelling/Como. Valid disability certificate required for ADA spaces. General parking: $25/day.",
       "latitude": 44.9783,
       "longitude": -93.1645,
       "wheelchair_accessible": true,
@@ -1483,7 +1483,7 @@
       "id": "lot-como-south-west",
       "name": "Como Ave Parking (West \u2013 Livestock Area)",
       "category": "parking",
-      "description": "The western section of the Como Ave South lot, directly south of the Warner Coliseum and livestock barns. Cross Como Ave at the cattle barn gates to reach this section. Cost $20/day. ADA spots available. Good choice if you are primarily attending livestock shows.",
+      "description": "The western section of the Como Ave South lot, directly south of the Warner Coliseum and livestock barns. Cross Como Ave at the cattle barn gates to reach this section. Cost $25/day (cash or card). ADA spots available. Good choice if you are primarily attending livestock shows.",
       "latitude": 44.9756,
       "longitude": -93.1762,
       "wheelchair_accessible": true,
@@ -1492,9 +1492,9 @@
     },
     {
       "id": "lot-cleveland-b",
-      "name": "Parking Lot B (Cleveland Ave)",
+      "name": "Owl Lot (West End)",
       "category": "parking",
-      "description": "Official State Fair Lot B, west of Cleveland Ave. Surface lot, asphalt. Enter from Cleveland Ave south of Larpenteur. Good option for the Grandstand and north fairgrounds. Operators will direct you to the first available space. Cost $20/day.",
+      "description": "The Owl Lot is an official on-site Minnesota State Fair parking lot on the west side near Cleveland Ave. Cost $25/day (cash or card). Enter from Cleveland Ave.",
       "latitude": 44.9783,
       "longitude": -93.1791,
       "wheelchair_accessible": true,
@@ -1502,9 +1502,9 @@
     },
     {
       "id": "lot-cleveland-c",
-      "name": "Parking Lot C (Cleveland Ave)",
+      "name": "Robin Lot (West End)",
       "category": "parking",
-      "description": "Official State Fair Lot C, west of Cleveland Ave. South of Lot B. Enter from Cleveland Ave. Convenient for the Grandstand and west fairgrounds entry. Cost $20/day.",
+      "description": "The Robin Lot is an official on-site parking lot on the west side. Cost $25/day. Enter from Cleveland Ave.",
       "latitude": 44.9776,
       "longitude": -93.1791,
       "wheelchair_accessible": true,
@@ -1512,9 +1512,9 @@
     },
     {
       "id": "lot-cleveland-d",
-      "name": "Parking Lot D (Cleveland Ave / Gravel)",
+      "name": "Tiger Lot (West End)",
       "category": "parking",
-      "description": "State Fair Lot D, west of Cleveland Ave. Gravel surface \u2014 wear comfortable shoes. Slightly further walk to the gates but typically less congested. Cost may be lower or free \u2014 check signage on the day.",
+      "description": "The Tiger Lot \u2014 gravel surface, west side near Cleveland Ave. Cost $25/day. May be lower cost on some days \u2014 check signage.",
       "latitude": 44.9779,
       "longitude": -93.1802,
       "wheelchair_accessible": false,
@@ -1524,7 +1524,7 @@
       "id": "lot-como-south-east",
       "name": "Como Ave Parking (East \u2013 Near Snelling)",
       "category": "parking",
-      "description": "Parking south of Como Ave in the east section, near the Snelling Ave and Como Ave intersection. Closest to Gate 5 (main Snelling entrance) and Gate 7 (Como Ave). Multiple adjacent lots in this area. Cost $20/day.",
+      "description": "Parking south of Como Ave in the east section, near the Snelling Ave and Como Ave intersection. Closest to Gate 5 (main Snelling entrance) and Gate 7 (Como Ave). Multiple adjacent lots in this area. Cost $25/day (cash or card).",
       "latitude": 44.9765,
       "longitude": -93.166,
       "wheelchair_accessible": true,
@@ -1532,9 +1532,9 @@
     },
     {
       "id": "lot-larpenteur-east",
-      "name": "Larpenteur Ave Parking (East Section)",
+      "name": "Buffalo Lot (North / Larpenteur)",
       "category": "parking",
-      "description": "Parking north of Larpenteur Ave in the east section, near Snelling Ave. Accessed from Larpenteur Ave. Shortest walk to Gate 5 from any north lot. Cost $20/day.",
+      "description": "The Buffalo Lot is north of Larpenteur Ave, the east section near Snelling approach. Cost $25/day.",
       "latitude": 44.9854,
       "longitude": -93.165,
       "wheelchair_accessible": true,
@@ -1542,19 +1542,19 @@
     },
     {
       "id": "lot-camel",
-      "name": "Camel Lot (University Area)",
+      "name": "Camel Lot (North End)",
       "category": "parking",
-      "description": "The 'Camel Lot' is a large surface lot on the University of Minnesota campus, approximately half a mile north of the fairgrounds on Larpenteur Ave. Used for fair overflow parking during busy periods. Shuttle or long walk to the fair gates. Fee applies.",
-      "latitude": 44.9893,
-      "longitude": -93.1687,
+      "description": "Official MN State Fair parking lot at the North End, off Snelling & Hoyt Ave near Gate 2 (1807 Hoyt Ave). ADA-designated spaces available. General parking $25/day. Also serves as the Metro Mobility, Uber/Lyft, and rideshare drop-off point for the North End. Note: NOT a University of Minnesota lot \u2014 this is a State Fair lot at the north gate.",
+      "latitude": 44.9826,
+      "longitude": -93.1699,
       "wheelchair_accessible": false,
       "_notes": "OSM: name=Camel Lot, access=customers, fee=yes, parking=surface. University of Minnesota St Paul campus lot used for fair overflow."
     },
     {
       "id": "lot-snelling-east-main",
-      "name": "Snelling Ave Main Parking (East)",
+      "name": "Rooster Lot (East / Snelling Ave)",
       "category": "parking",
-      "description": "The primary large surface lot east of Snelling Ave N, the main parking area for Gate 5 visitors. Accessed via Snelling Ave \u2014 multiple entry points. This lot fills fast on weekends; arrive before 9 AM. ADA accessible spaces at north and south entry points. Cost $20/day.",
+      "description": "The Rooster Lot is the main large surface lot on the east side off Snelling Ave. Primary lot for Gate 5 visitors. Cost $25/day. Multiple entry points.",
       "latitude": 44.98,
       "longitude": -93.162,
       "wheelchair_accessible": true,
@@ -1759,6 +1759,61 @@
         "1934 arch"
       ],
       "wheelchair_accessible": true
+    },
+    {
+      "id": "fraser-sensory-building",
+      "name": "Fraser Sensory Building",
+      "category": "service",
+      "description": "Dedicated sensory rest space run by Fraser, Minnesota's largest disability services provider. Features a quiet room with weighted blankets and calming music, hands-on sensory toys, and Fraser-trained volunteers. Open daily 9 AM\u20139 PM (8 PM Labor Day). Located at 1353 Cosgrove St, south of the Home Improvement Building.",
+      "latitude": 44.9802,
+      "longitude": -93.1706,
+      "address": "1353 Cosgrove St",
+      "wheelchair_accessible": true,
+      "keywords": [
+        "sensory",
+        "quiet",
+        "autism",
+        "neurodivergent",
+        "relief",
+        "accessibility",
+        "fraser"
+      ],
+      "hours": "9 AM\u20139 PM (8 PM Labor Day)"
+    },
+    {
+      "id": "joy-mobile",
+      "name": "Joy Mobile Sensory Reset",
+      "category": "service",
+      "description": "The first-in-the-US (patent pending) sensory reset experience for fair visitors who need a break. Provides acoustic, visual, tactile, and olfactory sensory resets in a safe, quiet environment. Open daily 9 AM\u20139 PM (8 PM Labor Day). Located north of Loop Gate 9, just south of Judson Avenue.",
+      "latitude": 44.9779,
+      "longitude": -93.1698,
+      "wheelchair_accessible": true,
+      "keywords": [
+        "sensory",
+        "quiet",
+        "reset",
+        "autism",
+        "neurodivergent",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "kaibi-family-care",
+      "name": "KaiBi Mobile Family Care Center",
+      "category": "service",
+      "description": "Climate-controlled mobile family care center. Private nursing rooms, pumping stations, diaper changing (including adult-size changing table), device charging, and sensory comfort space. West side of Underwood St between Carnes & Judson Avenues. Open daily 9 AM\u20139 PM (8 PM Labor Day).",
+      "latitude": 44.9797,
+      "longitude": -93.1748,
+      "wheelchair_accessible": true,
+      "keywords": [
+        "nursing",
+        "breastfeeding",
+        "baby",
+        "changing table",
+        "family",
+        "quiet",
+        "accessibility"
+      ]
     }
   ]
 }

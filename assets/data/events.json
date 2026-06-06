@@ -450,7 +450,7 @@
       "date": "2026-08-27",
       "start_time": "11:00",
       "end_time": "16:00",
-      "location_building_id": "luther-auto-bandshell",
+      "location_building_id": "family-fair-stage",
       "description": "Daily preliminary rounds of Minnesota's biggest amateur talent contest at the bandshell.",
       "free_or_ticketed": "free"
     },
@@ -1162,14 +1162,12 @@
     {
       "id": "concert-cece-winans",
       "type": "concert",
-      "title": "CeCe Winans: More Than This World Tour",
       "location_building_id": "grandstand",
       "start": "2026-09-07T15:00:00",
       "end": "2026-09-07T17:00:00",
       "description": "18-time Grammy winner CeCe Winans closes the 2026 Grandstand series on Labor Day with her 'More Than This World' tour. Showtime 3:00 PM \u2014 note the earlier start time for Labor Day.",
       "tickets_required": true,
       "ticket_price_range": "$37\u2013$59.25",
-      "is_new": false,
       "keywords": [
         "gospel",
         "concert",
@@ -1180,7 +1178,9 @@
       "date": "2026-09-07",
       "start_time": "15:00",
       "end_time": "17:00",
-      "category": "concert"
+      "category": "concert",
+      "free_or_ticketed": "ticketed",
+      "name": "CeCe Winans: More Than This World Tour"
     },
     {
       "id": "aisle-of-breeds",
@@ -1570,6 +1570,45 @@
         "concert",
         "entertainment"
       ]
+    },
+    {
+      "id": "timberworks-lumberjack-show",
+      "name": "Timberworks Lumberjack Show (Daily)",
+      "category": "free_entertainment",
+      "date": "2026-08-27",
+      "start_time": "11:00",
+      "end_time": "20:00",
+      "recurrence": "daily",
+      "recurrence_end": "2026-09-07",
+      "location_building_id": "north-woods-stage",
+      "description": "High-energy lumberjack competition show featuring log rolling, axe throwing, springboard chopping, and chainsaw carving. Timberworks athletes compete head-to-head in traditional logging skills with plenty of audience participation. Multiple shows daily \u2014 check the North Woods Stage schedule for exact showtimes. Free with fair admission.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "all-star-stunt-dogs",
+      "name": "All-Star Stunt Dogs Splash (Daily)",
+      "category": "free_entertainment",
+      "date": "2026-08-27",
+      "start_time": "10:00",
+      "end_time": "19:00",
+      "recurrence": "daily",
+      "recurrence_end": "2026-09-07",
+      "location_building_id": "north-woods-stage",
+      "description": "Incredible canine stunt show where trained dogs of all breeds leap into a pool, catch frisbees, and perform tricks. Audience members can meet the dogs after each performance. Multiple shows daily at the North Woods Stage. Great for kids and dog lovers \u2014 free with fair admission.",
+      "free_or_ticketed": "free"
+    },
+    {
+      "id": "cosgrove-stage-performances",
+      "name": "Cosgrove Stage Dance Performances (Daily)",
+      "category": "free_entertainment",
+      "date": "2026-08-27",
+      "start_time": "10:00",
+      "end_time": "18:00",
+      "recurrence": "daily",
+      "recurrence_end": "2026-09-07",
+      "location_building_id": "cosgrove-stage",
+      "description": "Cultural and dance performances all day on the Cosgrove Stage. Features 3 different groups per day including Irish dance, polka, salsa, folk dance, and more. Free with fair admission \u2014 check the daily schedule at the stage.",
+      "free_or_ticketed": "free"
     }
   ]
 }

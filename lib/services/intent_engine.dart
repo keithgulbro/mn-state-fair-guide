@@ -816,12 +816,12 @@ class IntentEngine {
       entities: [],
       spokenAnswer:
           "Benches line most of the main streets, and the bigger exhibit "
-          "buildings have seating inside. The Leinie Lodge Bandshell lawn "
+          "buildings have seating inside. The Luther Auto Bandshell lawn "
           "is a popular spot to sit and listen to music.",
       richAnswer:
           "**Spots to sit and rest a minute:**\n"
           "- Benches along Dan Patch Ave, Carnes Ave, and Judson Ave\n"
-          "- The lawn at the Leinie Lodge Bandshell\n"
+          "- The lawn at the Luther Auto Bandshell\n"
           "- Inside the Education Building, Ag-Hort, and 4-H buildings",
       confidence: 0.55,
     );

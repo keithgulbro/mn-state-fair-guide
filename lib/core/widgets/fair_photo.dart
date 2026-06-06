@@ -397,7 +397,8 @@ class FairPhotos {
     'food-building': cheeseCurds,
     'haunted-house': mightyMidway,
     'international-bazaar': internationalBazaarVendor,  // verified CC photo
-    'leinie-lodge-bandshell': crowdsGrandstand,
+    'leinie-lodge-bandshell': crowdsGrandstand,  // kept for backwards compat
+    'luther-auto-bandshell': crowdsGrandstand,   // 2026 renamed sponsor
     // New entries — verified June 2026.
     'ye-old-mill': yeOldMill,
     'dnr-building': dnrBuildingFish,

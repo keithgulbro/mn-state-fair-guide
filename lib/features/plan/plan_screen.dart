@@ -44,12 +44,12 @@ class PlanScreen extends ConsumerWidget {
       longitude: -93.1660,
     ),
     _GateEntry(
-      number: 12,
-      name: 'Gate 12',
-      landmark: 'Como & Hoyt',
-      detail: 'North-side entry near Hoyt Ave residential drop-offs.',
-      latitude: 44.9810,
-      longitude: -93.1720,
+      number: 2,
+      name: 'Gate 2 (North End)',
+      landmark: 'Hoyt Ave (1807)',
+      detail: 'North End Gate — closest to Camel Lot ADA parking and the north fair entrance.',
+      latitude: 44.9826,
+      longitude: -93.1699,
     ),
     _GateEntry(
       number: 16,
@@ -230,7 +230,7 @@ class PlanScreen extends ConsumerWidget {
                   icon: Symbols.directions_car_rounded,
                   iconColor: FairColors.lakeBlue,
                   title: 'Drive & park',
-                  pill: '\$20 / day',
+                  pill: '\$25 / day',
                   body:
                       'Lots on all four sides: Snelling Ave (east), Cleveland Ave lots B/C/D (west), Como Ave (south), and Larpenteur Ave (north). Arrive before 9 AM on weekends. On packed days the Camel Lot (University of Minnesota campus, ~½ mile north) opens as overflow — shuttle or short walk to the gates.',
                 ),
@@ -962,7 +962,7 @@ class _AccessibilityList extends StatelessWidget {
         Symbols.accessible_forward_rounded,
         FairColors.pineGreen,
         'Wheelchair & mobility scooter rental',
-        'Kiosks near Gate 5, Gate 12, and Gate 16. Power scooters ~\$50–\$65/day; wheelchairs ~\$20/day.',
+        'HomeTown Mobility kiosks at Gates 2, 5, 9, 16, and 18. Power scooters \$75/day; wheelchairs \$30/day; strollers \$20–\$25/day.',
       ),
       (
         Symbols.elevator_rounded,

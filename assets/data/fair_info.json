@@ -245,7 +245,71 @@
     "ada_parking": true,
     "service_animals_allowed": true,
     "sensory_friendly_resources": true,
-    "asl_interpreters_available": "By request"
+    "asl_interpreters_available": "By request",
+    "mobility_rentals": {
+      "provider": "HomeTown Mobility",
+      "phone": "(712) 938-2029",
+      "scooter_per_day": 75,
+      "wheelchair_per_day": 30,
+      "single_stroller_per_day": 20,
+      "double_stroller_per_day": 25,
+      "wagon_per_day": 20,
+      "reservation_tip": "Advance reservations free; phone reservations $5 fee",
+      "kiosk_gates": [
+        2,
+        5,
+        9,
+        16,
+        18
+      ],
+      "hours": "7 AM\u201311 PM (9 PM Labor Day)"
+    },
+    "sensory_resources": {
+      "fraser_sensory_building": {
+        "address": "1353 Cosgrove St",
+        "hours": "9 AM\u20139 PM daily (8 PM Labor Day)",
+        "features": [
+          "quiet room",
+          "weighted blankets",
+          "calming music",
+          "fidget toys",
+          "Fraser-trained volunteers"
+        ]
+      },
+      "joy_mobile": {
+        "location": "North of Loop Gate 9, just south of Judson Avenue",
+        "hours": "9 AM\u20139 PM daily (8 PM Labor Day)",
+        "description": "Acoustic, visual, tactile, and olfactory sensory resets"
+      },
+      "sensory_friendly_morning": {
+        "date": "2026-08-31",
+        "kidway_hours": "9\u201311 AM",
+        "midway_hours": "10 AM\u2013noon",
+        "description": "Reduced lights, sounds, and non-safety announcements"
+      }
+    },
+    "asl_services": {
+      "daily_hours": "9 AM\u20137 PM",
+      "contact": "accessibility@mnstatefair.org",
+      "phone": "651-288-4448",
+      "grandstand_advance_notice": "14+ days",
+      "interpreter_identifier": "purple shirts at scheduled events"
+    },
+    "accessible_parking": {
+      "lots": [
+        "Camel Lot (Gate 2, north end)",
+        "Robin Lot (west end)",
+        "West Como Lot",
+        "East Como Lot"
+      ],
+      "cost_per_day": 25,
+      "note": "First-come basis, disability certificate or plates required"
+    },
+    "accessible_trolley": {
+      "route": "Dan Patch Ave \u2192 Cooper \u2192 Randall \u2192 Underwood \u2192 Murphy \u2192 Cosgrove loop",
+      "hours": "9 AM\u20138 PM (no service 2\u20133 PM during parade)",
+      "note": "One of two main trolleys is ADA accessible"
+    }
   },
   "free_attractions": [
     "Daily Parade (2 PM)",
