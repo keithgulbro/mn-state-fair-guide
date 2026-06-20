@@ -735,7 +735,7 @@ const List<_CategoryTileSpec> _kCategoryTiles = [
   ),
   _CategoryTileSpec(
     label: 'New foods',
-    subtitle: 'This year\'s debut menu',
+    subtitle: 'The latest debut menu',
     icon: Symbols.auto_awesome_rounded,
     categoryKey: 'sweet',
     color: FairColors.cornYellow,
