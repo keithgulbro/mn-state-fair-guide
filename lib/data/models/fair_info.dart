@@ -6,6 +6,7 @@ class FairInfo {
     required this.start,
     required this.end,
     required this.dailyHours,
+    this.laborDayHours,
     this.adultTicketCents,
     this.kidTicketCents,
     this.seniorTicketCents,
@@ -22,6 +23,29 @@ class FairInfo {
   /// Default hours each day. The fair generally runs 7 AM to 9 PM with
   /// shorter hours on Labor Day; individual vendors may set their own.
   final DailyHours dailyHours;
+
+  /// General-admission hours on the final day (Labor Day), which close
+  /// earlier than regular days (7 PM vs 9 PM). Null when not specified.
+  final DailyHours? laborDayHours;
+
+  /// Whether [day]'s calendar date falls within the fair, inclusive of the
+  /// final day. Compares date-only so any time on the last day counts as
+  /// "during the fair" (the [end] DateTime is local midnight of the last day).
+  bool coversDate(DateTime day) {
+    final d = DateTime(day.year, day.month, day.day);
+    final s = DateTime(start.year, start.month, start.day);
+    final e = DateTime(end.year, end.month, end.day);
+    return !d.isBefore(s) && !d.isAfter(e);
+  }
+
+  /// True when [day] is the fair's final (Labor Day) calendar date.
+  bool isLastDay(DateTime day) =>
+      day.year == end.year && day.month == end.month && day.day == end.day;
+
+  /// The general-admission hours in effect on [day] — Labor Day hours on the
+  /// final day when known, otherwise the regular daily hours.
+  DailyHours hoursOn(DateTime day) =>
+      isLastDay(day) ? (laborDayHours ?? dailyHours) : dailyHours;
 
   final int? adultTicketCents;
   final int? kidTicketCents;
@@ -47,23 +71,34 @@ class FairInfo {
 
     final hours = j['daily_hours'] as Map<String, dynamic>? ??
         _hoursFromGeneralAdmission(j);
+    final laborDay = _laborDayHoursFromGeneralAdmission(j);
 
+    // Two shapes are accepted: a flat `admission_prices` map (legacy) and the
+    // scraped `tickets.gate_admission_regular` map shipped in fair_info.json.
     final tickets = j['admission_prices'] as Map<String, dynamic>?;
+    final gateRegular = (j['tickets'] as Map<String, dynamic>?)?[
+        'gate_admission_regular'] as Map<String, dynamic>?;
 
     return FairInfo(
       year: (j['year'] as int?) ?? 2026,
       start: startStr != null ? DateTime.parse(startStr) : DateTime(2026, 8, 27),
       end: endStr != null ? DateTime.parse(endStr) : DateTime(2026, 9, 7),
       dailyHours: DailyHours.fromJson(hours),
+      laborDayHours: laborDay,
       adultTicketCents: _cents((tickets?['adult'] ??
           tickets?['adult_advance'] ??
+          gateRegular?['adult_13_to_64'] ??
           j['adult_ticket_price'])),
       kidTicketCents: _cents((tickets?['child'] ??
           tickets?['kid'] ??
+          gateRegular?['kids_5_to_12'] ??
           j['kid_ticket_price'])),
       seniorTicketCents: _cents((tickets?['senior'] ??
+          gateRegular?['senior_65_plus'] ??
           j['senior_ticket_price'])),
-      officialUrl: (j['official_url'] as String?) ?? 'https://www.mnstatefair.org/',
+      officialUrl: (j['official_url'] as String?) ??
+          (j['official_website'] as String?) ??
+          'https://www.mnstatefair.org/',
       lostAndFoundPhone: j['lost_and_found_phone'] as String?,
       firstAidPhone: j['first_aid_phone'] as String?,
       notes: (j['notes'] as List?)?.cast<String>() ?? const [],
@@ -79,6 +114,16 @@ class FairInfo {
     if (regular == null) return const {'open_hour': 7, 'close_hour': 21};
     final parsed = _parseAmPmRange(regular);
     return {'open_hour': parsed.$1, 'close_hour': parsed.$2};
+  }
+
+  static DailyHours? _laborDayHoursFromGeneralAdmission(
+      Map<String, dynamic> j) {
+    final ga = (j['hours'] as Map<String, dynamic>?)?['general_admission']
+        as Map<String, dynamic>?;
+    final laborDay = ga?['labor_day'] as String?;
+    if (laborDay == null) return null;
+    final parsed = _parseAmPmRange(laborDay);
+    return DailyHours(openHour: parsed.$1, closeHour: parsed.$2);
   }
 
   /// Parse "7:00 AM - 9:00 PM" → (7, 21). Forgiving; falls back to 7-21.

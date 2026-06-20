@@ -31,15 +31,30 @@ class TodayScreen extends ConsumerWidget {
         title: const Text('Today'),
         backgroundColor: theme.colorScheme.surface,
       ),
-      body: dataAsync.when(
-        loading: () => const _LoadingState(),
-        error: (e, _) => EmptyState(
-          icon: Symbols.error_outline_rounded,
-          title: 'Couldn\'t load today',
-          message:
-              'Something went sideways loading the schedule. Pull down to try again.',
+      body: RefreshIndicator(
+        color: theme.colorScheme.primary,
+        onRefresh: () async {
+          ref.invalidate(fairDataProvider);
+          await ref.read(fairDataProvider.future);
+        },
+        child: dataAsync.when(
+          loading: () => const _LoadingState(),
+          error: (e, _) => ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+            physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics(),
+            ),
+            children: [
+              EmptyState(
+                icon: Symbols.error_rounded,
+                title: 'Couldn\'t load today',
+                message:
+                    'Something went sideways loading the schedule. Pull down to try again.',
+              ),
+            ],
+          ),
+          data: (data) => _TodayBody(data: data),
         ),
-        data: (data) => _TodayBody(data: data),
       ),
     );
   }
@@ -64,12 +79,18 @@ class _TodayBody extends StatelessWidget {
   const _TodayBody({required this.data});
   final FairData data;
 
-  bool get _isDuringFair {
-    final now = DateTime.now();
-    return !now.isBefore(data.info.start) && !now.isAfter(data.info.end);
-  }
+  // The fair window is inclusive of the entire final day (Labor Day): the
+  // `end` DateTime is local midnight of the last day, so a plain
+  // `!now.isAfter(end)` would treat the whole closing day as "after the fair".
+  bool get _isDuringFair => data.info.coversDate(DateTime.now());
 
-  bool get _isBeforeFair => DateTime.now().isBefore(data.info.start);
+  bool get _isBeforeFair {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final startDay =
+        DateTime(data.info.start.year, data.info.start.month, data.info.start.day);
+    return today.isBefore(startDay);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -247,11 +268,23 @@ class _OpenStatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final now = DateTime.now();
-    final open = data.info.dailyHours.isOpenAt(now);
+    final h = data.info.hoursOn(now);
+    final open = h.isOpenAt(now);
     final accent = open ? FairColors.success : FairColors.lakeBlue;
-    final h = data.info.dailyHours;
     final openTime = TimeOfDay(hour: h.openHour, minute: 0).format(context);
     final closeTime = TimeOfDay(hour: h.closeHour, minute: 0).format(context);
+    // Closed message: before opening it's "today"; after closing it's
+    // "tomorrow" — unless this is the final fair day, when there is no
+    // tomorrow at the fair.
+    final isLastDay = data.info.isLastDay(now);
+    final String closedMsg;
+    if (now.hour < h.openHour) {
+      closedMsg = 'Doors open $openTime today.';
+    } else if (isLastDay) {
+      closedMsg = 'That\'s a wrap for this year\'s fair.';
+    } else {
+      closedMsg = 'Doors open $openTime tomorrow.';
+    }
     return FairCard.elevated(
       categoryColor: accent,
       child: Row(
@@ -282,9 +315,7 @@ class _OpenStatusCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  open
-                      ? 'Open until $closeTime tonight.'
-                      : 'Doors open $openTime tomorrow.',
+                  open ? 'Open until $closeTime tonight.' : closedMsg,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -426,6 +457,7 @@ class _EventCard extends StatelessWidget {
     final theme = Theme.of(context);
     final timeFmt = DateFormat.jm();
     return FairCard(
+      onTap: () => context.push('/detail', extra: event),
       categoryColor: _accent,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -466,8 +498,24 @@ class _EventCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ],
+          if (event.ticketed &&
+              event.ticketUrl != null &&
+              event.ticketUrl!.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            FairButton.secondary(
+              label: 'Get tickets',
+              icon: Symbols.confirmation_number_rounded,
+              onPressed: () => _openUrl(event.ticketUrl!),
+            ),
+          ],
         ],
       ),
     );
   }
+}
+
+Future<void> _openUrl(String raw) async {
+  try {
+    await launchUrl(Uri.parse(raw), mode: LaunchMode.externalApplication);
+  } catch (_) {}
 }

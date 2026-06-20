@@ -21,6 +21,8 @@ class FairEvent {
     this.imageUrl,
     this.tags = const [],
     this.sensoryTags = const [],
+    this.recurrence,
+    this.recurrenceEnd,
   });
 
   final String id;
@@ -55,10 +57,28 @@ class FairEvent {
   /// so future tags can roll out without an app update.
   final List<String> sensoryTags;
 
+  /// Recurrence rule. Currently only `daily` is supported — a single record
+  /// that repeats at the same time every day through [recurrenceEnd]
+  /// (inclusive). Null for one-off events.
+  final String? recurrence;
+
+  /// Last calendar date a `daily` recurrence runs (inclusive). Null for
+  /// one-off events.
+  final DateTime? recurrenceEnd;
+
   Duration get duration => end.difference(start);
+
   bool occursOn(DateTime day) {
     final dayStart = DateTime(day.year, day.month, day.day);
     final dayEnd = dayStart.add(const Duration(days: 1));
+    // Daily-recurring events repeat at the same time every day from their
+    // start date through recurrenceEnd (inclusive), not just on the seed day.
+    if (recurrence == 'daily' && recurrenceEnd != null) {
+      final firstDay = DateTime(start.year, start.month, start.day);
+      final lastDay = DateTime(
+          recurrenceEnd!.year, recurrenceEnd!.month, recurrenceEnd!.day);
+      return !dayStart.isBefore(firstDay) && !dayStart.isAfter(lastDay);
+    }
     return start.isBefore(dayEnd) && end.isAfter(dayStart);
   }
 
@@ -86,7 +106,18 @@ class FairEvent {
       imageUrl: j['image_url'] as String?,
       tags: (j['tags'] as List?)?.cast<String>() ?? const [],
       sensoryTags: (j['sensory_tags'] as List?)?.cast<String>() ?? const [],
+      recurrence: j['recurrence'] as String?,
+      recurrenceEnd: _parseDateOnly(j['recurrence_end'] as String?),
     );
+  }
+
+  static DateTime? _parseDateOnly(String? s) {
+    if (s == null) return null;
+    try {
+      return DateTime.parse(s);
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Parses either a full ISO `start`/`end` value or, falling back, the
