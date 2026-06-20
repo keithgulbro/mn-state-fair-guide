@@ -189,7 +189,7 @@ class PopularSearches {
     'purple ribbon auction':
         'Champion 4-H animals auctioned — raised \$1.3M for youth in 2025.',
     'llama costume contest':
-        'Sep 2 at 6 PM at Compeer Arena — a fair cult classic.',
+        'Sep 3 at 6 PM at Warner Coliseum — a fair cult classic.',
     'kemps little farm hands':
         'Free farm experience for kids ages 3–10 at Wright Ave & Underwood St. '
         'NOT 4-H — run by Kemps/Cargill.',
@@ -206,7 +206,7 @@ class PopularSearches {
     'wheelchair rental':
         'Available at the West End Market — first-come, first-served.',
     'scooter rental':
-        'Power scooters ~\$50–\$65/day at kiosks near Gates 5, 12, and 16.',
+        'Power scooters ~\$80/day at kiosks near Gates 2, 5, 9, 16, and 18.',
     'quiet room':
         'Sensory-friendly room in the Education Building.',
     'quiet / sensory room':
@@ -218,14 +218,14 @@ class PopularSearches {
     'accessible parking':
         'Designated lots with shuttle service to all gates.',
     'first aid':
-        'Three staffed first-aid stations across the grounds.',
+        'Staffed first-aid stations across the grounds, sponsored by Regions Hospital.',
     'ada gate':
         'Gate 16 (Transit Hub) is the most accessible entry point.',
 
     // ── Driver / parking ─────────────────────────────────────────────────
     'parking lots':
         'Four on-site lots: Snelling Ave (east), Cleveland Ave B/C/D (west), '
-        'Como Ave (south), Larpenteur Ave (north) — all \$20/day.',
+        'Como Ave (south), Larpenteur Ave (north) — all \$25/day.',
     'parking lot b':
         'Cleveland Ave Lot B — west-side parking, short walk to Gate 5.',
     'cleveland ave lots':
@@ -244,7 +244,7 @@ class PopularSearches {
     'which gate is closest?':
         'Gate 5 (Snelling/Como) is centrally located for most attractions.',
     'parking cost':
-        '\$20/day on-site; free with Park & Ride from 33 off-site lots.',
+        '\$25/day on-site; free with Park & Ride from 33 off-site lots.',
     'early arrival tip':
         'Arrive before 9 AM on weekends — lots fill fast, gates are quiet.',
     're-enter after parking':

@@ -70,9 +70,9 @@ String _parkingCostLabel(Building b) {
   // Accessible parking lots typically have same cost as general parking.
   if (b.description.toLowerCase().contains('accessible') ||
       b.description.toLowerCase().contains('ada')) {
-    return '\$20 / day (same as standard parking)';
+    return '\$25 / day (same as standard parking)';
   }
-  return '\$20 / day';
+  return '\$25 / day';
 }
 
 /// Detail sheet for a tapped [Building]. Built to live inside a

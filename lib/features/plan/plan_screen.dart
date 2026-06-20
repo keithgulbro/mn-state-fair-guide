@@ -5,14 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/fair_colors.dart';
 import '../../core/widgets/fair_photo.dart';
-import '../../data/models/building.dart';
-import '../map/map_focus.dart';
 
 /// "Plan Your Visit" screen — answers the first questions a fairgoer asks:
 ///   - When is it? Where is it? When do gates open?
@@ -31,12 +28,11 @@ class PlanScreen extends ConsumerWidget {
   static const _fairLat = 44.9806;
   static const _fairLng = -93.1697;
 
-  /// Canonical entry gates fairgoers ask about by landmark. Coordinates
-  /// come from assets/data/gates_and_parking.json (gate 18 approximated
-  /// to the Larpenteur / Cleveland NW corner of the grounds).
+  /// Canonical entry gates fairgoers ask about by landmark.
   static const _gates = <_GateEntry>[
     _GateEntry(
       number: 5,
+      buildingId: 'gate-5-snelling',
       name: 'Gate 5',
       landmark: 'Snelling & Como',
       detail: 'Main Snelling Ave entrance — closest to the largest paid lot.',
@@ -45,6 +41,7 @@ class PlanScreen extends ConsumerWidget {
     ),
     _GateEntry(
       number: 2,
+      buildingId: 'gate-north-end',
       name: 'Gate 2 (North End)',
       landmark: 'Hoyt Ave (1807)',
       detail: 'North End Gate — closest to Camel Lot ADA parking and the north fair entrance.',
@@ -53,6 +50,7 @@ class PlanScreen extends ConsumerWidget {
     ),
     _GateEntry(
       number: 16,
+      buildingId: 'gate-16-transit-hub',
       name: 'Gate 16 (Transit Hub)',
       landmark: 'Randall Ave — West End',
       detail:
@@ -62,6 +60,7 @@ class PlanScreen extends ConsumerWidget {
     ),
     _GateEntry(
       number: 7,
+      buildingId: 'gate-7-como',
       name: 'Gate 7',
       landmark: 'Como Ave (South)',
       detail:
@@ -241,7 +240,17 @@ class PlanScreen extends ConsumerWidget {
                   title: 'Free Park & Ride',
                   pill: 'FREE',
                   body:
-                      '33 lots across the Twin Cities run free buses straight to Gate 16. First bus 8 AM, last bus from the Fair 11:30 PM (9:30 on Labor Day).',
+                      '33 lots across the Twin Cities run free buses straight to Gate 16. First bus 8 AM, last bus from the Fair 11:30 PM (or 9:30 PM on Labor Day, Sep 7). Find your lot at mnstatefair.org/get-here/free-park-and-ride.',
+                ),
+                const SizedBox(height: 8),
+                _OutlineLinkButton(
+                  icon: Symbols.directions_bus_rounded,
+                  label: 'Find your lot',
+                  onTap: () => launchUrl(
+                    Uri.parse(
+                        'https://www.mnstatefair.org/get-here/free-park-and-ride'),
+                    mode: LaunchMode.externalApplication,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 const _TransportRow(
@@ -279,7 +288,7 @@ class PlanScreen extends ConsumerWidget {
                 const SizedBox(height: 10),
                 _GateList(
                   gates: _gates,
-                  onTap: (gate) => _focusGateOnMap(context, ref, gate),
+                  onTap: (gate) => _focusGateOnMap(context, gate),
                 ),
                 const SizedBox(height: 28),
 
@@ -340,24 +349,14 @@ class PlanScreen extends ConsumerWidget {
     );
   }
 
-  /// Drops the picked gate into MapFocus and navigates to /map. Since
-  /// gates aren't in buildings.json yet, we synthesize a transient
-  /// [Building] from the gate metadata; the map listener flies the
-  /// camera + draws walking polyline based on `building.location`.
+  /// Navigates to the map spotlighting the picked gate. Gates are real
+  /// entries in buildings.json, so we focus by their actual building id and
+  /// the map's spotlight resolver frames them with the user's location.
   void _focusGateOnMap(
     BuildContext context,
-    WidgetRef ref,
     _GateEntry gate,
   ) {
-    final building = Building(
-      id: 'plan-gate-${gate.number}',
-      name: '${gate.name} · ${gate.landmark}',
-      category: 'gate',
-      description: gate.detail,
-      location: LatLng(gate.latitude, gate.longitude),
-    );
-    ref.read(mapFocusProvider.notifier).focusBuilding(building);
-    GoRouter.of(context).go('/map');
+    GoRouter.of(context).go('/map?focus=${gate.buildingId}');
   }
 
   Future<void> _openDirections() async {
@@ -597,6 +596,8 @@ class _ActionStrip extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: theme.textTheme.labelMedium?.copyWith(
                 color: FairColors.brand,
               ),
@@ -824,18 +825,25 @@ class _DiscountChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: color.withValues(alpha: 0.30)),
       ),
-      child: Row(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            '$label  ',
-            style: theme.textTheme.titleSmall?.copyWith(color: color),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 8,
+                height: 8,
+                decoration:
+                    BoxDecoration(color: color, shape: BoxShape.circle),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: theme.textTheme.titleSmall?.copyWith(color: color),
+              ),
+            ],
           ),
           Text(
             subLabel,
@@ -962,7 +970,7 @@ class _AccessibilityList extends StatelessWidget {
         Symbols.accessible_forward_rounded,
         FairColors.pineGreen,
         'Wheelchair & mobility scooter rental',
-        'HomeTown Mobility kiosks at Gates 2, 5, 9, 16, and 18. Power scooters \$75/day; wheelchairs \$30/day; strollers \$20–\$25/day.',
+        'HomeTown Mobility kiosks at Gates 2, 5, 9, 16, and 18. Additional kiosks available at other gates on the grounds. Power scooters \$80/day; wheelchairs \$30/day; strollers \$20–\$25/day.',
       ),
       (
         Symbols.elevator_rounded,
@@ -980,7 +988,7 @@ class _AccessibilityList extends StatelessWidget {
         Symbols.psychology_rounded,
         FairColors.midwayPink,
         'Sensory-friendly resources',
-        'Noise-reduction ear protection and sensory kits available at Info Booths. Quiet rest spaces on the grounds.',
+        'Fraser Sensory Building (1353 Cosgrove St, 9–9 PM) has quiet rooms, weighted blankets, and fidget toys. Joy Mobile offers sensory resets (9–9 PM). Info Booths stock noise-reduction ear protection.',
       ),
       (
         Symbols.sign_language_rounded,
@@ -1166,6 +1174,7 @@ class _StrollerCard extends StatelessWidget {
 class _GateEntry {
   const _GateEntry({
     required this.number,
+    required this.buildingId,
     required this.name,
     required this.landmark,
     required this.detail,
@@ -1173,6 +1182,9 @@ class _GateEntry {
     required this.longitude,
   });
   final int number;
+
+  /// The real building id in buildings.json so the map can spotlight it.
+  final String buildingId;
   final String name;
   final String landmark;
   final String detail;

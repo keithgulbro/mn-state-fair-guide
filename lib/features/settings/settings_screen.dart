@@ -58,10 +58,7 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 8),
           const _DisplayAndMotionGroup(),
           const SizedBox(height: 24),
-          SectionHeader(
-            title: 'Help',
-            subtitle: 'Resources at the fair.',
-          ),
+          SectionHeader(title: 'Help', subtitle: 'Resources at the fair.'),
           const SizedBox(height: 8),
           _LinkTile(
             icon: Symbols.accessible_rounded,
@@ -73,21 +70,18 @@ class SettingsScreen extends ConsumerWidget {
           _LinkTile(
             icon: Symbols.help_center_rounded,
             label: 'Lost and found',
-            url: 'https://www.mnstatefair.org/general-info/lost-and-found/',
+            url: 'https://www.mnstatefair.org/location/lost-and-found/',
             color: FairColors.lakeBlue,
           ),
           const SizedBox(height: 8),
           _LinkTile(
             icon: Symbols.medical_services_rounded,
             label: 'First aid + 911',
-            url: 'https://www.mnstatefair.org/general-info/first-aid/',
+            url: 'https://www.mnstatefair.org/faq/health-and-safety/',
             color: FairColors.danger,
           ),
           const SizedBox(height: 24),
-          SectionHeader(
-            title: 'About',
-            subtitle: 'How this app was made.',
-          ),
+          SectionHeader(title: 'About', subtitle: 'How this app was made.'),
           const SizedBox(height: 8),
           _LinkTile(
             icon: Symbols.language_rounded,
@@ -99,8 +93,7 @@ class SettingsScreen extends ConsumerWidget {
           _LinkTile(
             icon: Symbols.map_rounded,
             label: 'Official 2026 fairgrounds map',
-            url:
-                'https://assets.mnstatefair.org/pdf/26-MSF-NFE-Map-public.pdf',
+            url: 'https://assets.mnstatefair.org/pdf/26-MSF-NFE-Map-public.pdf',
             color: FairColors.lakeBlue,
           ),
           const SizedBox(height: 16),
@@ -159,34 +152,59 @@ class _DisplayAndMotionGroup extends ConsumerWidget {
         children: [
           _TextSizeRow(
             value: prefs.textScale,
-            onChanged: notifier.setTextScale,
+            onChanged: (v) => notifier.setTextScale(v).catchError((_) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Could not save setting')),
+                );
+              }
+            }),
           ),
           Divider(height: 1, color: scheme.outlineVariant),
           SwitchListTile(
             secondary: const Icon(Symbols.motion_blur_rounded),
             title: const Text('Reduce motion'),
             subtitle: const Text(
-                'Calmer transitions — no carousels auto-advancing.'),
+              'Calmer transitions — no carousels auto-advancing.',
+            ),
             value: prefs.reduceMotion,
-            onChanged: notifier.setReduceMotion,
+            onChanged: (v) => notifier.setReduceMotion(v).catchError((_) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Could not save setting')),
+                );
+              }
+            }),
           ),
           Divider(height: 1, color: scheme.outlineVariant),
           SwitchListTile(
             secondary: const Icon(Symbols.contrast_rounded),
             title: const Text('High contrast'),
-            subtitle:
-                const Text('Sharper outlines and stronger text colors.'),
+            subtitle: const Text('Sharper outlines and stronger text colors.'),
             value: prefs.highContrast,
-            onChanged: notifier.setHighContrast,
+            onChanged: (v) => notifier.setHighContrast(v).catchError((_) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Could not save setting')),
+                );
+              }
+            }),
           ),
           Divider(height: 1, color: scheme.outlineVariant),
           SwitchListTile(
             secondary: const Icon(Symbols.volume_up_rounded),
             title: const Text('Always read answers aloud'),
             subtitle: const Text(
-                'AI assistant speaks every reply, even when you type.'),
+              'AI assistant speaks every reply, even when you type.',
+            ),
             value: prefs.alwaysAutoSpeak,
-            onChanged: notifier.setAlwaysAutoSpeak,
+            onChanged: (v) => notifier.setAlwaysAutoSpeak(v).catchError((_) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Could not save setting')),
+                );
+              }
+            }),
           ),
         ],
       ),
@@ -234,8 +252,7 @@ class _TextSizeRowState extends State<_TextSizeRow> {
         children: [
           Row(
             children: [
-              Icon(Symbols.format_size_rounded,
-                  color: scheme.onSurfaceVariant),
+              Icon(Symbols.format_size_rounded, color: scheme.onSurfaceVariant),
               const SizedBox(width: 16),
               Expanded(
                 child: Text('Text size', style: theme.textTheme.titleMedium),
@@ -263,12 +280,13 @@ class _TextSizeRowState extends State<_TextSizeRow> {
             label: 'Tap to preview text at $percent percent',
             child: InkWell(
               borderRadius: BorderRadius.circular(14),
-              onTap: () =>
-                  setState(() => _previewActive = !_previewActive),
+              onTap: () => setState(() => _previewActive = !_previewActive),
               child: Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(
-                    horizontal: 14, vertical: 12),
+                  horizontal: 14,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   color: scheme.surfaceContainerHigh,
                   borderRadius: BorderRadius.circular(14),
@@ -290,8 +308,8 @@ class _TextSizeRowState extends State<_TextSizeRow> {
                             ? 'Mini donuts, sweet corn, blue ribbons.'
                             : 'Tap to preview',
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          fontSize: (theme.textTheme.bodyMedium?.fontSize ??
-                                  14) *
+                          fontSize:
+                              (theme.textTheme.bodyMedium?.fontSize ?? 14) *
                               widget.value,
                           height: 1.3,
                         ),
@@ -328,8 +346,10 @@ class _PersonaRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Pick your fair vibe',
-                      style: theme.textTheme.titleMedium),
+                  Text(
+                    'Pick your fair vibe',
+                    style: theme.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 2),
                   Text(
                     'Tell us a little about what you like and we\'ll bubble up the rest.',
@@ -404,7 +424,9 @@ class _LinkTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return FairCard(
-      onTap: () { _open(); },
+      onTap: () async {
+        await _open();
+      },
       categoryColor: color,
       child: Row(
         children: [
@@ -418,9 +440,7 @@ class _LinkTile extends StatelessWidget {
             child: Icon(icon, color: color, size: 24),
           ),
           const SizedBox(width: 12),
-          Expanded(
-            child: Text(label, style: theme.textTheme.titleMedium),
-          ),
+          Expanded(child: Text(label, style: theme.textTheme.titleMedium)),
           Icon(
             Symbols.arrow_outward_rounded,
             color: theme.colorScheme.onSurfaceVariant,

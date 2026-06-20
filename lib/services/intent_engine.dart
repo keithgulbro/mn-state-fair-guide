@@ -341,9 +341,12 @@ class IntentEngine {
     r'\b(baby\s*(animal|calf|calves|lamb|piglet|chick|goat|cow)s?|miracle\s*of\s*birth|newborn|kids?\s*see\s*(baby|animals?))\b',
   );
 
-  /// "Where can I sit down", "I need a rest", "tired", "bench".
+  /// "Where can I sit down", "I need a rest", "tired", "bench" — plus the
+  /// distress / sensory phrasing a panicking, overstimulated, or ESL visitor
+  /// actually types. All route to [_resolveRestBreak], which surfaces the
+  /// geocoded quiet/sensory spaces first and benches as a fallback.
   static final RegExp _restBreakRe = RegExp(
-    r"\b(sit\s*down|somewhere\s*to\s*sit|seat(ing)?\s*area|rest\s*(area|spot)|i'?m\s*tired|need\s*a\s*(rest|break|seat|sit)|bench|put\s*my\s*feet\s*up)\b",
+    r"\b(sit\s*down|somewhere\s*to\s*sit|seat(ing)?\s*area|rest\s*(area|spot)|i'?m\s*tired|need\s*a\s*(rest|break|seat|sit)|bench|put\s*my\s*feet\s*up|quiet\s*(space|place|room|spot)|calm\s*(space|place|down)|sensory|decompress|overstimulat(ed|ing)|overwhelm(ed|ing)?|too\s*(loud|much|many\s*people|noisy|crowded)|need\s*(somewhere\s*)?quiet|panic(king)?|anxious|anxiety|freaking\s*out|melt\s*down|meltdown)\b",
   );
 
   /// "Changing table", "diaper", "family restroom", "changing station" —
@@ -1903,7 +1906,7 @@ class IntentEngine {
         spokenAnswer:
             'Mobility scooter and wheelchair rentals are available on the '
             'fairgrounds from HomeTown Mobility — look for kiosks near '
-            'the main gates. Power scooters are \$75/day, wheelchairs \$30/day. '
+            'the main gates. Power scooters are \$80/day, wheelchairs \$30/day. '
             'Note: personal e-scooters are not allowed on the fairgrounds.',
         richAnswer:
             '**Mobility scooter & wheelchair rental**\n\n'
@@ -1911,7 +1914,7 @@ class IntentEngine {
             'Gate 5 (Snelling), Gate 9 (Loop/Como), Gate 16 (Transit Hub), '
             'and Gate 18 (SW corner). Open 7 AM–11 PM (9 PM Labor Day).\n\n'
             '**2026 Rates (HomeTown Mobility):**\n'
-            '- Power scooter: \$75/day\n'
+            '- Power scooter: \$80/day\n'
             '- Standard wheelchair: \$30/day\n'
             '- Single stroller: \$20/day · Double stroller: \$25/day\n\n'
             '_Note: personal e-scooters and hoverboards are **not** '
@@ -1935,7 +1938,7 @@ class IntentEngine {
       entities: sorted.take(3).toList(),
       spokenAnswer:
           'Mobility scooter rentals are at ${nearest.name}, about $eta from '
-          'here. Power scooters run ~\$75/day.',
+          'here. Power scooters run ~\$80/day.',
       richAnswer: '**Mobility scooter rental:** ${nearest.name}\n\n'
           '${nearest.description}\n\n_About $eta walk._\n\n'
           'Personal e-scooters are **not** permitted on the fairgrounds.',
@@ -2019,7 +2022,7 @@ class IntentEngine {
         AssistantAction(
           kind: 'open_url',
           label: 'Parking info',
-          url: 'https://www.mnstatefair.org/get-here/parking/',
+          url: 'https://www.mnstatefair.org/get-here/vehicle/',
         ),
       ],
       confidence: 0.9,
@@ -2046,17 +2049,18 @@ class IntentEngine {
           '- **Bus frequency:** Every 15–20 min at peak times\n\n'
           '**Metro Transit** express buses also stop at Gate 16 — '
           'standard fare applies.\n\n'
-          'Find the closest lot to you at **mnstatefair.org/get-here/park-ride**',
+          'Find the closest lot to you at **mnstatefair.org/get-here/free-park-and-ride**',
       actions: [
         AssistantAction(
           kind: 'open_url',
           label: 'Find a P&R lot',
-          url: 'https://www.mnstatefair.org/get-here/park-ride/',
+          url: 'https://www.mnstatefair.org/get-here/free-park-and-ride',
         ),
         AssistantAction(
           kind: 'show_on_map',
           label: 'Find Gate 16',
-          location: LatLng(44.9802, -93.1707),
+          targetId: 'gate-16-transit-hub',
+          location: LatLng(44.9804, -93.1777),
           title: 'Gate 16 — Transit Hub',
         ),
       ],
