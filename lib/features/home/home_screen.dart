@@ -12,6 +12,7 @@ import '../../data/models/event.dart';
 import '../../data/models/new_food.dart';
 import '../../data/models/vendor.dart';
 import '../../data/repositories/fair_repository.dart';
+import '../directory/detail_screen.dart';
 import '../personas/persona.dart';
 import '../personas/persona_notifier.dart';
 
@@ -20,7 +21,7 @@ import '../personas/persona_notifier.dart';
 /// Intentionally low-density, high-contrast, and Minnesota-warm. Layout:
 ///   1. Red→yellow gradient sliver header with a pine-tree motif tucked
 ///      into the corner and the tagline in Fraunces.
-///   2. A "status" card that flips between "Open today 9 AM – 10 PM" and
+///   2. A "status" card that flips between "Open today 7 AM – 9 PM" and
 ///      "Opens in N days" depending on the current date.
 ///   3. A 2×2 grid of oversized PersonaQuickAction tiles.
 ///   4. "New foods of 2026" horizontal carousel (skeleton until the
@@ -43,6 +44,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final scheme = theme.colorScheme;
     final now = DateTime.now();
     final status = _FairStatus.compute(now);
+    final persona = ref.watch(personaProvider);
 
     return Scaffold(
       backgroundColor: scheme.surface,
@@ -66,7 +68,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   Symbols.newspaper_rounded,
                   color: Colors.white,
                 ),
-                onPressed: () => context.go('/news'),
+                onPressed: () => context.push('/news'),
               ),
               IconButton(
                 tooltip: 'Settings and help',
@@ -74,7 +76,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   Symbols.settings_rounded,
                   color: Colors.white,
                 ),
-                onPressed: () => context.go('/settings'),
+                onPressed: () => context.push('/settings'),
               ),
             ],
           ),
@@ -91,6 +93,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     onDismiss: () =>
                         setState(() => _announcementVisible = false),
                   ),
+                ],
+                if (persona == null) ...[
+                  const SizedBox(height: 12),
+                  const _PersonaPromptCard(),
                 ],
                 const SizedBox(height: 24),
                 Text(
@@ -202,20 +208,32 @@ class _StatusCard extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 6,
                   children: [
-                    GestureDetector(
-                      onTap: () => context.push('/plan'),
-                      child: const InfoPill(
-                        icon: Symbols.location_on_rounded,
-                        label: 'St. Paul, MN',
-                        color: FairColors.lakeBlue,
+                    Semantics(
+                      button: true,
+                      excludeSemantics: true,
+                      label: 'St. Paul, Minnesota. Tap to plan your visit.',
+                      child: GestureDetector(
+                        onTap: () => context.push('/plan'),
+                        child: const InfoPill(
+                          icon: Symbols.location_on_rounded,
+                          label: 'St. Paul, MN',
+                          color: FairColors.lakeBlue,
+                        ),
                       ),
                     ),
-                    GestureDetector(
-                      onTap: () => context.push('/plan'),
-                      child: InfoPill(
-                        icon: Symbols.confirmation_number_rounded,
-                        label: status.duringFair ? 'Buy at gate' : 'Save \$3 — buy now',
-                        color: FairColors.barnRed,
+                    Semantics(
+                      button: true,
+                      excludeSemantics: true,
+                      label: status.duringFair
+                          ? 'Tickets: buy at gate. Tap to plan your visit.'
+                          : 'Tickets: save \$3, buy now. Tap to plan your visit.',
+                      child: GestureDetector(
+                        onTap: () => context.push('/plan'),
+                        child: InfoPill(
+                          icon: Symbols.confirmation_number_rounded,
+                          label: status.duringFair ? 'Buy at gate' : 'Save \$3 — buy now',
+                          color: FairColors.barnRed,
+                        ),
                       ),
                     ),
                   ],
@@ -288,6 +306,8 @@ class _QuickActionsGrid extends StatelessWidget {
                   subtitle: left.subtitle,
                   color: left.color,
                   onTap: () {
+                    // Non-tab routes use push() so the system back button
+                    // returns to Home with history intact; tab routes use go().
                     const stacked = {'/plan', '/news', '/settings', '/persona'};
                     stacked.contains(left.route)
                         ? context.push(left.route)
@@ -358,7 +378,15 @@ class _NewFoodsCarousel extends ConsumerWidget {
       height: 200,
       child: dataAsync.when(
         loading: _skeleton,
-        error: (_, _) => _skeleton(),
+        error: (_, _) => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: EmptyState(
+            icon: Symbols.error_rounded,
+            title: "Couldn't load new foods",
+            message: 'Check your connection and try again.',
+            padding: EdgeInsets.zero,
+          ),
+        ),
         data: (data) {
           final foods = _selectFoods(data.newFoods, persona);
           if (foods.isEmpty) {
@@ -562,7 +590,17 @@ class _EventsList extends ConsumerWidget {
           ),
         ),
       ),
-      error: (_, _) => const SliverToBoxAdapter(child: SizedBox.shrink()),
+      error: (_, _) => SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        sliver: SliverToBoxAdapter(
+          child: EmptyState(
+            icon: Symbols.error_rounded,
+            title: "Couldn't load events",
+            message: 'Check your connection and try again.',
+            padding: EdgeInsets.zero,
+          ),
+        ),
+      ),
       data: (data) {
         final events = _selectEvents(data, persona);
         if (events.isEmpty) {
@@ -603,6 +641,33 @@ class _EventsList extends ConsumerWidget {
   ///   2. Soonest events in the future.
   /// Persona biasing: pin one persona-aligned event to the top when
   /// possible (e.g. livestock persona sees a judging event first).
+  /// Personas describe interests in a logistics-flavored vocabulary
+  /// (`entertainment`, `kidway`, `food`, ...) that does not match the event
+  /// taxonomy in events.json (`concert`, `free_entertainment`, `exhibit`, ...).
+  /// This bridges the two so persona biasing actually fires. Personas that map
+  /// to nothing here (driver, transit, accessibility) simply don't bias events.
+  static const _personaCatToEventCats = <String, List<String>>{
+    'entertainment': ['concert', 'free_entertainment', 'parade', 'special_event'],
+    'music': ['concert', 'free_entertainment'],
+    'concert': ['concert'],
+    'food': ['demo'],
+    'drink': ['demo'],
+    'kidway': ['kids'],
+    'kids': ['kids'],
+    'midway': ['kids'],
+    'livestock': ['competition', 'exhibit'],
+    'agriculture': ['exhibit', 'demo'],
+  };
+
+  static Set<String> _toEventCategories(List<String> personaCats) {
+    final out = <String>{};
+    for (final c in personaCats) {
+      out.add(c); // allow a persona cat that is already an event category
+      out.addAll(_personaCatToEventCats[c] ?? const []);
+    }
+    return out;
+  }
+
   static List<FairEvent> _selectEvents(FairData data, Persona? persona) {
     final now = DateTime.now();
     final upcoming = data.events.where((e) => !e.end.isBefore(now)).toList()
@@ -611,8 +676,10 @@ class _EventsList extends ConsumerWidget {
 
     if (persona == null) return upcoming.take(3).toList(growable: false);
 
-    final featured = persona.featuredCategories.toSet();
-    final skip = persona.skipsByDefault.toSet();
+    final featured = _toEventCategories(persona.featuredCategories);
+    // On a conflict (a category both featured and skipped after mapping),
+    // showing wins — don't filter out something the persona also likes.
+    final skip = _toEventCategories(persona.skipsByDefault).difference(featured);
     final filtered =
         upcoming.where((e) => !skip.contains(e.category)).toList();
 
@@ -644,6 +711,8 @@ class _EventRow extends StatelessWidget {
     'food': Symbols.restaurant_rounded,
     'agriculture': Symbols.eco_rounded,
     'exhibit': Symbols.museum_rounded,
+    'free_entertainment': Symbols.theater_comedy_rounded,
+    'special_event': Symbols.star_rounded,
   };
 
   IconData get _icon =>
@@ -665,24 +734,62 @@ class _EventRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final whenLabel = _whenLabel;
     return FairCard.tappable(
-      onTap: () => context.go('/today'),
+      // Opens the event's detail screen. The shared /detail GoRoute isn't
+      // wired up yet, so push DetailScreen directly with the event payload —
+      // same pattern the directory uses to open details.
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => DetailScreen(payload: event),
+        ),
+      ),
       leadingIcon: _icon,
       leadingIconColor: _color,
       title: event.name,
       subtitle: locationLabel == null
-          ? _whenLabel
-          : '$locationLabel • $_whenLabel',
+          ? whenLabel
+          : '$locationLabel • $whenLabel',
       trailing: Icon(
         Symbols.chevron_right_rounded,
         color: scheme.onSurfaceVariant,
       ),
       semanticLabel:
-          '${event.name}, ${locationLabel ?? "fairgrounds"}, $_whenLabel.',
+          '${event.name}, ${locationLabel ?? "fairgrounds"}, $whenLabel.',
     );
   }
 }
 
+
+// ---------------------------------------------------------------------------
+// Persona discovery prompt
+// ---------------------------------------------------------------------------
+
+/// Shown on Home only while no persona is set. Tapping opens the persona
+/// picker so we can bubble the most relevant food, shows, and places to the
+/// top of the experience.
+class _PersonaPromptCard extends StatelessWidget {
+  const _PersonaPromptCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return FairCard.tappable(
+      onTap: () => context.push('/persona'),
+      leadingIcon: Symbols.tune_rounded,
+      leadingIconColor: FairColors.lakeBlue,
+      title: 'How are you experiencing the fair?',
+      subtitle:
+          "We'll bubble the most relevant food, shows, and places to the top",
+      trailing: Icon(
+        Symbols.chevron_right_rounded,
+        color: scheme.onSurfaceVariant,
+      ),
+      semanticLabel:
+          "How are you experiencing the fair? We'll bubble the most relevant food, shows, and places to the top. Tap to choose.",
+    );
+  }
+}
 
 // ---------------------------------------------------------------------------
 // Footer
@@ -787,7 +894,7 @@ class _FairStatus {
       duringFair: true,
       daysUntil: 0,
       headline: 'Open today',
-      subline: '9:00 AM – 10:00 PM',
+      subline: '7:00 AM – 9:00 PM',
       heroSubtitle: 'Today at the Great Minnesota Get-Together.',
       bannerCopy:
           'Heads up: the Skyride closes 30 minutes before park close.',

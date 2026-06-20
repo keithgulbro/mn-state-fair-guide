@@ -1,7 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/ai_assistant/ask_screen.dart';
+import '../features/directory/detail_screen.dart';
 import '../features/directory/directory_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/map/map_screen.dart';
@@ -16,57 +18,97 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/',
     routes: [
-      ShellRoute(
-        builder: (context, state, child) => FairShell(child: child),
-        routes: [
-          GoRoute(
-            path: '/',
-            name: 'home',
-            builder: (context, state) => const HomeScreen(),
+      // Bottom-nav shell: each branch keeps its own Navigator stack so that,
+      // e.g., an open detail in Directory survives a hop to Map and back.
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            FairShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                name: 'home',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
           ),
-          GoRoute(
-            path: '/map',
-            name: 'map',
-            builder: (context, state) {
-              final focusId = state.uri.queryParameters['focus'];
-              return MapScreen(initialFocusId: focusId);
-            },
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/map',
+                name: 'map',
+                builder: (context, state) {
+                  final focusId = state.uri.queryParameters['focus'];
+                  return MapScreen(initialFocusId: focusId);
+                },
+              ),
+            ],
           ),
-          GoRoute(
-            path: '/directory',
-            name: 'directory',
-            builder: (context, state) => const DirectoryScreen(),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/directory',
+                name: 'directory',
+                builder: (context, state) => DirectoryScreen(
+                  initialQuery: state.uri.queryParameters['q'],
+                  initialVendorId: state.uri.queryParameters['vendor'],
+                ),
+              ),
+            ],
           ),
-          GoRoute(
-            path: '/ask',
-            name: 'ask',
-            builder: (context, state) => const AskScreen(),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/ask',
+                name: 'ask',
+                builder: (context, state) => const AskScreen(),
+              ),
+            ],
           ),
-          GoRoute(
-            path: '/today',
-            name: 'today',
-            builder: (context, state) => const TodayScreen(),
-          ),
-          GoRoute(
-            path: '/news',
-            name: 'news',
-            builder: (context, state) => const NewsScreen(),
-          ),
-          GoRoute(
-            path: '/persona',
-            name: 'persona',
-            builder: (context, state) => const PersonaPickerScreen(),
-          ),
-          GoRoute(
-            path: '/plan',
-            builder: (context, state) => const PlanScreen(),
-          ),
-          GoRoute(
-            path: '/settings',
-            name: 'settings',
-            builder: (context, state) => const SettingsScreen(),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/today',
+                name: 'today',
+                builder: (context, state) => const TodayScreen(),
+              ),
+            ],
           ),
         ],
+      ),
+      // Stacked / overlay routes: pushed above the shell, outside the branches.
+      GoRoute(
+        path: '/detail',
+        name: 'detail',
+        builder: (context, state) {
+          final payload = state.extra;
+          if (payload == null) {
+            return const Scaffold(
+              body: Center(child: Text('No details available.')),
+            );
+          }
+          return DetailScreen(payload: payload);
+        },
+      ),
+      GoRoute(
+        path: '/news',
+        name: 'news',
+        builder: (context, state) => const NewsScreen(),
+      ),
+      GoRoute(
+        path: '/persona',
+        name: 'persona',
+        builder: (context, state) => const PersonaPickerScreen(),
+      ),
+      GoRoute(
+        path: '/plan',
+        builder: (context, state) => const PlanScreen(),
+      ),
+      GoRoute(
+        path: '/settings',
+        name: 'settings',
+        builder: (context, state) => const SettingsScreen(),
       ),
     ],
   );

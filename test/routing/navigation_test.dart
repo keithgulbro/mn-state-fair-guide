@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mn_state_fair/data/repositories/fair_repository.dart';
 import 'package:mn_state_fair/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -69,5 +70,18 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('/directory?q= deep link seeds the search box', (tester) async {
+    await pumpApp(tester);
+    final context = tester.element(find.byType(NavigationBar));
+    GoRouter.of(context).go('/directory?q=cookies');
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(tester.takeException(), isNull);
+    // The "New foods → See all" CTA and search hand-offs rely on this; before
+    // the fix the param was ignored and the box stayed empty.
+    expect(find.text('cookies'), findsWidgets);
   });
 }
