@@ -15,6 +15,7 @@ import '../../services/intent_engine.dart';
 import '../../services/voice_service.dart';
 import '../personas/persona.dart';
 import '../personas/persona_notifier.dart';
+import '../settings/preferences.dart' show appPreferencesProvider;
 import 'conversation_notifier.dart';
 import 'widgets/assistant_turn_card.dart';
 import 'widgets/voice_button.dart';
@@ -115,6 +116,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
     if (_busy) return;
     setState(() => _busy = true);
     final voice = ref.read(voiceServiceProvider);
+    String? toSpeak;
     try {
       final engine = await ref.read(intentEngineProvider.future);
       final result = engine.resolve(utterance, userLocation: _userLocation);
@@ -124,10 +126,13 @@ class _AskScreenState extends ConsumerState<AskScreen> {
             mode: mode,
           );
       _scrollToBottom();
-      // Speak only when the user spoke their input (don't read back at
-      // people who typed). And only if they haven't opted out.
-      if (mode == InputMode.voice && ref.read(ttsEnabledProvider)) {
-        await voice.speak(result.spokenAnswer);
+      // Speak when the user spoke their input (don't read back at people who
+      // typed), or when they've opted into always-auto-speak. Either way only
+      // if TTS isn't muted.
+      final alwaysSpeak = ref.read(appPreferencesProvider).alwaysAutoSpeak;
+      if ((mode == InputMode.voice || alwaysSpeak) &&
+          ref.read(ttsEnabledProvider)) {
+        toSpeak = result.spokenAnswer;
       }
     } catch (e) {
       ref.read(conversationProvider.notifier).addTurn(
@@ -137,6 +142,12 @@ class _AskScreenState extends ConsumerState<AskScreen> {
           );
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+    // Speak AFTER releasing the busy lock — otherwise send/submit stays
+    // disabled for the entire TTS playback. Fire-and-forget; VoiceService
+    // owns its own speaking/idle state.
+    if (toSpeak != null) {
+      unawaited(voice.speak(toSpeak));
     }
   }
 
@@ -202,22 +213,30 @@ class _AskScreenState extends ConsumerState<AskScreen> {
     switch (a.kind) {
       case 'show_on_map':
         final id = a.targetId;
-        // Future hook: the map agent will eventually accept ?focus=<id>.
+        // Push (not go) so the back gesture returns to the Ask screen.
         if (id != null) {
-          context.go('/map?focus=$id');
+          context.push('/map?focus=$id');
         } else {
-          context.go('/map');
+          context.push('/map');
         }
       case 'open_directions':
         final loc = a.location;
         if (loc != null) {
           await _openDirections(loc, a.title ?? 'Destination');
+        } else if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Could not open directions — location not available'),
+          ));
         }
       case 'open_url':
         final url = a.url;
         if (url != null) {
           await launchUrl(Uri.parse(url),
               mode: LaunchMode.externalApplication);
+        } else if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Could not open — link not available'),
+          ));
         }
       case 'open_menu':
         // Hand off to the directory feature once it ships.
@@ -298,13 +317,16 @@ class _AskScreenState extends ConsumerState<AskScreen> {
                   ? _EmptyState(
                       partial: _lastPartial,
                       onSuggestionTap: (text) {
-                        _textCtl.text = text;
-                        _submit(text, InputMode.typed);
+                        _textCtl.text = _textCtl.text.trim().isEmpty
+                            ? text
+                            : '${_textCtl.text} $text';
+                        _submit(_textCtl.text, InputMode.typed);
                       },
                       voiceMode: mode,
                       onMicTap: _onMicTap,
                       unavailableReason: unavailableReason,
                       persona: persona,
+                      ttsEnabled: ttsEnabled,
                     )
                   : ListView.separated(
                       controller: _scrollCtl,
@@ -428,6 +450,7 @@ class _EmptyState extends StatelessWidget {
     required this.onMicTap,
     required this.unavailableReason,
     required this.persona,
+    required this.ttsEnabled,
   });
 
   final String partial;
@@ -436,6 +459,7 @@ class _EmptyState extends StatelessWidget {
   final VoidCallback onMicTap;
   final String? unavailableReason;
   final Persona? persona;
+  final bool ttsEnabled;
 
   /// Baseline suggestions shown to every user. These are intentionally
   /// kept in the same order so the `Closest cookies` / `Where's the
@@ -509,6 +533,9 @@ class _EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    // The accessibility persona may include Deaf/hard-of-hearing users, so we
+    // avoid voice-centric phrasing for that group.
+    final voiceNeutral = persona?.id == 'accessibility';
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
       child: Column(
@@ -520,13 +547,27 @@ class _EmptyState extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            "Try saying \"where's the closest cookies?\"",
+            voiceNeutral
+                ? "Ask about \"where's the closest cookies?\""
+                : "Try saying \"where's the closest cookies?\"",
             style: theme.textTheme.bodyLarge?.copyWith(
               color: scheme.onSurfaceVariant,
             ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
+          if (ttsEnabled)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0, 0, 0, 16),
+              child: Text(
+                'Voice replies are ON by default. Tap the speaker icon in the '
+                'top right to mute.',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
           VoiceButton(mode: voiceMode, onTap: onMicTap),
           const SizedBox(height: 16),
           if (voiceMode == VoiceButtonMode.listening)
@@ -561,7 +602,7 @@ class _EmptyState extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              'Try saying…',
+              voiceNeutral ? 'Ask about…' : 'Try saying…',
               style: theme.textTheme.labelLarge?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),

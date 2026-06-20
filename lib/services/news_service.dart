@@ -329,6 +329,12 @@ class NewsItem {
 
 final newsServiceProvider = Provider<NewsService>((ref) => NewsService());
 
+/// Bumped by pull-to-refresh to force the next [newsFeedProvider] load to
+/// bypass the in-memory cache. Without this the refresh gesture re-ran
+/// `fetch()` with `force: false`, which just returned the cached feed.
+final newsRefreshProvider = StateProvider<int>((ref) => 0);
+
 final newsFeedProvider = FutureProvider<List<NewsItem>>((ref) async {
-  return ref.watch(newsServiceProvider).fetch();
+  final force = ref.watch(newsRefreshProvider) > 0;
+  return ref.watch(newsServiceProvider).fetch(force: force);
 });

@@ -26,15 +26,18 @@ class NewsScreen extends ConsumerWidget {
         title: const Text('What\'s happening'),
         backgroundColor: theme.colorScheme.surface,
         leading: IconButton(
-          tooltip: 'Back to home',
+          tooltip: 'Back',
           icon: const Icon(Symbols.arrow_back_rounded),
-          onPressed: () => context.go('/'),
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/'),
         ),
       ),
       body: RefreshIndicator(
         color: theme.colorScheme.primary,
         onRefresh: () async {
-          ref.invalidate(newsFeedProvider);
+          // Bump the refresh tick so the feed re-fetches with force:true
+          // (bypassing the cache), then await the fresh result.
+          ref.read(newsRefreshProvider.notifier).state++;
           await ref.read(newsFeedProvider.future);
         },
         child: feed.when(
@@ -50,17 +53,27 @@ class NewsScreen extends ConsumerWidget {
           ),
           error: (e, _) => EmptyState(
             icon: Symbols.cloud_off_rounded,
-            title: 'No news right now',
+            title: 'Couldn\'t load the news',
             message:
-                'We couldn\'t pull the latest news. Pull down to try again.',
+                'We couldn\'t pull the latest news. Try again?',
+            actionLabel: 'Try again',
+            onAction: () => ref.invalidate(newsFeedProvider),
           ),
           data: (items) {
             if (items.isEmpty) {
-              return EmptyState(
-                icon: Symbols.newspaper_rounded,
-                title: 'Quiet on the midway',
-                message:
-                    'No announcements yet — the Fair is still warming up. Give it a pull and we\'ll check for you.',
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                children: const [
+                  EmptyState(
+                    icon: Symbols.newspaper_rounded,
+                    title: 'Quiet on the midway',
+                    message:
+                        'No announcements yet — the Fair is still warming up. Give it a pull and we\'ll check for you.',
+                  ),
+                ],
               );
             }
             return ListView.separated(
@@ -93,12 +106,26 @@ class _NewsCard extends StatelessWidget {
     }
   }
 
-  Future<void> _open() async {
+  Future<void> _open(BuildContext context) async {
     final url = item.url;
     if (url == null) return;
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    try {
+      final uri = Uri.parse(url);
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        return;
+      }
+      debugPrint('NewsCard: cannot launch URL: $url');
+    } catch (e) {
+      debugPrint('NewsCard: failed to open URL $url: $e');
+    }
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not open link.'),
+          duration: Duration(seconds: 2),
+        ),
+      );
     }
   }
 
@@ -108,7 +135,7 @@ class _NewsCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final formatter = DateFormat.MMMd();
     final card = FairCard(
-      onTap: item.url == null ? null : () { _open(); },
+      onTap: item.url == null ? null : () => _open(context),
       categoryColor: _accent,
       child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
