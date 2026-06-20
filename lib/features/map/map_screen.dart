@@ -20,6 +20,7 @@ import 'building_detail_sheet.dart';
 import 'category_filter.dart';
 import 'map_pin.dart';
 import 'vendor_detail_sheet.dart';
+import 'visible_venues_provider.dart';
 
 /// The /map screen. A full-bleed OpenStreetMap canvas with the fair
 /// rendered on top: polygons, building pins, vendor pins, you-are-here
@@ -45,13 +46,55 @@ class _MapScreenState extends ConsumerState<MapScreen>
   double _zoom = FairConstants.defaultZoom;
   AnimationController? _flyAnim;
 
-  /// Guards against triggering the initial focus more than once.
-  bool _didTriggerFocus = false;
+  /// Single-venue "spotlight" mode. When non-null, the map hides the full sea
+  /// of pins and shows ONLY this building/vendor (its footprint + marker) plus
+  /// the user's location, so a "show on map" tap from a listing isn't lost in
+  /// the clutter. Seeded from the URL's `?focus=` id; cleared by "Show full
+  /// map" or by arriving at /map with no focus (e.g. the Map tab).
+  String? _spotlightId;
+
+  /// Whether we've already framed the camera for the current spotlight, and
+  /// whether that framing included the user's location (so we re-fit once the
+  /// async location arrives).
+  bool _spotlightFramed = false;
+  bool _spotlightFramedWithUser = false;
+
+  /// Base map layer. Satellite imagery is the default — at a 322-acre
+  /// fairgrounds, buildings, parking lots, and landmarks read far more
+  /// clearly from overhead photography than from an abstract street map.
+  bool _satellite = true;
+
+  void _toggleBaseLayer() => setState(() => _satellite = !_satellite);
 
   @override
   void initState() {
     super.initState();
     _controller = MapController();
+    _spotlightId = widget.initialFocusId;
+  }
+
+  @override
+  void didUpdateWidget(covariant MapScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Re-navigating to /map (e.g. the Map tab) or to a new ?focus= target
+    // updates the spotlight. A null focus exits spotlight back to the full map.
+    if (widget.initialFocusId != oldWidget.initialFocusId) {
+      setState(() {
+        _spotlightId = widget.initialFocusId;
+        _spotlightFramed = false;
+        _spotlightFramedWithUser = false;
+      });
+    }
+  }
+
+  bool get _spotlight => _spotlightId != null;
+
+  void _exitSpotlight() {
+    setState(() {
+      _spotlightId = null;
+      _spotlightFramed = false;
+      _spotlightFramedWithUser = false;
+    });
   }
 
   @override
@@ -100,41 +143,54 @@ class _MapScreenState extends ConsumerState<MapScreen>
     }
   }
 
-  /// Called from [build] once [fairDataProvider] resolves, so that we can
-  /// look up the [initialFocusId] in the loaded data and open the right sheet.
-  void _tryInitialFocus(FairData data) {
-    if (_didTriggerFocus) return;
-    final id = widget.initialFocusId;
-    if (id == null || id.isEmpty) {
-      _didTriggerFocus = true;
-      return;
-    }
-    _didTriggerFocus = true;
-    // Defer until after the current build frame so the map controller and
-    // the modal sheet infrastructure are fully wired up.
+  /// Location of the current spotlight target (building first, then vendor).
+  LatLng? _spotlightLocation(FairData data) {
+    final id = _spotlightId;
+    if (id == null) return null;
+    return data.buildingById[id]?.location ?? data.vendorById[id]?.location;
+  }
+
+  /// Frame the camera on the spotlight target. If the user's location is known
+  /// and inside the fair, fit BOTH so proximity is obvious; otherwise centre
+  /// on the venue. Runs at most once per framing state (re-fits once the async
+  /// location arrives).
+  void _maybeFrameSpotlight(FairData data, LatLng? userPos) {
+    if (!_spotlight) return;
+    final target = _spotlightLocation(data);
+    if (target == null) return;
+    final haveUser = userPos != null && _isInsideFair(userPos);
+    if (_spotlightFramed && (_spotlightFramedWithUser || !haveUser)) return;
+    _spotlightFramed = true;
+    _spotlightFramedWithUser = haveUser;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _focusById(id, data);
+      if (haveUser) {
+        _controller.fitCamera(
+          CameraFit.coordinates(
+            coordinates: [target, userPos],
+            padding: const EdgeInsets.fromLTRB(72, 150, 72, 190),
+            maxZoom: 18,
+          ),
+        );
+      } else {
+        _flyTo(target, 17.8);
+      }
     });
   }
 
-  /// Look up [id] in the loaded fair data (buildings first, then vendors),
-  /// fly to it, then open the appropriate detail sheet.
-  void _focusById(String id, FairData data) {
-    final building = data.buildingById[id];
-    if (building != null) {
-      _flyTo(building.location, 18.0);
-      _showBuildingSheet(building);
-      return;
-    }
-    final vendor = data.vendorById[id];
-    if (vendor != null) {
-      _flyTo(vendor.location, 18.5);
-      _showVendorSheet(vendor);
-    }
+  String _walkLabel(double meters) {
+    final mins = (meters / 1.3 / 60).round();
+    if (mins <= 1) return 'about a 1 min walk away';
+    return 'about a $mins min walk away';
   }
 
   void _flyTo(LatLng target, double zoom) {
+    // Respect the OS "reduce motion" / disable-animations setting: jump
+    // instantly instead of tweening so vestibular users aren't lurched.
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.move(target, zoom);
+      return;
+    }
     // flutter_map 7's controller exposes `move` for instant jumps; we wrap
     // it in a short tween for that "fly to" feeling. AnimationController
     // approach because flutter_map has no built-in animateTo.
@@ -252,13 +308,21 @@ class _MapScreenState extends ConsumerState<MapScreen>
     final theme = Theme.of(context);
     final fairAsync = ref.watch(fairDataProvider);
     final filter = ref.watch(categoryFilterProvider);
-    final positionAsync = ref.watch(currentPositionProvider);
-    final userPos = positionAsync.asData?.value;
+    final data = fairAsync.asData?.value;
 
-    // Once fair data loads, attempt the deep-link focus exactly once.
-    if (fairAsync.hasValue && fairAsync.asData?.value != null) {
-      _tryInitialFocus(fairAsync.asData!.value);
-    }
+    // Perf: the raw position stream emits roughly every 3m. The full screen
+    // (and the heavy _MapCanvas) must NOT rebuild on every emit, so the main
+    // build watches ONLY whether the user dot should show — a boolean that
+    // flips at most when the patron crosses the fairgrounds boundary. The
+    // position-dependent chrome (banners, framing, walk-time) lives in a
+    // narrowly-scoped Consumer below, and the buildings/vendors are filtered
+    // by memoized providers so the canvas isn't recomputed per GPS tick.
+    final showUserDot = ref.watch(
+      currentPositionProvider.select((async) {
+        final p = async.asData?.value;
+        return p != null && _isInsideFair(p);
+      }),
+    );
 
     return Scaffold(
       body: Stack(
@@ -268,31 +332,90 @@ class _MapScreenState extends ConsumerState<MapScreen>
             controller: _controller,
             onMapEvent: _onMapEvent,
             zoom: _zoom,
-            buildings: fairAsync.asData?.value.buildings ?? const [],
-            vendors: fairAsync.asData?.value.vendors ?? const [],
+            buildings: data?.buildings ?? const [],
+            vendors: data?.vendors ?? const [],
             visibleCategories: filter,
-            showUserDot: userPos != null && _isInsideFair(userPos),
+            showUserDot: showUserDot,
+            satellite: _satellite,
+            spotlightId: _spotlightId,
             onBuildingTap: _showBuildingSheet,
             onVendorTap: _showVendorSheet,
           ),
 
-          // OSM attribution — required by the OSM tile policy.
-          const _Attribution(),
+          // Tile attribution — required by the OSM / Esri tile policies.
+          _Attribution(satellite: _satellite),
 
-          // Off-fair banner if the user has location but is far away.
-          if (userPos != null && !_isInsideFair(userPos))
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: SafeArea(
-                bottom: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                  child: _OffFairBanner(distanceMeters: _haversine(userPos, FairConstants.fairCenter)),
-                ),
-              ),
-            ),
+          // Position-dependent chrome (spotlight framing + banners + walk
+          // time). Scoped to its own Consumer so the ~3m GPS emits rebuild
+          // only this overlay, never the map canvas underneath it.
+          Consumer(
+            builder: (context, ref, _) {
+              final positionAsync = ref.watch(currentPositionProvider);
+              final userPos = positionAsync.asData?.value;
+
+              // In spotlight mode, frame the venue (+ the user, once known) so
+              // the listing's "show on map" lands on exactly what was tapped.
+              if (data != null) {
+                _maybeFrameSpotlight(data, userPos);
+              }
+
+              // Resolve the spotlight banner's name + proximity.
+              String? spotName;
+              String? spotSubtitle;
+              if (_spotlight && data != null) {
+                final b = data.buildingById[_spotlightId!];
+                final v = b == null ? data.vendorById[_spotlightId!] : null;
+                spotName = b?.name ?? v?.name;
+                final loc = b?.location ?? v?.location;
+                if (loc != null && userPos != null && _isInsideFair(userPos)) {
+                  spotSubtitle = _walkLabel(_haversine(userPos, loc));
+                }
+              }
+
+              return Stack(
+                children: [
+                  // Spotlight banner: names the single venue we're showing and
+                  // how far it is, with a way back to the full map.
+                  if (_spotlight && spotName != null)
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                          child: _SpotlightBanner(
+                            name: spotName,
+                            subtitle: spotSubtitle,
+                            onExit: _exitSpotlight,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                  // Off-fair banner if the user has location but is far away
+                  // (suppressed in spotlight, which owns the top banner).
+                  if (!_spotlight && userPos != null && !_isInsideFair(userPos))
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                          child: _OffFairBanner(
+                            distanceMeters:
+                                _haversine(userPos, FairConstants.fairCenter),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
 
           // Loading + error states overlay (centered).
           if (fairAsync.isLoading) const _LoadingShimmer(),
@@ -300,6 +423,23 @@ class _MapScreenState extends ConsumerState<MapScreen>
             _ErrorOverlay(
               onRetry: () => ref.invalidate(fairDataProvider),
             ),
+
+          // Parent-friendly quick essentials (bottom-LEFT). One-tap "find
+          // nearest restroom / nursing room / first aid" so harried parents
+          // never have to scroll a list while juggling kids. Sits opposite
+          // the right-side _ControlStack.
+          Positioned(
+            left: 12,
+            bottom: 24,
+            child: SafeArea(
+              minimum: const EdgeInsets.only(bottom: 8),
+              child: _EssentialsFabStack(
+                onRestroom: () => _findNearestEssential(_EssentialKind.restroom),
+                onNursing: () => _findNearestEssential(_EssentialKind.nursing),
+                onFirstAid: () => _findNearestEssential(_EssentialKind.firstAid),
+              ),
+            ),
+          ),
 
           // Floating control stack (right side).
           Positioned(
@@ -311,7 +451,9 @@ class _MapScreenState extends ConsumerState<MapScreen>
                 onCenterOnMe: _centerOnMe,
                 onCenterOnFair: _centerOnFair,
                 onFilter: _openFilterSheet,
-                hasUserLocation: userPos != null,
+                onToggleBaseLayer: _toggleBaseLayer,
+                satellite: _satellite,
+                hasUserLocation: showUserDot,
                 filterCount: filter.length,
                 allCount: kMapCategories.length,
                 theme: theme,
@@ -322,13 +464,71 @@ class _MapScreenState extends ConsumerState<MapScreen>
       ),
     );
   }
+
+  /// Once per spotlight, after the camera has framed the venue, auto-open its
+  /// detail sheet so arriving via "show on map" surfaces the details without
+  /// a second tap. Scheduled post-frame so we don't open a sheet mid-build.
+  /// Find the nearest building matching one of the parent-essential kinds
+  /// (restroom / nursing / first aid) and spotlight it, reusing the same
+  /// focus + framing path a pin tap uses. References the user's location when
+  /// known, else the fair centre. Shows a friendly snack if nothing matches.
+  void _findNearestEssential(_EssentialKind kind) {
+    final data = ref.read(fairDataProvider).asData?.value;
+    final buildings = data?.buildings ?? const <Building>[];
+
+    bool matches(Building b) {
+      final n = b.name.toLowerCase();
+      final altLower = b.altNames.map((a) => a.toLowerCase()).toList();
+      switch (kind) {
+        case _EssentialKind.restroom:
+          return b.category == 'restroom' || n.contains('restroom');
+        case _EssentialKind.nursing:
+          return b.nursingRoom ||
+              n.contains('nursing') ||
+              altLower.any((a) => a.contains('nursing'));
+        case _EssentialKind.firstAid:
+          return b.category == 'firstaid' ||
+              n.contains('first aid') ||
+              n.contains('medical') ||
+              n.contains('aid station');
+      }
+    }
+
+    final candidates = [for (final b in buildings) if (matches(b)) b];
+    if (candidates.isEmpty) {
+      _showSnack("Couldn't find a nearby ${kind.friendlyLabel}.");
+      return;
+    }
+    final userPos = ref.read(currentPositionProvider).asData?.value;
+    final origin =
+        (userPos != null && _isInsideFair(userPos)) ? userPos : FairConstants.fairCenter;
+    candidates.sort((a, b) =>
+        _haversine(origin, a.location).compareTo(_haversine(origin, b.location)));
+    final nearest = candidates.first;
+    setState(() {
+      _spotlightId = nearest.id;
+      _spotlightFramed = false;
+      _spotlightFramedWithUser = false;
+    });
+  }
+}
+
+/// Tag for the three quick-essential categories rendered on the FAB stack.
+enum _EssentialKind { restroom, nursing, firstAid }
+
+extension _EssentialKindX on _EssentialKind {
+  String get friendlyLabel => switch (this) {
+        _EssentialKind.restroom => 'restroom',
+        _EssentialKind.nursing => 'nursing room',
+        _EssentialKind.firstAid => 'first aid station',
+      };
 }
 
 // ─────────────────────────────────────────────────────────────────────────
 // Map canvas
 // ─────────────────────────────────────────────────────────────────────────
 
-class _MapCanvas extends StatelessWidget {
+class _MapCanvas extends ConsumerWidget {
   const _MapCanvas({
     required this.controller,
     required this.onMapEvent,
@@ -337,6 +537,8 @@ class _MapCanvas extends StatelessWidget {
     required this.vendors,
     required this.visibleCategories,
     required this.showUserDot,
+    required this.satellite,
+    required this.spotlightId,
     required this.onBuildingTap,
     required this.onVendorTap,
   });
@@ -348,6 +550,11 @@ class _MapCanvas extends StatelessWidget {
   final List<Vendor> vendors;
   final Set<String> visibleCategories;
   final bool showUserDot;
+  final bool satellite;
+
+  /// When non-null, render ONLY this building/vendor (plus its highlight and
+  /// label) so a "show on map" from a listing isn't lost in the full set.
+  final String? spotlightId;
   final ValueChanged<Building> onBuildingTap;
   final ValueChanged<Vendor> onVendorTap;
 
@@ -361,19 +568,37 @@ class _MapCanvas extends StatelessWidget {
   bool get _showAllVendors => zoom >= _allVendorsZoomThreshold;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
 
-    final visibleBuildings = [
-      for (final b in buildings)
-        if (visibleCategories.contains(b.category)) b,
-    ];
-    final visibleVendors = [
-      for (final v in vendors)
-        if (visibleCategories.contains(v.category) &&
-            (_showAllVendors || _isSignatureVendor(v)))
-          v,
-    ];
+    final spot = spotlightId;
+    // In spotlight mode the map collapses to a single venue (+ the user dot),
+    // ignoring category filters and zoom thresholds so it's always visible.
+    // Filtering is memoized in family providers keyed on (list, spotlight,
+    // categories[, showAllVendors]) so we don't recompute it every rebuild
+    // (camera moves, GPS emits). Categories are sorted into an immutable list
+    // so the provider key compares by value.
+    // Join into a value-stable String so the family key compares by value,
+    // not list identity (see VisibleBuildingsArgs).
+    final sortedCategories = (visibleCategories.toList()..sort()).join(',');
+    final visibleBuildings = ref.watch(visibleBuildingsProvider((
+      buildings: buildings,
+      spotlightId: spot,
+      visibleCategories: sortedCategories,
+    )));
+    final visibleVendors = ref.watch(visibleVendorsProvider((
+      vendors: vendors,
+      spotlightId: spot,
+      visibleCategories: sortedCategories,
+      showAllVendors: _showAllVendors,
+    )));
+    final showLabels = spot != null || _showLabels;
+    final highlightPoints = spot == null
+        ? const <LatLng>[]
+        : [
+            for (final b in visibleBuildings) b.location,
+            for (final v in visibleVendors) v.location,
+          ];
 
     return FlutterMap(
       mapController: controller,
@@ -400,18 +625,35 @@ class _MapCanvas extends StatelessWidget {
       ),
       children: [
         TileLayer(
-          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          // Satellite default: Esri "World Imagery" (z/y/x order). Falls back
+          // to OpenStreetMap streets when the user toggles the base layer.
+          urlTemplate: satellite
+              ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+              : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
           userAgentPackageName: 'com.mnstatefair.app',
           maxNativeZoom: 19,
           retinaMode: true,
-          // Tinted overlay-friendly: leave alpha 1.0 so OSM remains crisp
-          // and let our polygons sit on top.
           tileProvider: NetworkTileProvider(),
         ),
 
-        // Subtle cream wash so the map feels "fair-ified" instead of
-        // generic OSM. Sits between the tiles and our content.
-        _CreamWash(color: theme.colorScheme.surface),
+        // Subtle cream wash so the OSM street map feels "fair-ified" instead
+        // of generic. Skipped on satellite, where the imagery is the point.
+        if (!satellite) _CreamWash(color: theme.colorScheme.surface),
+
+        // Spotlight highlight halo beneath the single target pin.
+        if (highlightPoints.isNotEmpty)
+          CircleLayer(
+            circles: [
+              for (final p in highlightPoints)
+                CircleMarker(
+                  point: p,
+                  radius: 30,
+                  color: FairColors.barnRed.withValues(alpha: 0.16),
+                  borderColor: FairColors.barnRed,
+                  borderStrokeWidth: 2.5,
+                ),
+            ],
+          ),
 
         // Building polygons.
         PolygonLayer(
@@ -423,7 +665,7 @@ class _MapCanvas extends StatelessWidget {
                   color: _polygonFillFor(b),
                   borderColor: _polygonStrokeFor(b),
                   borderStrokeWidth: 1.6,
-                  label: _showLabels ? _shortLabel(b.name) : null,
+                  label: showLabels ? _shortLabel(b.name) : null,
                   labelStyle: TextStyle(
                     fontFamily: theme.textTheme.titleSmall?.fontFamily,
                     fontSize: 11,
@@ -552,6 +794,8 @@ class _ControlStack extends StatelessWidget {
     required this.onCenterOnMe,
     required this.onCenterOnFair,
     required this.onFilter,
+    required this.onToggleBaseLayer,
+    required this.satellite,
     required this.hasUserLocation,
     required this.filterCount,
     required this.allCount,
@@ -561,6 +805,8 @@ class _ControlStack extends StatelessWidget {
   final VoidCallback onCenterOnMe;
   final VoidCallback onCenterOnFair;
   final VoidCallback onFilter;
+  final VoidCallback onToggleBaseLayer;
+  final bool satellite;
   final bool hasUserLocation;
   final int filterCount;
   final int allCount;
@@ -571,6 +817,13 @@ class _ControlStack extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
+        _CircleControl(
+          icon: satellite ? Symbols.map_rounded : Symbols.satellite_alt_rounded,
+          tooltip: satellite ? 'Switch to map view' : 'Switch to satellite view',
+          onTap: onToggleBaseLayer,
+          theme: theme,
+        ),
+        const SizedBox(height: 10),
         _CircleControl(
           icon: Symbols.filter_list_rounded,
           tooltip: 'Filter categories',
@@ -676,21 +929,34 @@ class _CircleControl extends StatelessWidget {
 }
 
 class _Attribution extends StatelessWidget {
-  const _Attribution();
+  const _Attribution({required this.satellite});
+
+  final bool satellite;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Each tile provider requires its own credit.
+    final label = satellite
+        ? 'Imagery © Esri, Maxar, Earthstar Geographics'
+        : '© OpenStreetMap';
+    final href = satellite
+        ? 'https://www.esri.com/en-us/legal/terms/master-agreement'
+        : 'https://www.openstreetmap.org/copyright';
     return Positioned(
       left: 8,
       bottom: 8,
       child: SafeArea(
-        child: Material(
+        child: Semantics(
+          button: true,
+          label: 'View map attribution',
+          child: Material(
           color: theme.colorScheme.surface.withValues(alpha: 0.85),
           borderRadius: BorderRadius.circular(8),
           child: InkWell(
             borderRadius: BorderRadius.circular(8),
             onTap: () => launchUrl(
-              Uri.parse('https://www.openstreetmap.org/copyright'),
+              Uri.parse(href),
               mode: LaunchMode.externalApplication,
             ),
             child: Padding(
@@ -699,13 +965,14 @@ class _Attribution extends StatelessWidget {
                 vertical: 4,
               ),
               child: Text(
-                '© OpenStreetMap',
+                label,
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
+          ),
           ),
         ),
       ),
@@ -744,6 +1011,83 @@ class _OffFairBanner extends StatelessWidget {
                   color: theme.colorScheme.onInverseSurface,
                   fontWeight: FontWeight.w600,
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Top banner shown in spotlight mode: names the single venue being shown
+/// (and how far it is, if we know the user's location), with a clear way back
+/// to the full map.
+class _SpotlightBanner extends StatelessWidget {
+  const _SpotlightBanner({
+    required this.name,
+    required this.subtitle,
+    required this.onExit,
+  });
+
+  final String name;
+  final String? subtitle;
+  final VoidCallback onExit;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Material(
+      color: scheme.surface.withValues(alpha: 0.96),
+      borderRadius: BorderRadius.circular(14),
+      elevation: 3,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+        child: Row(
+          children: [
+            const Icon(Symbols.location_on_rounded,
+                color: FairColors.barnRed, size: 22),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    subtitle ?? 'Showing just this spot',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: FairColors.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Semantics(
+              button: true,
+              label: 'Show the full map with everything',
+              child: TextButton(
+                onPressed: onExit,
+                style: TextButton.styleFrom(
+                  foregroundColor: FairColors.lakeBlue,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  minimumSize: const Size(0, 44),
+                ),
+                child: const Text('Full map'),
               ),
             ),
           ],
@@ -906,4 +1250,128 @@ bool _isSignatureVendor(Vendor v) {
     if (lk == 'signature' || lk == 'iconic' || lk == 'must-try') return true;
   }
   return false;
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Quick-essentials FAB stack (bottom-LEFT).
+//
+// Three small inline-labeled pill FABs so a parent juggling kids can surface
+// the nearest restroom / nursing room / first-aid station with a single tap.
+// Sits on the opposite corner from the right-side _ControlStack so the
+// right-thumb cluster is untouched.
+// ─────────────────────────────────────────────────────────────────────────
+
+class _EssentialsFabStack extends StatelessWidget {
+  const _EssentialsFabStack({
+    required this.onRestroom,
+    required this.onNursing,
+    required this.onFirstAid,
+  });
+
+  final VoidCallback onRestroom;
+  final VoidCallback onNursing;
+  final VoidCallback onFirstAid;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _EssentialPillFab(
+          icon: Symbols.wc_rounded,
+          label: 'Restroom',
+          tooltip: 'Find nearest restroom',
+          onTap: onRestroom,
+        ),
+        const SizedBox(height: 8),
+        _EssentialPillFab(
+          icon: Symbols.child_care_rounded,
+          label: 'Nursing',
+          tooltip: 'Find nearest nursing room',
+          onTap: onNursing,
+        ),
+        const SizedBox(height: 8),
+        _EssentialPillFab(
+          icon: Symbols.medical_services_rounded,
+          label: 'First aid',
+          tooltip: 'Find nearest first aid station',
+          onTap: onFirstAid,
+        ),
+      ],
+    );
+  }
+}
+
+/// A short inline-labeled pill FAB. Brand-accented border + icon, surface
+/// fill, ≥44dp tap height (matching _CircleControl's Material/InkWell/
+/// elevation/borderRadius styling). Wraps Tooltip + Semantics for screen
+/// readers.
+class _EssentialPillFab extends StatelessWidget {
+  const _EssentialPillFab({
+    required this.icon,
+    required this.label,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      label: tooltip,
+      child: Tooltip(
+        message: tooltip,
+        child: Material(
+          color: theme.colorScheme.surface,
+          elevation: 4,
+          shadowColor: Colors.black.withValues(alpha: 0.25),
+          borderRadius: BorderRadius.circular(999),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(999),
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(
+                  color: FairColors.brand.withValues(alpha: 0.35),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 24,
+                    height: 24,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: Color(0x24000000),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(icon, color: FairColors.brand, size: 16),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    label,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: FairColors.brand,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

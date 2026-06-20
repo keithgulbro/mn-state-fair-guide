@@ -116,6 +116,7 @@ class VoiceService {
   bool _sttInitOk = false;
   bool _ttsInitTried = false;
   bool _ttsInitOk = false;
+  bool _disposed = false;
   Completer<void>? _speakCompleter;
   VoiceState _lastState = const VoiceIdle();
 
@@ -372,9 +373,18 @@ class VoiceService {
     _ifInState<VoiceSpeaking>((_) => _setState(const VoiceIdle()));
   }
 
-  /// Release the broadcast stream. Riverpod calls this automatically when
-  /// [voiceServiceProvider] is disposed.
+  /// Release the broadcast stream and stop the speech plugins. Riverpod calls
+  /// this automatically when [voiceServiceProvider] is disposed. Without
+  /// stopping the plugins the mic/TTS can keep running after the Ask screen is
+  /// gone; each stop is isolated so one plugin throwing can't block the others.
   Future<void> dispose() async {
+    _disposed = true;
+    try {
+      await _speech.stop();
+    } catch (_) {/* best-effort */}
+    try {
+      await _tts.stop();
+    } catch (_) {/* best-effort */}
     if (!_stateController.isClosed) {
       await _stateController.close();
     }
@@ -386,6 +396,9 @@ class VoiceService {
 
   void _setState(VoiceState s) {
     _lastState = s;
+    // A plugin completion/error handler can fire after the provider (and its
+    // Ref) is disposed; reading a disposed Ref throws. Bail out early.
+    if (_disposed) return;
     if (!_stateController.isClosed) {
       _stateController.add(s);
     }
