@@ -1,0 +1,26 @@
+{
+  "last_checked": "2026-06-19",
+  "alerted": [],
+  "pages": {
+    "new_food": {
+      "url": "https://www.mnstatefair.org/new/food/",
+      "status": "placeholder",
+      "last_checked": "2026-06-19"
+    },
+    "new_sips": {
+      "url": "https://www.mnstatefair.org/new/sips/",
+      "status": "placeholder",
+      "last_checked": "2026-06-19"
+    },
+    "new_at_the_fair": {
+      "url": "https://www.mnstatefair.org/new/at-the-fair/",
+      "status": "placeholder",
+      "last_checked": "2026-06-19"
+    },
+    "fair_finder_food": {
+      "url": "https://www.mnstatefair.org/fair-finder/food",
+      "status": "placeholder",
+      "last_checked": "2026-06-19"
+    }
+  }
+}
