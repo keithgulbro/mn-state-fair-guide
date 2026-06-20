@@ -653,7 +653,6 @@ class _EventsList extends ConsumerWidget {
     'music': ['concert', 'free_entertainment'],
     'concert': ['concert'],
     'food': ['demo'],
-    'drink': ['demo'],
     'kidway': ['kids'],
     'kids': ['kids'],
     'midway': ['kids'],

@@ -502,12 +502,18 @@ class IntentEngine {
     final close = _formatHour(h.closeHour);
     final start = data.info.start;
     final end = data.info.end;
+    // Labor Day (the final day) closes earlier — call it out when known.
+    final laborDay = data.info.laborDayHours;
+    final laborDayNote = laborDay != null && laborDay.closeHour != h.closeHour
+        ? ' Labor Day closes earlier, at ${_formatHour(laborDay.closeHour)}.'
+        : '';
     final spoken = 'The fair runs ${_formatMonthDay(start)} '
         'through ${_formatMonthDay(end)}, ${start.year}. '
-        'Daily hours are about $open to $close.';
+        'Daily hours are about $open to $close.$laborDayNote';
     final rich = '**Fair dates:** '
         '${_formatMonthDay(start)} – ${_formatMonthDay(end)}, ${start.year}\n\n'
-        '**Daily hours:** $open – $close';
+        '**Daily hours:** $open – $close'
+        '${laborDayNote.isEmpty ? '' : '\n\n**Labor Day:** $open – ${_formatHour(laborDay!.closeHour)}'}';
     return IntentResult(
       kind: IntentKind.askFairHours,
       entities: const [],
@@ -1367,8 +1373,9 @@ class IntentEngine {
 
   IntentResult _resolveWhatsHappening() {
     final today = DateTime.now();
-    final inWindow = !today.isBefore(data.info.start) &&
-        !today.isAfter(data.info.end);
+    // Date-inclusive of the final day (see FairInfo.coversDate); a raw
+    // !isAfter(end) treated all of Labor Day as out-of-window.
+    final inWindow = data.info.coversDate(today);
     final list = inWindow
         ? data.eventsOn(today).toList()
         : data.events.where((e) => e.occursOn(data.info.start)).toList();
@@ -1876,7 +1883,10 @@ class IntentEngine {
     final display = isVegan ? 'vegan' : label;
     final richBuf = StringBuffer('**${display[0].toUpperCase()}${display.substring(1)} options:**\n');
     if (newFoodMatches.isNotEmpty) {
-      richBuf.writeln('\n_New in 2026:_');
+      final nfYear = newFoodMatches.first.year;
+      richBuf.writeln(nfYear < data.info.year
+          ? '\n_New ($nfYear list; ${data.info.year} TBA):_'
+          : '\n_New in ${data.info.year}:_');
       for (final f in newFoodMatches.take(3)) {
         richBuf.writeln('- **${f.name}** — ${f.description}');
       }
@@ -1892,8 +1902,9 @@ class IntentEngine {
       spokenAnswer: nearest != null
           ? 'There are ${matches.length} $display vendors. '
               'Closest: ${nearest.name}, about $eta from here.'
-          : 'Check the new 2026 foods for $display options — '
-              '${newFoodMatches.length} new items this year.',
+          : 'Check the new-foods list for $display options — '
+              '${newFoodMatches.length} new items'
+              '${newFoodMatches.isNotEmpty && newFoodMatches.first.year < data.info.year ? ' on last year\'s (${newFoodMatches.first.year}) list' : ' this year'}.',
       richAnswer: richBuf.toString().trimRight(),
       actions: nearest != null
           ? [

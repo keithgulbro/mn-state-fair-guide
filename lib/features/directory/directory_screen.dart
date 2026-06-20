@@ -107,6 +107,29 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
   }
 
   @override
+  void didUpdateWidget(DirectoryScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // GoRouter reuses this screen across branch re-navigation, so a second
+    // /directory?q=... (or ?vendor=...) updates widget params without re-running
+    // initState. Re-seed when they change.
+    final q = widget.initialQuery?.trim();
+    if (q != null && q.isNotEmpty && q != oldWidget.initialQuery?.trim()) {
+      _controller.text = q;
+      _controller.selection = TextSelection.collapsed(offset: q.length);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          ref.read(_directoryUiProvider.notifier).update(
+                (s) => s.copyWith(query: q),
+              );
+        }
+      });
+    }
+    if (widget.initialVendorId != oldWidget.initialVendorId) {
+      _appliedVendor = false; // allow the new vendor deep link to apply
+    }
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();

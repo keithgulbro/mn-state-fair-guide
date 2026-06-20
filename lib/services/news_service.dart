@@ -329,12 +329,11 @@ class NewsItem {
 
 final newsServiceProvider = Provider<NewsService>((ref) => NewsService());
 
-/// Bumped by pull-to-refresh to force the next [newsFeedProvider] load to
-/// bypass the in-memory cache. Without this the refresh gesture re-ran
-/// `fetch()` with `force: false`, which just returned the cached feed.
-final newsRefreshProvider = StateProvider<int>((ref) => 0);
-
+/// Reads the cached feed (or fetches once on a cold cache). Pull-to-refresh
+/// forces a network round-trip by calling `newsServiceProvider.fetch(force:
+/// true)` (which write-throughs the cache) and then invalidating this provider
+/// — see NewsScreen's onRefresh. A sticky "force" flag is deliberately avoided:
+/// it would make every subsequent load skip the cache for the whole session.
 final newsFeedProvider = FutureProvider<List<NewsItem>>((ref) async {
-  final force = ref.watch(newsRefreshProvider) > 0;
-  return ref.watch(newsServiceProvider).fetch(force: force);
+  return ref.watch(newsServiceProvider).fetch();
 });

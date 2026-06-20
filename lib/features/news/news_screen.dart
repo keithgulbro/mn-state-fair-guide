@@ -35,9 +35,10 @@ class NewsScreen extends ConsumerWidget {
       body: RefreshIndicator(
         color: theme.colorScheme.primary,
         onRefresh: () async {
-          // Bump the refresh tick so the feed re-fetches with force:true
-          // (bypassing the cache), then await the fresh result.
-          ref.read(newsRefreshProvider.notifier).state++;
+          // Force a real network round-trip (bypassing + refreshing the cache),
+          // then re-read the provider so the UI shows the fresh feed.
+          await ref.read(newsServiceProvider).fetch(force: true);
+          ref.invalidate(newsFeedProvider);
           await ref.read(newsFeedProvider.future);
         },
         child: feed.when(
