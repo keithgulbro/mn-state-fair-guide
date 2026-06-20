@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/fair_colors.dart';
 import '../../data/models/building.dart';
+import '../../data/models/livestock_exhibit.dart';
 import '../../data/models/vendor.dart';
 import '../../data/repositories/fair_repository.dart';
 import 'category_filter.dart';
@@ -107,6 +108,13 @@ class BuildingDetailSheet extends ConsumerWidget {
             data: (d) => _nearestVendors(d.vendors, building.location, limit: 5),
             orElse: () => const <Vendor>[],
           );
+    // Animal exhibits housed in this barn (breeds + judging schedule), if any.
+    final exhibits = isParking
+        ? const <LivestockExhibit>[]
+        : fairAsync.maybeWhen(
+            data: (d) => d.livestockByBuildingId[building.id] ?? const [],
+            orElse: () => const <LivestockExhibit>[],
+          );
 
     return _SheetSurface(
       child: ListView(
@@ -147,7 +155,7 @@ class BuildingDetailSheet extends ConsumerWidget {
           if (isParking)
             _buildParkingContent(context, theme, cat)
           else
-            _buildStandardContent(context, theme, cat, nearby),
+            _buildStandardContent(context, theme, cat, nearby, exhibits),
         ],
       ),
     );
@@ -243,6 +251,7 @@ class BuildingDetailSheet extends ConsumerWidget {
     ThemeData theme,
     MapCategory cat,
     List<Vendor> nearby,
+    List<LivestockExhibit> exhibits,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -255,6 +264,10 @@ class BuildingDetailSheet extends ConsumerWidget {
               color: theme.colorScheme.onSurface,
             ),
           ),
+          const SizedBox(height: 18),
+        ],
+        for (final exhibit in exhibits) ...[
+          _LivestockSection(exhibit: exhibit, accent: cat.color),
           const SizedBox(height: 18),
         ],
         _MetaRow(
@@ -451,6 +464,116 @@ class _Pill extends StatelessWidget {
             ),
       ),
     );
+  }
+}
+
+/// "Animals here" panel shown on a barn's detail sheet — surfaces the breeds,
+/// judging/show schedule, and a fun fact from livestock.json (which was
+/// previously loaded by nothing).
+class _LivestockSection extends StatelessWidget {
+  const _LivestockSection({required this.exhibit, required this.accent});
+  final LivestockExhibit exhibit;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: accent.withValues(alpha: 0.18)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Symbols.pets_rounded, size: 18, color: accent),
+              const SizedBox(width: 8),
+              Text('Animals here',
+                  style: theme.textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w700)),
+            ],
+          ),
+          if (exhibit.description.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(exhibit.description,
+                style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant, height: 1.4)),
+          ],
+          if (exhibit.breeds.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text('Breeds you\'ll see',
+                style: theme.textTheme.labelMedium
+                    ?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final b in exhibit.breeds.take(12))
+                  _Pill(label: b, color: accent),
+              ],
+            ),
+          ],
+          if (exhibit.judgingSchedule.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text('Judging & shows',
+                style: theme.textTheme.labelMedium
+                    ?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 6),
+            for (final j in exhibit.judgingSchedule)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Symbols.event_rounded, size: 14, color: accent),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text('${j.eventName}${_dateRange(j.dates)}',
+                          style: theme.textTheme.bodySmall),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+          if (exhibit.funFacts.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Symbols.lightbulb_rounded,
+                    size: 14, color: FairColors.cornYellowDark),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(exhibit.funFacts.first,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                          fontStyle: FontStyle.italic,
+                          color: theme.colorScheme.onSurfaceVariant)),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  static const _mon = [
+    '', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
+
+  String _dateRange(List<DateTime> dates) {
+    if (dates.isEmpty) return '';
+    final sorted = [...dates]..sort();
+    final a = sorted.first, b = sorted.last;
+    if (sorted.length == 1) return ' · ${_mon[a.month]} ${a.day}';
+    if (a.month == b.month) return ' · ${_mon[a.month]} ${a.day}–${b.day}';
+    return ' · ${_mon[a.month]} ${a.day} – ${_mon[b.month]} ${b.day}';
   }
 }
 

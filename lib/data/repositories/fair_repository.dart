@@ -9,6 +9,7 @@ import 'package:latlong2/latlong.dart';
 import '../models/building.dart';
 import '../models/event.dart';
 import '../models/fair_info.dart';
+import '../models/livestock_exhibit.dart';
 import '../models/new_food.dart';
 import '../models/vendor.dart';
 
@@ -99,6 +100,11 @@ class FairRepository {
         NewFood.fromJson,
         fallbackPath: 'assets/data/new_foods_2025.json',
       ),
+      _loadList(                 // index 5
+        'assets/data/livestock.json',
+        'exhibits',
+        LivestockExhibit.fromJson,
+      ),
     ]);
 
     final data = FairData(
@@ -107,6 +113,7 @@ class FairRepository {
       vendors: results[2] as List<Vendor>,
       events: results[3] as List<FairEvent>,
       newFoods: results[4] as List<NewFood>,
+      livestock: results[5] as List<LivestockExhibit>,
     );
     _cache = data;
     return data;
@@ -192,8 +199,20 @@ class FairData {
     required this.vendors,
     required this.events,
     required this.newFoods,
+    this.livestock = const [],
   })  : buildingById = {for (final b in buildings) b.id: b},
-        vendorById = {for (final v in vendors) v.id: v};
+        vendorById = {for (final v in vendors) v.id: v},
+        livestockByBuildingId = _groupByBuilding(livestock);
+
+  static Map<String, List<LivestockExhibit>> _groupByBuilding(
+      List<LivestockExhibit> exhibits) {
+    final out = <String, List<LivestockExhibit>>{};
+    for (final e in exhibits) {
+      if (e.buildingId.isEmpty) continue;
+      (out[e.buildingId] ??= []).add(e);
+    }
+    return out;
+  }
 
   final FairInfo info;
   final List<Building> buildings;
@@ -201,8 +220,16 @@ class FairData {
   final List<FairEvent> events;
   final List<NewFood> newFoods;
 
+  /// Animal exhibits (breeds, judging schedules, fun facts) keyed off the
+  /// barn/building they live in. Surfaced on the building detail sheet.
+  final List<LivestockExhibit> livestock;
+
   final Map<String, Building> buildingById;
   final Map<String, Vendor> vendorById;
+
+  /// Exhibits grouped by their barn building id — a single barn (e.g. the
+  /// Sheep & Poultry Barn) can house several animal types.
+  final Map<String, List<LivestockExhibit>> livestockByBuildingId;
 
   Iterable<FairEvent> eventsOn(DateTime day) =>
       events.where((e) => e.occursOn(day));
