@@ -19,7 +19,7 @@ holding three corn dogs.
 - **Ask** — voice or text questions answered by an on-device intent engine ("when's the concert tonight?", "where's the nearest restroom?").
 - **Today** — the day's schedule of concerts, judgings, demos, and special days.
 - **News** — aggregated stories from official + Minnesota outlets, cached for offline.
-- **Personas** — pick one of seven lenses (foodie, family, teen, livestock, music, accessibility-first, first-timer) that bias the home digest and search.
+- **Personas** — pick one of nine lenses (first-time fairgoer, foodie, family with kids, teen, livestock + 4-H, music lover, accessibility-first, driving here, taking transit) that bias the home digest and search.
 - **Settings** — switch persona, manage favorites, jump to accessibility info, see credits.
 
 ## Quick start
@@ -120,6 +120,16 @@ assets/data/news_seed.json          curated stories for offline fallback
 To refresh data, edit the JSON in place — no codegen, no migrations. Each
 file's `_meta` block records the source URL and scrape date; keep that
 honest. The repository tolerates both `[…]` and `{ "items": [...] }` shapes.
+
+**Coordinate accuracy.** Every georeferenced item (buildings, vendors, rides,
+gates) is verified to ~10 ft against OpenStreetMap building-footprint centroids
+and the official fairgrounds map; building polygons are recentered on their
+points (points are authoritative — never recenter a point on its placeholder
+polygon). Parking lots and portable Midway/Kidway rides are inherently
+approximate (the rides relocate yearly) and are flagged rather than given false
+precision. When the current year's data isn't published yet (e.g. the 2026 new
+foods), the app falls back to the prior year and labels it as such — it never
+presents last year's list as this year's.
 
 ## Accessibility
 
