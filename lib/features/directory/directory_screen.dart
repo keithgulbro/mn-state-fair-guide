@@ -561,12 +561,17 @@ class _QuickFilterRow extends StatelessWidget {
         separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (context, i) {
           final f = kQuickFilters[i];
-          return CategoryChip.selectable(
-            label: f.labelWithEmoji,
-            selected: selectedId == f.id,
-            category: _categoryForFilter(f),
-            icon: null,
-            onTap: () => onTap(f),
+          // Center the natural-height pill in the row; a horizontal ListView
+          // top-aligns items in its cross axis, which left the chip label
+          // looking vertically off-center.
+          return Center(
+            child: CategoryChip.selectable(
+              label: f.labelWithEmoji,
+              selected: selectedId == f.id,
+              category: _categoryForFilter(f),
+              icon: null,
+              onTap: () => onTap(f),
+            ),
           );
         },
       ),

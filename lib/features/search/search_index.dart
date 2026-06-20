@@ -292,19 +292,31 @@ class SearchIndex {
   // --- scoring -----------------------------------------------------------
 
   double _scoreDoc(_IndexedDoc doc, String q, List<String> tokens) {
-    // Strict AND on tokens: every token has to "hit" the haystack at >=80
-    // partial ratio, OR appear as a literal substring. This blocks
-    // "sweet cookies" from matching just "sweet potato" rows.
+    // Token coverage: how many query tokens hit the haystack (literal
+    // substring or fuzzy partial >=80). Short queries (1-2 tokens) must match
+    // every token — this keeps "sweet cookies" from matching "sweet potato".
+    // Longer, exploratory queries ("livestock barn animals") only need a
+    // majority, so a "Cattle Barn" that matches 2 of 3 still surfaces instead
+    // of the search collapsing to a single all-token hit.
+    var hits = 0;
     for (final t in tokens) {
-      if (doc.haystack.contains(t)) continue;
-      final r = fw.partialRatio(t, doc.haystack);
-      if (r < 80) return 0;
+      if (doc.haystack.contains(t) || fw.partialRatio(t, doc.haystack) >= 80) {
+        hits++;
+      }
+    }
+    if (tokens.isNotEmpty) {
+      final required =
+          tokens.length <= 2 ? tokens.length : (tokens.length * 0.6).ceil();
+      if (hits < required) return 0;
     }
 
     // Base blend of partial + token-set ratios over the whole query.
     final partial = fw.partialRatio(q, doc.haystack).toDouble();
     final tokenSet = fw.tokenSetRatio(q, doc.haystack).toDouble();
     var score = (partial * 0.55) + (tokenSet * 0.45);
+
+    // Reward broader token coverage so full-coverage docs still rank first.
+    score += hits * 4;
 
     // Title-word boost: each query token that appears literally in the
     // title gets a +5 (capped at +20).

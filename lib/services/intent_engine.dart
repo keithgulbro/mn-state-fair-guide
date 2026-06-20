@@ -2333,13 +2333,14 @@ class IntentEngine {
 
   /// Returns a friendly "about N minutes" or "right here" string. We use
   /// 1.3 m/s as a leisurely-fairgoer walking pace.
+  /// A bare walking-time phrase (no leading "about") so call sites can compose
+  /// it as "about $eta from here" without doubling the word ("about about ...").
   String _walkingEta(LatLng a, LatLng b) {
     final meters = _distance(a, b);
-    if (meters < 35) return 'right here';
     if (meters < 80) return 'less than a minute';
     final minutes = (meters / 1.3 / 60).round();
-    if (minutes <= 1) return 'about a minute';
-    return 'about $minutes minutes';
+    if (minutes <= 1) return 'a minute';
+    return '$minutes minutes';
   }
 
   String _formatHour(int hour24) {

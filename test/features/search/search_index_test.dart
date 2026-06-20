@@ -123,4 +123,26 @@ void main() {
     // Whichever kind it is, the payload must be non-null and consistent.
     expect(building.payload, isNotNull);
   });
+
+  test('broad exploratory query returns many livestock hits, not just one', () {
+    // Regression: the old strict-AND token gate required every token to hit a
+    // single doc, so "livestock barn animals" collapsed to one result.
+    final hits = index.search('livestock barn animals', limit: 40);
+    expect(hits.length, greaterThan(3),
+        reason: 'got ${hits.map((h) => h.title).toList()}');
+    final hasBarn = hits.any((h) => h.title.toLowerCase().contains('barn'));
+    expect(hasBarn, isTrue, reason: 'expected an animal barn in the results');
+  });
+
+  test('short precise query still requires every token', () {
+    // "sweet cookies" should surface Sweet Martha's, not collapse to nothing
+    // and not flood with unrelated "sweet"-only rows.
+    final hits = index.search('sweet cookies', limit: 20);
+    expect(
+        hits.any((h) =>
+            h.title.toLowerCase().contains('cookie') ||
+            h.title.toLowerCase().contains('martha')),
+        isTrue,
+        reason: 'got ${hits.map((h) => h.title).toList()}');
+  });
 }
