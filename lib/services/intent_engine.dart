@@ -1213,6 +1213,15 @@ class IntentEngine {
     );
   }
 
+  /// The new-foods list falls back to the prior year's data until the current
+  /// year's list publishes (see new_foods_2026.json, intentionally empty). True
+  /// when the loaded items predate the current fair year.
+  bool get _newFoodsAreFallback =>
+      data.newFoods.isNotEmpty && data.newFoods.first.year < data.info.year;
+
+  int? get _newFoodsYear =>
+      data.newFoods.isEmpty ? null : data.newFoods.first.year;
+
   IntentResult _resolveNewFoods() {
     final foods = data.newFoods;
     if (foods.isEmpty) {
@@ -1232,10 +1241,18 @@ class IntentEngine {
     final first = top.first;
     final vendorName = data.vendorById[first.vendorId]?.name ?? '';
     final vendorPhrase = vendorName.isEmpty ? '' : ' from $vendorName';
-    final spoken =
-        'There are ${foods.length} new foods this year. A standout: '
-        '${first.name}$vendorPhrase. Want me to read the rest?';
-    final richBuf = StringBuffer('**${foods.length} new foods this year**\n');
+    final fallback = _newFoodsAreFallback;
+    final listYear = _newFoodsYear;
+    final spoken = fallback
+        ? "The ${data.info.year} new-foods list isn't out yet, so here are "
+            "last year's ($listYear) ${foods.length} for reference. A standout: "
+            '${first.name}$vendorPhrase. Want me to read the rest?'
+        : 'There are ${foods.length} new foods this year. A standout: '
+            '${first.name}$vendorPhrase. Want me to read the rest?';
+    final richBuf = StringBuffer(fallback
+        ? "**${foods.length} new foods from $listYear** "
+            "(the ${data.info.year} list isn't published yet)\n"
+        : '**${foods.length} new foods this year**\n');
     for (final f in top) {
       final v = data.vendorById[f.vendorId];
       final price = f.formattedPrice.isEmpty ? '' : ' — ${f.formattedPrice}';
@@ -1477,11 +1494,13 @@ class IntentEngine {
     if (vendor == null) {
       // We have a new-food entry but no vendor data — still useful.
       final nf = winner.newFood!;
+      final yearPhrase = nf.year < data.info.year
+          ? 'one of last year\'s (${nf.year}) new foods'
+          : 'one of this year\'s new foods';
       return IntentResult(
         kind: IntentKind.findFood,
         entities: [nf],
-        spokenAnswer:
-            'Try ${winner.item.name}$priceStr — one of this year\'s new foods.',
+        spokenAnswer: 'Try ${winner.item.name}$priceStr — $yearPhrase.',
         richAnswer:
             '**${nf.name}**$priceStr\n\n${nf.description}',
         confidence: 0.7,
@@ -1662,7 +1681,8 @@ class IntentEngine {
       if (v.subcategory == 'on_a_stick') return true;
       return v.menu.any((m) => m.tags.contains('on_a_stick'));
     }).toList();
-    // Also include 2026 new foods tagged on_a_stick.
+    // Also include new foods tagged on_a_stick (may be the prior-year list
+    // until the current year's foods publish).
     final stickNewFoods = data.newFoods
         .where((f) => f.tags.contains('on_a_stick'))
         .toList();
@@ -1698,7 +1718,10 @@ class IntentEngine {
       richBuf.writeln('- **${v.name}** — ${v.locationDescription}');
     }
     if (stickNewFoods.isNotEmpty) {
-      richBuf.writeln('\n**New on a stick in 2026:**');
+      final stickYear = stickNewFoods.first.year;
+      richBuf.writeln(stickYear < data.info.year
+          ? '\n**New on a stick ($stickYear list; ${data.info.year} TBA):**'
+          : '\n**New on a stick in ${data.info.year}:**');
       for (final f in stickNewFoods.take(3)) {
         richBuf.writeln('- ${f.name}');
       }
@@ -2029,25 +2052,28 @@ class IntentEngine {
     );
   }
 
-  /// Park & Ride — free shuttle buses from 33 off-site lots to Gate 16.
+  /// Park & Ride — free shuttle buses from off-site lots to Gates 16, 5, and 9.
   IntentResult _resolveParkAndRide() {
     return const IntentResult(
       kind: IntentKind.parkAndRide,
       entities: [],
       spokenAnswer:
-          'Free Park & Ride buses run from 33 lots across the Twin Cities '
-          'straight to Gate 16 at the fairgrounds. First bus at 8 AM, '
-          'last bus from the fair at 11:30 PM — or 9:30 PM on Labor Day.',
+          'Free Park & Ride buses run from lots across the Twin Cities to the '
+          'fairgrounds — dropping off at Gate 16 (Transit Hub), Gate 5 on '
+          'Snelling, and Gate 9 on Como. First bus at 8 AM, last bus from the '
+          'fair at 11:30 PM — or 9:30 PM on Labor Day.',
       richAnswer:
           '**Free Park & Ride**\n\n'
-          'The fair runs **free shuttle buses** from 33 lots across the '
-          'Twin Cities directly to **Gate 16 (Transit Hub)**.\n\n'
+          'The fair runs **free shuttle buses** from lots across the '
+          'Twin Cities to three gates:\n'
+          '- **Gate 16 (Transit Hub)** — most routes\n'
+          '- **Gate 5 (Snelling Ave)**\n'
+          '- **Gate 9 (Como Ave)**\n\n'
           '- **Hours:** First bus ~8 AM; last bus from fair ~11:30 PM\n'
           '  (9:30 PM on Labor Day)\n'
           '- **Cost:** Free (no parking charge at P&R lots)\n'
-          '- **Lots:** Spread across Minneapolis, St. Paul, and suburbs\n'
-          '- **Bus frequency:** Every 15–20 min at peak times\n\n'
-          '**Metro Transit** express buses also stop at Gate 16 — '
+          '- **Lots:** Spread across Minneapolis, St. Paul, and suburbs\n\n'
+          '**Metro Transit** express buses also stop at the Transit Hub — '
           'standard fare applies.\n\n'
           'Find the closest lot to you at **mnstatefair.org/get-here/free-park-and-ride**',
       actions: [

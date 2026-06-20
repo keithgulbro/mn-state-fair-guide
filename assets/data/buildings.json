@@ -1217,24 +1217,6 @@
       "longitude": -93.16968
     },
     {
-      "id": "first-aid-north",
-      "name": "North First Aid Station",
-      "category": "firstaid",
-      "description": "Staffed first aid station with EMTs. If this is an emergency, dial 911 first.",
-      "latitude": 44.9837,
-      "longitude": -93.16778,
-      "wheelchair_accessible": true
-    },
-    {
-      "id": "first-aid-south",
-      "name": "South First Aid Station",
-      "category": "firstaid",
-      "description": "Staffed first aid station near the south end of the grounds. For emergencies, dial 911.",
-      "latitude": 44.97875,
-      "longitude": -93.1702,
-      "wheelchair_accessible": true
-    },
-    {
       "id": "first-aid-east",
       "name": "First Aid East",
       "category": "firstaid",

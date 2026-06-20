@@ -103,8 +103,11 @@ const List<QuickFilter> kQuickFilters = [
     query: 'cheese curds',
   ),
   QuickFilter(
+    // Year-agnostic label: the data falls back to the prior year's new-foods
+    // list until the current year's publishes, so a hardcoded "2026" would
+    // mislabel 2025 items. Keep the id stable for any persisted references.
     id: 'new-2026',
-    label: 'New in 2026',
+    label: 'New foods',
     emoji: '✨',
     query: 'new',
     kinds: {SearchHitKind.newFood},

@@ -42,8 +42,8 @@ FairData _fixture() {
     location: const LatLng(44.9806, -93.1697),
   );
   final firstAid = Building(
-    id: 'first-aid-north',
-    name: 'North First Aid Station',
+    id: 'first-aid-east',
+    name: 'First Aid East',
     category: 'firstaid',
     description: 'Staffed first-aid station with EMTs on duty.',
     location: const LatLng(44.9818, -93.1685),
@@ -255,7 +255,7 @@ void main() {
       );
       expect(result.kind, IntentKind.firstAidNearby);
       final first = result.entities.first as Building;
-      expect(first.id, 'first-aid-north');
+      expect(first.id, 'first-aid-east');
     });
 
     test('"any concerts tonight" resolves to the opening concert before fair',

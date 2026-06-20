@@ -120,9 +120,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           SliverToBoxAdapter(
             child: SectionHeader(
-              title: 'New foods of 2026',
+              // Year-agnostic: the carousel shows the prior year's list until
+              // the current year's new foods publish (the subtitle says so).
+              title: 'New foods',
               subtitle:
-                  "2025 fan favorites — 2026 list drops this summer.",
+                  "2025 fan favorites — the 2026 list drops this summer.",
               actionLabel: 'See all →',
               onActionTap: () => context.go('/directory?q=new'),
             ),

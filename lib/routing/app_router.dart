@@ -111,5 +111,50 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const SettingsScreen(),
       ),
     ],
+    // Unknown deep links (and bad /detail extras) land here instead of the raw
+    // GoError page.
+    errorBuilder: (context, state) => _NotFoundScreen(uri: state.uri),
   );
 });
+
+class _NotFoundScreen extends StatelessWidget {
+  const _NotFoundScreen({required this.uri});
+  final Uri uri;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Not found')),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.travel_explore_rounded,
+                  size: 56, color: theme.colorScheme.onSurfaceVariant),
+              const SizedBox(height: 16),
+              Text("We couldn't find that page",
+                  style: theme.textTheme.titleLarge,
+                  textAlign: TextAlign.center),
+              const SizedBox(height: 8),
+              Text(
+                'The link "${uri.path}" doesn\'t lead anywhere in the app.',
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 24),
+              FilledButton.icon(
+                onPressed: () => context.go('/'),
+                icon: const Icon(Icons.home_rounded),
+                label: const Text('Back to Home'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
