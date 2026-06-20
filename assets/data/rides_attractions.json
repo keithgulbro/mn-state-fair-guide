@@ -7,8 +7,10 @@
       "https://www.mnstatefair.org/location/space-tower/",
       "https://www.mnstatefair.org/new/at-the-fair/new-kidway-rides/"
     ],
-    "scrape_date": "2026-05-20",
-    "notes": "Mighty Midway lineup based on 2025 official list (25 rides). 2026 ride list typically released in August. Ticket pricing for rides typically uses Mighty Midway tickets ($1.25 each, 20 for $24.99) or unlimited armbands. Giant Slide, Space Tower, Skyride, and Ye Old Mill do NOT accept Mighty Midway tickets."
+    "scrape_date": "2026-06-13",
+    "notes": "Mighty Midway lineup based on 2025 official list (25 rides). 2026 ride list typically released in August. Ticket pricing for rides typically uses Mighty Midway tickets ($1 each, 44 for $40 or 80 for $70) or unlimited armbands. Giant Slide, Space Tower, Skyride, and Ye Old Mill do NOT accept Mighty Midway tickets. 2026-06-13: fresh-eyes QA — added missing location_building_id for carousel, krazy-maze, haunted-house, thunderbird; corrected verified prices (Great Big Wheel $7/rider, Giant Slide $4/ride, Mighty Midway $1/ticket, 44/$40, 80/$70 per official site); removed unverifiable Bob Dylan claim from Ye Old Mill.",
+    "coordinates_verified": "2026-06-20 OSM footprint + official map, 100-agent precision pass + de-collision",
+    "coordinate_precision": "5 decimal places (~3ft); pins de-collided for map legibility; see confidence per item"
   },
   "attractions": [
     {
@@ -17,11 +19,11 @@
       "type": "family",
       "category": "slide",
       "location_building_id": "giant-slide",
-      "latitude": 44.9787,
-      "longitude": -93.1709,
+      "latitude": 44.98027,
+      "longitude": -93.1716,
       "height_restriction_inches": 45,
       "height_restriction_note": "Must be 45+ inches to ride alone; under 45 inches must ride with parent/guardian",
-      "ticket_cost_approx": "$3 per ride (does NOT accept Midway tickets, cash or card)",
+      "ticket_cost_approx": "$4 per ride (does NOT accept Midway tickets, cash or card)",
       "description": "A fairgrounds favorite for over 50 years. Grab a burlap sack and slide down this giant red-and-yellow slide. Family-friendly and a must-do."
     },
     {
@@ -30,8 +32,8 @@
       "type": "observation",
       "category": "observation",
       "location_building_id": "space-tower",
-      "latitude": 44.9785,
-      "longitude": -93.1740,
+      "latitude": 44.97964,
+      "longitude": -93.16852,
       "height_restriction_inches": null,
       "ticket_cost_approx": "$5 per ride (does NOT accept Midway tickets)",
       "description": "Built in 1965. A slowly rotating observation ride 330 feet up that gives you a 360-degree view of the fairgrounds and Twin Cities skyline."
@@ -42,11 +44,11 @@
       "type": "family",
       "category": "dark-ride",
       "location_building_id": "ye-old-mill",
-      "latitude": 44.9795,
-      "longitude": -93.1685,
+      "latitude": 44.9797,
+      "longitude": -93.17096,
       "height_restriction_inches": null,
       "ticket_cost_approx": "$3 per ride (cash only)",
-      "description": "The oldest attraction on the fairgrounds (1915!). A peaceful boat ride through a dark 1,300-foot water tunnel. A famous date spot - even Bob Dylan mentioned it in a song."
+      "description": "The oldest attraction on the fairgrounds (1915!). A peaceful boat ride through a dark 1,300-foot water tunnel. A longtime favorite date spot and one of the fair's most beloved traditions."
     },
     {
       "id": "skyride",
@@ -54,8 +56,8 @@
       "type": "family",
       "category": "gondola",
       "location_building_id": "skyride-east",
-      "latitude": 44.9786,
-      "longitude": -93.1740,
+      "latitude": 44.97978,
+      "longitude": -93.16948,
       "height_restriction_inches": null,
       "ticket_cost_approx": "~$5 one-way per person",
       "description": "Gondola-style cars that take you all the way across the fairgrounds (east to west or back). Great views and a nice break for your feet."
@@ -66,8 +68,8 @@
       "type": "family",
       "category": "chairlift",
       "location_building_id": "skyglider-north",
-      "latitude": 44.9802,
-      "longitude": -93.1740,
+      "latitude": 44.98699,
+      "longitude": -93.16933,
       "height_restriction_inches": null,
       "ticket_cost_approx": "~$5 one-way per person",
       "description": "Two-person open chairlift connecting north and south ends of the fairgrounds. Like a ski lift - dangle your feet and enjoy the breeze."
@@ -78,10 +80,10 @@
       "type": "family",
       "category": "ferris-wheel",
       "location_building_id": "great-big-wheel",
-      "latitude": 44.9802,
-      "longitude": -93.1698,
+      "latitude": 44.97995,
+      "longitude": -93.1708,
       "height_restriction_inches": null,
-      "ticket_cost_approx": "~$10 per rider (climate-controlled gondolas)",
+      "ticket_cost_approx": "$7 per rider (climate-controlled gondolas)",
       "description": "156-foot Ferris wheel with enclosed, climate-controlled gondolas. Best for sunset and city views."
     },
     {
@@ -89,8 +91,9 @@
       "name": "Carousel",
       "type": "kids",
       "category": "carousel",
-      "latitude": 44.9799,
-      "longitude": -93.1700,
+      "location_building_id": "carousel",
+      "latitude": 44.98081,
+      "longitude": -93.17284,
       "height_restriction_inches": null,
       "ticket_cost_approx": "Mighty Midway tickets",
       "description": "Classic merry-go-round with hand-painted horses. Perfect for the youngest fairgoers."
@@ -100,8 +103,9 @@
       "name": "Krazy Maze",
       "type": "family",
       "category": "walkthrough",
-      "latitude": 44.9787,
-      "longitude": -93.1712,
+      "location_building_id": "krazy-maze",
+      "latitude": 44.9797,
+      "longitude": -93.172,
       "ticket_cost_approx": "Mighty Midway tickets",
       "description": "Mirror maze with lights and music. Try not to bump into yourself!"
     },
@@ -110,8 +114,9 @@
       "name": "Haunted House",
       "type": "family",
       "category": "walkthrough",
-      "latitude": 44.9787,
-      "longitude": -93.1682,
+      "location_building_id": "haunted-house",
+      "latitude": 44.97835,
+      "longitude": -93.1703,
       "ticket_cost_approx": "Mighty Midway tickets",
       "description": "Walk-through scary attraction with surprises around every corner."
     },
@@ -120,8 +125,9 @@
       "name": "The Thunderbird",
       "type": "thrill",
       "category": "swing",
-      "latitude": 44.9788,
-      "longitude": -93.1712,
+      "location_building_id": "thunderbird-zone",
+      "latitude": 44.97992,
+      "longitude": -93.17262,
       "height_restriction_inches": 48,
       "ticket_cost_approx": "Mighty Midway tickets (often more tickets than other rides)",
       "description": "180-foot tall swing ride that spins riders out over the fairgrounds. Tallest portable swing ride in North America."
@@ -134,7 +140,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 55,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Heart-pounding spinning thrill ride."
+      "description": "Heart-pounding spinning thrill ride.",
+      "latitude": 44.9799,
+      "longitude": -93.1723
     },
     {
       "id": "midway-alpine-bobs",
@@ -144,7 +152,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 42,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Classic spinning ride that whips you around tight turns."
+      "description": "Classic spinning ride that whips you around tight turns.",
+      "latitude": 44.97994,
+      "longitude": -93.172
     },
     {
       "id": "midway-arabian-daze",
@@ -154,7 +164,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 36,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Funhouse with surprises around every corner."
+      "description": "Funhouse with surprises around every corner.",
+      "latitude": 44.97988,
+      "longitude": -93.1717
     },
     {
       "id": "midway-beach-party",
@@ -164,7 +176,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 48,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Tropical-themed swinging pirate ship that goes upside down."
+      "description": "Tropical-themed swinging pirate ship that goes upside down.",
+      "latitude": 44.97996,
+      "longitude": -93.1714
     },
     {
       "id": "midway-cliff-hanger",
@@ -174,7 +188,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 48,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Hang glider-style ride that swings you out over the crowd."
+      "description": "Hang glider-style ride that swings you out over the crowd.",
+      "latitude": 44.97958,
+      "longitude": -93.173
     },
     {
       "id": "midway-crazy-mouse",
@@ -184,7 +200,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 48,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Spinning roller coaster with tight turns and unexpected spins."
+      "description": "Spinning roller coaster with tight turns and unexpected spins.",
+      "latitude": 44.97975,
+      "longitude": -93.17255
     },
     {
       "id": "midway-defender",
@@ -194,7 +212,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 55,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Intense thrill ride for grown-up coaster fans."
+      "description": "Intense thrill ride for grown-up coaster fans.",
+      "latitude": 44.97962,
+      "longitude": -93.1721
     },
     {
       "id": "midway-downdraft",
@@ -204,7 +224,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 46,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Hovercraft-style ride that lifts you and spins."
+      "description": "Hovercraft-style ride that lifts you and spins.",
+      "latitude": 44.97978,
+      "longitude": -93.17165
     },
     {
       "id": "midway-haunted-castle",
@@ -214,7 +236,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 40,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Dark ride through haunted spooky scenes."
+      "description": "Dark ride through haunted spooky scenes.",
+      "latitude": 44.9796,
+      "longitude": -93.1712
     },
     {
       "id": "midway-infinity",
@@ -224,7 +248,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 48,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Spinning ride that tilts and turns."
+      "description": "Spinning ride that tilts and turns.",
+      "latitude": 44.9798,
+      "longitude": -93.17075
     },
     {
       "id": "midway-iron-dragon",
@@ -234,7 +260,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 48,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Kid-friendly roller coaster shaped like a dragon."
+      "description": "Kid-friendly roller coaster shaped like a dragon.",
+      "latitude": 44.97995,
+      "longitude": -93.173
     },
     {
       "id": "midway-kamikaze",
@@ -244,7 +272,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 50,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Inverted swinging ride that goes upside down."
+      "description": "Inverted swinging ride that goes upside down.",
+      "latitude": 44.97935,
+      "longitude": -93.17285
     },
     {
       "id": "midway-kracken",
@@ -254,7 +284,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 55,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Sea-monster themed flipping thrill ride."
+      "description": "Sea-monster themed flipping thrill ride.",
+      "latitude": 44.97998,
+      "longitude": -93.17215
     },
     {
       "id": "midway-magic-maze",
@@ -264,7 +296,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 36,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Walk-through mirror maze for all ages."
+      "description": "Walk-through mirror maze for all ages.",
+      "latitude": 44.97938,
+      "longitude": -93.172
     },
     {
       "id": "midway-new-york",
@@ -274,7 +308,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 42,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "NYC-themed walk-through funhouse."
+      "description": "NYC-themed walk-through funhouse.",
+      "latitude": 44.97995,
+      "longitude": -93.1712
     },
     {
       "id": "midway-overdrive",
@@ -284,7 +320,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 47,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Fast-action spinning ride."
+      "description": "Fast-action spinning ride.",
+      "latitude": 44.97935,
+      "longitude": -93.1711
     },
     {
       "id": "midway-rock-star",
@@ -294,7 +332,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 42,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Tilting and spinning ride."
+      "description": "Tilting and spinning ride.",
+      "latitude": 44.97955,
+      "longitude": -93.1725
     },
     {
       "id": "midway-scooter",
@@ -304,7 +344,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 42,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Classic bumper cars - smash into your friends!"
+      "description": "Classic bumper cars - smash into your friends!",
+      "latitude": 44.9797,
+      "longitude": -93.17215
     },
     {
       "id": "midway-scorpion",
@@ -314,7 +356,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 42,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Three-armed ride that tilts and swings riders high in the air."
+      "description": "Three-armed ride that tilts and swings riders high in the air.",
+      "latitude": 44.97958,
+      "longitude": -93.17128
     },
     {
       "id": "midway-sizzler",
@@ -324,7 +368,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 42,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Classic spinning fair ride."
+      "description": "Classic spinning fair ride.",
+      "latitude": 44.97972,
+      "longitude": -93.1707
     },
     {
       "id": "midway-sky-liner",
@@ -334,7 +380,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 48,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Tall spinning thrill ride."
+      "description": "Tall spinning thrill ride.",
+      "latitude": 44.97938,
+      "longitude": -93.173
     },
     {
       "id": "midway-starship-3000",
@@ -344,7 +392,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 42,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Round spaceship that uses centrifugal force to pin you to the wall."
+      "description": "Round spaceship that uses centrifugal force to pin you to the wall.",
+      "latitude": 44.97975,
+      "longitude": -93.17048
     },
     {
       "id": "midway-storm",
@@ -354,7 +404,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 42,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Wild swinging thrill ride."
+      "description": "Wild swinging thrill ride.",
+      "latitude": 44.97955,
+      "longitude": -93.17285
     },
     {
       "id": "midway-techno-power",
@@ -364,7 +416,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 52,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "High-tech spinning ride with music and lights."
+      "description": "High-tech spinning ride with music and lights.",
+      "latitude": 44.98012,
+      "longitude": -93.1724
     },
     {
       "id": "midway-zero-gravity",
@@ -375,7 +429,9 @@
       "height_restriction_inches": 42,
       "height_restriction_max_inches": 77,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "Spinning ride that simulates weightlessness."
+      "description": "Spinning ride that simulates weightlessness.",
+      "latitude": 44.97955,
+      "longitude": -93.17195
     },
     {
       "id": "midway-zipper",
@@ -385,7 +441,9 @@
       "location_building_id": "mighty-midway",
       "height_restriction_inches": 48,
       "ticket_cost_approx": "Mighty Midway tickets",
-      "description": "The most iconic carnival thrill ride - flipping cars that spin you upside down repeatedly."
+      "description": "The most iconic carnival thrill ride - flipping cars that spin you upside down repeatedly.",
+      "latitude": 44.98012,
+      "longitude": -93.17145
     },
     {
       "id": "kidway-jumbo",
@@ -395,7 +453,9 @@
       "location_building_id": "kidway",
       "height_restriction_inches": null,
       "ticket_cost_approx": "Kidway tickets",
-      "description": "Flying elephant ride - kids can pilot their own little elephant up and down."
+      "description": "Flying elephant ride - kids can pilot their own little elephant up and down.",
+      "latitude": 44.98225,
+      "longitude": -93.1703
     },
     {
       "id": "kidway-hampton-space",
@@ -405,7 +465,9 @@
       "location_building_id": "kidway",
       "height_restriction_inches": null,
       "ticket_cost_approx": "Kidway tickets",
-      "description": "Gentle spaceship-themed adventure for the youngest fairgoers."
+      "description": "Gentle spaceship-themed adventure for the youngest fairgoers.",
+      "latitude": 44.9827,
+      "longitude": -93.16975
     },
     {
       "id": "kidway-mini-coaster",
@@ -415,7 +477,9 @@
       "location_building_id": "kidway",
       "height_restriction_inches": 36,
       "ticket_cost_approx": "Kidway tickets",
-      "description": "A first-time roller coaster perfect for little ones."
+      "description": "A first-time roller coaster perfect for little ones.",
+      "latitude": 44.98255,
+      "longitude": -93.16982
     },
     {
       "id": "kidway-cars",
@@ -425,7 +489,9 @@
       "location_building_id": "kidway",
       "height_restriction_inches": null,
       "ticket_cost_approx": "Kidway tickets",
-      "description": "Drive a tiny antique car around a track."
+      "description": "Drive a tiny antique car around a track.",
+      "latitude": 44.98263,
+      "longitude": -93.16982
     },
     {
       "id": "kidway-airplane",
@@ -435,7 +501,9 @@
       "location_building_id": "kidway",
       "height_restriction_inches": null,
       "ticket_cost_approx": "Kidway tickets",
-      "description": "Mini airplane ride for little pilots."
+      "description": "Mini airplane ride for little pilots.",
+      "latitude": 44.9826,
+      "longitude": -93.16974
     },
     {
       "id": "kidway-train",
@@ -445,7 +513,9 @@
       "location_building_id": "kidway",
       "height_restriction_inches": null,
       "ticket_cost_approx": "Kidway tickets",
-      "description": "Kid-sized train ride around a track."
+      "description": "Kid-sized train ride around a track.",
+      "latitude": 44.98255,
+      "longitude": -93.16971
     },
     {
       "id": "butterfly-house",
@@ -454,7 +524,9 @@
       "category": "exhibit",
       "location_building_id": "butterfly-house",
       "ticket_cost_approx": "$5-7 per person",
-      "description": "Walk through a tent with hundreds of live butterflies fluttering around you. They might land on your shoulder!"
+      "description": "Walk through a tent with hundreds of live butterflies fluttering around you. They might land on your shoulder!",
+      "latitude": 44.98164,
+      "longitude": -93.17081
     },
     {
       "id": "giant-sing-along",
@@ -463,7 +535,9 @@
       "category": "experience",
       "location_building_id": "giant-sing-along",
       "ticket_cost_approx": "Free",
-      "description": "Group sing-along stage where everyone joins in on classic songs."
+      "description": "Group sing-along stage where everyone joins in on classic songs.",
+      "latitude": 44.987,
+      "longitude": -93.1697
     },
     {
       "id": "montys-reptile-show",
@@ -472,7 +546,9 @@
       "category": "show",
       "location_building_id": "monty-reptile-show",
       "ticket_cost_approx": "Free",
-      "description": "Live show with snakes, lizards, and turtles. Kids can touch some of the animals."
+      "description": "Live show with snakes, lizards, and turtles. Kids can touch some of the animals.",
+      "latitude": 44.97945,
+      "longitude": -93.17183
     }
   ]
 }

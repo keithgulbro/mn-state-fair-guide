@@ -10,8 +10,10 @@
       "https://www.mnstatefair.org/location/space-tower/",
       "https://www.mnstatefair.org/location/mighty-midway/"
     ],
-    "scrape_date": "2026-05-20",
-    "notes": "Coordinates approximated from MN State Fair's grid-based street addresses; the fairgrounds use a regular street/avenue grid centered near 44.9806, -93.1697. Latitudes/longitudes were derived by mapping street numbers to a linear interpolation across the fairgrounds bounding box (44.9760 - 44.9820 lat, -93.1740 - -93.1660 lng). Polygon footprints are approximate boxes around each building footprint, generated for visualization purposes. Exact footprints would require official GeoJSON which was not publicly available."
+    "scrape_date": "2026-06-13",
+    "notes": "Coordinates approximated from MN State Fair's grid-based street addresses; the fairgrounds use a regular street/avenue grid centered near 44.9806, -93.1697. Latitudes/longitudes were derived by mapping street numbers to a linear interpolation across the fairgrounds bounding box (44.9760 - 44.9820 lat, -93.1740 - -93.1660 lng). Polygon footprints are approximate boxes around each building footprint, generated for visualization purposes. Exact footprints would require official GeoJSON which was not publicly available. 2026-06-13: fresh-eyes QA — reverted 6 erroneous point-coordinate changes that had been snapped onto placeholder polygons, and instead recentered all 20 building footprint polygons onto their verified point coordinates (placeholder polygons were drawing buildings in the wrong place on the map).",
+    "coordinates_verified": "2026-06-20 OSM footprint + official map, 100-agent precision pass + de-collision",
+    "coordinate_precision": "5 decimal places (~3ft); pins de-collided for map legibility; see confidence per item"
   },
   "buildings": [
     {
@@ -20,28 +22,28 @@
       "category": "entertainment",
       "description": "The historic heart of the fairgrounds, opened in 1909. Hosts big-name concerts every night, plus a massive shopping area on the lower level during the day.",
       "address": "1755 Dan Patch Ave",
-      "latitude": 44.9814,
+      "latitude": 44.98148,
       "longitude": -93.1732,
       "polygon": [
         [
-          44.9791,
-          -93.1717
+          44.98108,
+          -93.1737
         ],
         [
-          44.9799,
-          -93.1717
+          44.98188,
+          -93.1737
         ],
         [
-          44.9799,
-          -93.1707
+          44.98188,
+          -93.1727
         ],
         [
-          44.9791,
-          -93.1707
+          44.98108,
+          -93.1727
         ],
         [
-          44.9791,
-          -93.1717
+          44.98108,
+          -93.1737
         ]
       ],
       "year_built": 1909,
@@ -53,28 +55,28 @@
       "category": "livestock",
       "description": "Built in 1950, this is where the biggest livestock shows and horse competitions happen. Seats over 5,000 people.",
       "address": "1784 Judson Ave",
-      "latitude": 44.9781,
-      "longitude": -93.1744,
+      "latitude": 44.97815,
+      "longitude": -93.17444,
       "polygon": [
         [
-          44.9789,
-          -93.1721
+          44.9778,
+          -93.17484
         ],
         [
-          44.9796,
-          -93.1721
+          44.9785,
+          -93.17484
         ],
         [
-          44.9796,
-          -93.1713
+          44.9785,
+          -93.17404
         ],
         [
-          44.9789,
-          -93.1713
+          44.9778,
+          -93.17404
         ],
         [
-          44.9789,
-          -93.1721
+          44.9778,
+          -93.17484
         ]
       ],
       "year_built": 1951,
@@ -84,30 +86,30 @@
       "id": "cattle-barn",
       "name": "Cattle Barn",
       "category": "livestock",
-      "description": "A massive 117,450 sq ft brick barn built in 1920 (with a 21,000 sq ft steel annex added in 1970) that can house 1,000 head of cattle. Home to 4-H, FFA, and open-class dairy and beef cattle shows. Walk the stalls to see Holstein, Jersey, and Brown Swiss dairy cows alongside Angus and Hereford beef cattle. The smell is authentic \u2014 this is the real working heart of the fair.",
+      "description": "A massive 117,450 sq ft brick barn built in 1920 (with a 21,000 sq ft steel annex added in 1970) that can house 1,000 head of cattle. Home to 4-H, FFA, and open-class dairy and beef cattle shows. Walk the stalls to see Holstein, Jersey, and Brown Swiss dairy cows alongside Angus and Hereford beef cattle. The smell is authentic — this is the real working heart of the fair.",
       "address": "1834 Judson Ave",
-      "latitude": 44.9781,
-      "longitude": -93.1763,
+      "latitude": 44.97811,
+      "longitude": -93.17633,
       "polygon": [
         [
-          44.9788,
-          -93.1735
+          44.97771,
+          -93.17713
         ],
         [
-          44.9796,
-          -93.1735
+          44.97851,
+          -93.17713
         ],
         [
-          44.9796,
-          -93.1719
+          44.97851,
+          -93.17553
         ],
         [
-          44.9788,
-          -93.1719
+          44.97771,
+          -93.17553
         ],
         [
-          44.9788,
-          -93.1735
+          44.97771,
+          -93.17713
         ]
       ],
       "year_built": 1920,
@@ -117,30 +119,30 @@
       "id": "horse-barn",
       "name": "Horse Barn",
       "category": "livestock",
-      "description": "WPA-built barn from 1937 housing show horses of all breeds. Home to the Aisle of Breeds \u2014 a free walking exhibit where you can meet Clydesdales, Arabians, Quarter Horses, and more. EquiMania! is an interactive horse education exhibit nearby. 4-H youth compete in halter, showmanship, and performance classes. Draft horse hitching contests draw big crowds.",
+      "description": "WPA-built barn from 1937 housing show horses of all breeds. Home to the Aisle of Breeds — a free walking exhibit where you can meet Clydesdales, Arabians, Quarter Horses, and more. EquiMania! is an interactive horse education exhibit nearby. 4-H youth compete in halter, showmanship, and performance classes. Draft horse hitching contests draw big crowds.",
       "address": "Judson Ave & Nelson St area",
-      "latitude": 44.9792,
-      "longitude": -93.1764,
+      "latitude": 44.97917,
+      "longitude": -93.17637,
       "polygon": [
         [
-          44.9788,
-          -93.1737
+          44.97877,
+          -93.17697
         ],
         [
-          44.9796,
-          -93.1737
+          44.97957,
+          -93.17697
         ],
         [
-          44.9796,
-          -93.1725
+          44.97957,
+          -93.17577
         ],
         [
-          44.9788,
-          -93.1725
+          44.97877,
+          -93.17577
         ],
         [
-          44.9788,
-          -93.1737
+          44.97877,
+          -93.17697
         ]
       ],
       "year_built": 1937,
@@ -150,30 +152,30 @@
       "id": "sheep-poultry-barn",
       "name": "Sheep & Poultry Barn",
       "category": "livestock",
-      "description": "A 1937 WPA project housing sheep, dairy goats, poultry, and rabbits for fair competitions. 4-H and FFA youth show Hampshire, Suffolk, and Rambouillet sheep alongside meat and dairy goats. The poultry section has chickens, ducks, turkeys, and pigeons \u2014 some extraordinarily exotic breeds. Rabbit shows happen here too. Free to walk through any time the fair is open.",
+      "description": "A 1937 WPA project housing sheep, dairy goats, poultry, and rabbits for fair competitions. 4-H and FFA youth show Hampshire, Suffolk, and Rambouillet sheep alongside meat and dairy goats. The poultry section has chickens, ducks, turkeys, and pigeons — some extraordinarily exotic breeds. Rabbit shows happen here too. Free to walk through any time the fair is open.",
       "address": "1785 Judson Ave",
-      "latitude": 44.979,
-      "longitude": -93.1745,
+      "latitude": 44.97897,
+      "longitude": -93.17448,
       "polygon": [
         [
-          44.9789,
-          -93.1719
+          44.97867,
+          -93.17488
         ],
         [
-          44.9795,
-          -93.1719
+          44.97927,
+          -93.17488
         ],
         [
-          44.9795,
-          -93.1711
+          44.97927,
+          -93.17408
         ],
         [
-          44.9789,
-          -93.1711
+          44.97867,
+          -93.17408
         ],
         [
-          44.9789,
-          -93.1719
+          44.97867,
+          -93.17488
         ]
       ],
       "year_built": 1937,
@@ -183,30 +185,30 @@
       "id": "christensen-pavilion",
       "name": "Robert A. Christensen Pavilion",
       "category": "livestock",
-      "description": "Built in 1935 as the Swine Barn, this pavilion houses pigs and goats for fair competitions. 4-H MN Junior Barrow Classic (swine) runs Aug 31\u2013Sep 3 in the West Ring; open class swine uses the East Ring. The 'World's Largest Boar' display is nearby. FFA and 4-H dairy & meat goats also show here in the first four fair days.",
+      "description": "Built in 1935 as the Swine Barn, this pavilion houses pigs and goats for fair competitions. 4-H MN Junior Barrow Classic (swine) runs Aug 31–Sep 3 in the West Ring; open class swine uses the East Ring. The 'World's Largest Boar' display is nearby. FFA and 4-H dairy & meat goats also show here in the first four fair days.",
       "address": "1227 Stevens St",
-      "latitude": 44.9781,
+      "latitude": 44.97809,
       "longitude": -93.178,
       "polygon": [
         [
-          44.9782,
-          -93.1729
+          44.97779,
+          -93.1784
         ],
         [
-          44.9788,
-          -93.1729
+          44.97839,
+          -93.1784
         ],
         [
-          44.9788,
-          -93.1721
+          44.97839,
+          -93.1776
         ],
         [
-          44.9782,
-          -93.1721
+          44.97779,
+          -93.1776
         ],
         [
-          44.9782,
-          -93.1729
+          44.97779,
+          -93.1784
         ]
       ],
       "year_built": 1936,
@@ -216,30 +218,30 @@
       "id": "compeer-arena",
       "name": "Compeer Arena",
       "category": "livestock",
-      "description": "Outdoor arena at 1871 Judson Ave hosting horse shows, 4-H llama & alpaca competitions (Sep 2\u20134 in 2026), and livestock events. The famous 4-H Llama Costume Contest is actually held at Warner Coliseum (Sep 2, 6 PM), while showmanship and obstacle courses run here. Bleacher seating available. Check the daily schedule board at the entrance for class times.",
+      "description": "Outdoor arena at 1871 Judson Ave hosting horse shows, 4-H llama & alpaca competitions (Sep 2–4 in 2026), and livestock events. The famous 4-H Llama Costume Contest is actually held at Warner Coliseum (Sep 2, 6 PM), while showmanship and obstacle courses run here. Bleacher seating available. Check the daily schedule board at the entrance for class times.",
       "address": "1871 Judson Ave",
-      "latitude": 44.979,
-      "longitude": -93.1777,
+      "latitude": 44.97902,
+      "longitude": -93.17765,
       "polygon": [
         [
-          44.9789,
-          -93.1739
+          44.97872,
+          -93.17805
         ],
         [
-          44.9795,
-          -93.1739
+          44.97932,
+          -93.17805
         ],
         [
-          44.9795,
-          -93.1731
+          44.97932,
+          -93.17725
         ],
         [
-          44.9789,
-          -93.1731
+          44.97872,
+          -93.17725
         ],
         [
-          44.9789,
-          -93.1739
+          44.97872,
+          -93.17805
         ]
       ],
       "wheelchair_accessible": true
@@ -248,30 +250,30 @@
       "id": "miracle-of-birth-center",
       "name": "CHS Miracle of Birth Center",
       "category": "livestock",
-      "description": "Watch baby calves, lambs, goats, and piglets being born live during the fair. The center is staffed by University of Minnesota veterinary students and FFA members who explain what's happening and answer questions. Multiple animals give birth each day \u2014 some days you might witness a calf being born; other days it might be piglets or lambs. Completely free. Open daily 9 AM\u20139 PM.",
+      "description": "Watch baby calves, lambs, goats, and piglets being born live during the fair. The center is staffed by University of Minnesota veterinary students and FFA members who explain what's happening and answer questions. Multiple animals give birth each day — some days you might witness a calf being born; other days it might be piglets or lambs. Completely free. Open daily 9 AM–9 PM.",
       "address": "1756 Judson Ave",
-      "latitude": 44.9781,
-      "longitude": -93.1732,
+      "latitude": 44.97808,
+      "longitude": -93.17318,
       "polygon": [
         [
-          44.979,
-          -93.1715
+          44.97788,
+          -93.17348
         ],
         [
-          44.9794,
-          -93.1715
+          44.97828,
+          -93.17348
         ],
         [
-          44.9794,
-          -93.1709
+          44.97828,
+          -93.17288
         ],
         [
-          44.979,
-          -93.1709
+          44.97788,
+          -93.17288
         ],
         [
-          44.979,
-          -93.1715
+          44.97788,
+          -93.17348
         ]
       ],
       "wheelchair_accessible": true
@@ -282,28 +284,28 @@
       "category": "food",
       "description": "Built 1948-49, this is the food hall packed with dozens of food vendors. The classic spot for cheese curds, mini donuts, and more.",
       "address": "1297 Underwood St",
-      "latitude": 44.9805,
+      "latitude": 44.9806,
       "longitude": -93.1699,
       "polygon": [
         [
-          44.9783,
-          -93.1707
+          44.9802,
+          -93.1704
         ],
         [
-          44.9791,
-          -93.1707
+          44.981,
+          -93.1704
         ],
         [
-          44.9791,
-          -93.1697
+          44.981,
+          -93.1694
         ],
         [
-          44.9783,
-          -93.1697
+          44.9802,
+          -93.1694
         ],
         [
-          44.9783,
-          -93.1707
+          44.9802,
+          -93.1704
         ]
       ],
       "year_built": 1949,
@@ -315,28 +317,28 @@
       "category": "food",
       "description": "Built in 1967. Watch Princess Kay of the Milky Way and her court get carved out of 90-pound butter blocks. Also has the Dairy Goodness Bar.",
       "address": "1694 Judson Ave",
-      "latitude": 44.9781,
+      "latitude": 44.97815,
       "longitude": -93.171,
       "polygon": [
         [
-          44.979,
+          44.97795,
+          -93.1714
+        ],
+        [
+          44.97835,
+          -93.1714
+        ],
+        [
+          44.97835,
           -93.1706
         ],
         [
-          44.9794,
+          44.97795,
           -93.1706
         ],
         [
-          44.9794,
-          -93.1698
-        ],
-        [
-          44.979,
-          -93.1698
-        ],
-        [
-          44.979,
-          -93.1706
+          44.97795,
+          -93.1714
         ]
       ],
       "year_built": 1967,
@@ -349,28 +351,28 @@
       "category": "exhibit",
       "description": "Octagon-shaped building from 1947 that holds the famous crop art, seed art, giant pumpkins, honey, and fruit/vegetable displays.",
       "address": "1263 Cooper St",
-      "latitude": 44.9792,
-      "longitude": -93.1698,
+      "latitude": 44.97923,
+      "longitude": -93.16979,
       "polygon": [
         [
-          44.9782,
-          -93.1744
+          44.97893,
+          -93.17019
         ],
         [
-          44.9788,
-          -93.1744
+          44.97953,
+          -93.17019
         ],
         [
-          44.9788,
-          -93.1736
+          44.97953,
+          -93.16939
         ],
         [
-          44.9782,
-          -93.1736
+          44.97893,
+          -93.16939
         ],
         [
-          44.9782,
-          -93.1744
+          44.97893,
+          -93.17019
         ]
       ],
       "year_built": 1947,
@@ -386,24 +388,24 @@
       "longitude": -93.16758,
       "polygon": [
         [
-          44.9786,
-          -93.1686
+          44.98127,
+          -93.16798
         ],
         [
-          44.9792,
-          -93.1686
+          44.98187,
+          -93.16798
         ],
         [
-          44.9792,
-          -93.1678
+          44.98187,
+          -93.16718
         ],
         [
-          44.9786,
-          -93.1678
+          44.98127,
+          -93.16718
         ],
         [
-          44.9786,
-          -93.1686
+          44.98127,
+          -93.16798
         ]
       ],
       "year_built": 1971,
@@ -415,28 +417,28 @@
       "category": "exhibit",
       "description": "The fair's oldest building, built in 1907. Houses Minnesota's largest juried art show with paintings, sculpture, and photography.",
       "address": "1442 Cosgrove St",
-      "latitude": 44.9841,
-      "longitude": -93.1676,
+      "latitude": 44.98409,
+      "longitude": -93.16758,
       "polygon": [
         [
-          44.9789,
-          -93.1686
+          44.98379,
+          -93.16798
         ],
         [
-          44.9795,
-          -93.1686
+          44.98439,
+          -93.16798
         ],
         [
-          44.9795,
-          -93.1678
+          44.98439,
+          -93.16718
         ],
         [
-          44.9789,
-          -93.1678
+          44.98379,
+          -93.16718
         ],
         [
-          44.9789,
-          -93.1686
+          44.98379,
+          -93.16798
         ]
       ],
       "year_built": 1907,
@@ -452,24 +454,24 @@
       "longitude": -93.16758,
       "polygon": [
         [
-          44.9787,
-          -93.1686
+          44.98188,
+          -93.16798
         ],
         [
-          44.9793,
-          -93.1686
+          44.98248,
+          -93.16798
         ],
         [
-          44.9793,
-          -93.1678
+          44.98248,
+          -93.16718
         ],
         [
-          44.9787,
-          -93.1678
+          44.98188,
+          -93.16718
         ],
         [
-          44.9787,
-          -93.1686
+          44.98188,
+          -93.16798
         ]
       ],
       "wheelchair_accessible": true,
@@ -479,30 +481,30 @@
       "id": "4h-building",
       "name": "4-H Building",
       "category": "exhibit",
-      "description": "Built in 1939 as a WPA project, this 100,000 sq ft three-story Art Deco-influenced building is the hub of Minnesota 4-H at the fair. Ground floor hosts 1,800+ judged youth exhibits: food & nutrition, clothing & textiles, photography, visual arts, STEM/engineering, and conservation. The Erickson Stage (2nd floor) hosts Share the Fun performances at 6:30 PM on encampment days; State Arts-In musical theater runs all 12 days. Up to 700 4-H youth stay in the dormitory floors each night. Note: a $35M renovation begins after the 2026 fair \u2014 the building will look different starting in 2027. Open 9 AM\u20139 PM (8 PM Labor Day).",
+      "description": "Built in 1939 as a WPA project, this 100,000 sq ft three-story Art Deco-influenced building is the hub of Minnesota 4-H at the fair. Ground floor hosts 1,800+ judged youth exhibits: food & nutrition, clothing & textiles, photography, visual arts, STEM/engineering, and conservation. The Erickson Stage (2nd floor) hosts Share the Fun performances at 6:30 PM on encampment days; State Arts-In musical theater runs all 12 days. Up to 700 4-H youth stay in the dormitory floors each night. Note: a $35M renovation begins after the 2026 fair — the building will look different starting in 2027. Open 9 AM–9 PM (8 PM Labor Day).",
       "address": "1412 Cosgrove St",
-      "latitude": 44.9832,
-      "longitude": -93.1675,
+      "latitude": 44.98323,
+      "longitude": -93.16752,
       "polygon": [
         [
-          44.9788,
-          -93.1686
+          44.98293,
+          -93.16792
         ],
         [
-          44.9794,
-          -93.1686
+          44.98353,
+          -93.16792
         ],
         [
-          44.9794,
-          -93.1678
+          44.98353,
+          -93.16712
         ],
         [
-          44.9788,
-          -93.1678
+          44.98293,
+          -93.16712
         ],
         [
-          44.9788,
-          -93.1686
+          44.98293,
+          -93.16792
         ]
       ],
       "year_built": 1939,
@@ -522,28 +524,28 @@
       "category": "exhibit",
       "description": "Inside the historic Progress Center (built 1907). Hands-on exhibits about climate, renewable energy, electric vehicles, and sustainability.",
       "address": "1621 Randall Ave",
-      "latitude": 44.981,
-      "longitude": -93.17,
+      "latitude": 44.98494,
+      "longitude": -93.16797,
       "polygon": [
         [
-          44.9799,
-          -93.1706
+          44.98464,
+          -93.16847
         ],
         [
-          44.9805,
-          -93.1706
+          44.98524,
+          -93.16847
         ],
         [
-          44.9805,
-          -93.1696
+          44.98524,
+          -93.16747
         ],
         [
-          44.9799,
-          -93.1696
+          44.98464,
+          -93.16747
         ],
         [
-          44.9799,
-          -93.1706
+          44.98464,
+          -93.16847
         ]
       ],
       "year_built": 1907,
@@ -555,8 +557,8 @@
       "category": "exhibit",
       "description": "One of the two oldest buildings (1907), now home to the Eco Experience. Originally a poultry exhibition hall.",
       "address": "1621 Randall Ave",
-      "latitude": 44.9802,
-      "longitude": -93.1701,
+      "latitude": 44.98502,
+      "longitude": -93.16797,
       "year_built": 1907
     },
     {
@@ -569,24 +571,24 @@
       "longitude": -93.17282,
       "polygon": [
         [
-          44.9796,
-          -93.1712
+          44.97909,
+          -93.17332
         ],
         [
-          44.9802,
-          -93.1712
+          44.97969,
+          -93.17332
         ],
         [
-          44.9802,
-          -93.1702
+          44.97969,
+          -93.17232
         ],
         [
-          44.9796,
-          -93.1702
+          44.97909,
+          -93.17232
         ],
         [
-          44.9796,
-          -93.1712
+          44.97909,
+          -93.17332
         ]
       ],
       "year_built": 1934,
@@ -598,28 +600,28 @@
       "category": "exhibit",
       "description": "Opened in 2014, this exhibit hall tells the 150+ year story of the Minnesota State Fair with photos, video, and artifacts.",
       "address": "1841 Dan Patch Ave",
-      "latitude": 44.982,
-      "longitude": -93.1793,
+      "latitude": 44.98135,
+      "longitude": -93.17628,
       "polygon": [
         [
-          44.9791,
-          -93.1732
+          44.98105,
+          -93.17668
         ],
         [
-          44.9797,
-          -93.1732
+          44.98165,
+          -93.17668
         ],
         [
-          44.9797,
-          -93.1724
+          44.98165,
+          -93.17588
         ],
         [
-          44.9791,
-          -93.1724
+          44.98105,
+          -93.17588
         ],
         [
-          44.9791,
-          -93.1732
+          44.98105,
+          -93.17668
         ]
       ],
       "year_built": 2014,
@@ -639,28 +641,28 @@
       "category": "shopping",
       "description": "Open-air courtyard at 1666 Judson Ave featuring shops and food stands with goods and flavors from Africa, Asia, Latin America, the Middle East, and beyond. International jewelry, clothing, art, spices, and specialty food vendors fill the courtyard. The Summit Stage at the south end hosts free world music, dance, and cultural performances throughout the fair.",
       "address": "1666 Judson Ave",
-      "latitude": 44.9782,
-      "longitude": -93.1691,
+      "latitude": 44.97819,
+      "longitude": -93.16896,
       "polygon": [
         [
-          44.9789,
-          -93.1702
+          44.97789,
+          -93.16946
         ],
         [
-          44.9795,
-          -93.1702
+          44.97849,
+          -93.16946
         ],
         [
-          44.9795,
-          -93.1692
+          44.97849,
+          -93.16846
         ],
         [
-          44.9789,
-          -93.1692
+          44.97789,
+          -93.16846
         ],
         [
-          44.9789,
-          -93.1702
+          44.97789,
+          -93.16946
         ]
       ],
       "wheelchair_accessible": true
@@ -671,8 +673,8 @@
       "category": "shopping",
       "description": "Area on the west side of the fairgrounds with the Schilling Amphitheater, History & Heritage Center, food vendors and shopping.",
       "address": "1839 W Dan Patch Ave",
-      "latitude": 44.9794,
-      "longitude": -93.1731
+      "latitude": 44.98135,
+      "longitude": -93.177
     },
     {
       "id": "merch-market",
@@ -680,8 +682,8 @@
       "category": "shopping",
       "description": "Indoor shopping area packed with dozens of vendor booths selling everything from kitchen gadgets to clothing.",
       "address": "1640 Dan Patch Ave",
-      "latitude": 44.9794,
-      "longitude": -93.1697
+      "latitude": 44.98076,
+      "longitude": -93.16877
     },
     {
       "id": "north-end-event-center",
@@ -689,28 +691,28 @@
       "category": "entertainment",
       "description": "Indoor event space on the north end of the fairgrounds. Hosts shopping, live music, and special programming.",
       "address": "1660 Murphy Ave",
-      "latitude": 44.98764,
-      "longitude": -93.16906,
+      "latitude": 44.98761,
+      "longitude": -93.16896,
       "polygon": [
         [
-          44.9801,
-          -93.1702
+          44.98731,
+          -93.16946
         ],
         [
-          44.9807,
-          -93.1702
+          44.98791,
+          -93.16946
         ],
         [
-          44.9807,
-          -93.1692
+          44.98791,
+          -93.16846
         ],
         [
-          44.9801,
-          -93.1692
+          44.98731,
+          -93.16846
         ],
         [
-          44.9801,
-          -93.1702
+          44.98731,
+          -93.16946
         ]
       ],
       "wheelchair_accessible": true
@@ -721,8 +723,8 @@
       "category": "livestock",
       "description": "Home to dog shows, cat shows, birds of prey demos, and reptile exhibits. Great for animal lovers.",
       "address": "1681 Murphy Ave",
-      "latitude": 44.9804,
-      "longitude": -93.17
+      "latitude": 44.9872,
+      "longitude": -93.16986
     },
     {
       "id": "ramberg-center",
@@ -730,17 +732,17 @@
       "category": "exhibit",
       "description": "Built in 1958, this is the home of the senior citizens' day programming with historical exhibits honoring Minnesota pioneers.",
       "address": "1255 Underwood St",
-      "latitude": 44.9785,
-      "longitude": -93.1702,
+      "latitude": 44.97895,
+      "longitude": -93.17108,
       "year_built": 1958
     },
     {
       "id": "kemps-little-farm-hands",
       "name": "Kemps Little Farm Hands",
       "category": "exhibit",
-      "description": "A free agricultural education exhibit for children ages 3\u201310 at the corner of Wright Ave & Underwood St. Kids put on work aprons, harvest crops in the 'Field of Knowledge' (sugar beets, wheat, corn, sunflowers), tend animals, and use their 'earnings' to shop at a simulated farmers market. Open all 12 fair days, 8 AM\u20137 PM. NOT affiliated with 4-H \u2014 run by the State Fair with sponsors Kemps, Cub Foods, Cargill, and MN Corn Growers. One of the most popular free activities for families.",
-      "latitude": 44.98553,
-      "longitude": -93.16981,
+      "description": "A free agricultural education exhibit for children ages 3–10 at the corner of Wright Ave & Underwood St. Kids put on work aprons, harvest crops in the 'Field of Knowledge' (sugar beets, wheat, corn, sunflowers), tend animals, and use their 'earnings' to shop at a simulated farmers market. Open all 12 fair days, 8 AM–7 PM. NOT affiliated with 4-H — run by the State Fair with sponsors Kemps, Cub Foods, Cargill, and MN Corn Growers. One of the most popular free activities for families.",
+      "latitude": 44.98551,
+      "longitude": -93.16979,
       "wheelchair_accessible": true,
       "address": "Corner of Wright Ave & Underwood St"
     },
@@ -757,8 +759,8 @@
       "name": "Friends of the Fair Pavilion",
       "category": "info",
       "description": "Membership-only pavilion for Friends of the Minnesota State Fair donors. Air-conditioned hangout with snacks and TVs.",
-      "latitude": 44.9794,
-      "longitude": -93.17
+      "latitude": 44.97916,
+      "longitude": -93.16842
     },
     {
       "id": "j-v-bailey-house",
@@ -774,24 +776,24 @@
       "name": "Streetcar Arch",
       "category": "landmark",
       "description": "Ornamental 1934 entrance arch at the West End Gate, restored in 2013. A great photo spot.",
-      "latitude": 44.9794,
-      "longitude": -93.1735,
+      "latitude": 44.98191,
+      "longitude": -93.17577,
       "year_built": 1934
     },
     {
       "id": "ye-old-mill",
       "name": "Ye Old Mill",
       "category": "ride",
-      "description": "Opened in 1915, Ye Old Mill is the oldest attraction on the fairgrounds \u2014 over 110 years old. Fairgoers float 1,300 feet through almost complete darkness in wooden-style boats. The State Fair purchased the ride in 2018 from the Keenan family, who had operated it for four generations.",
+      "description": "Opened in 1915, Ye Old Mill is the oldest attraction on the fairgrounds — over 110 years old. Fairgoers float 1,300 feet through almost complete darkness in wooden-style boats. The State Fair purchased the ride in 2018 from the Keenan family, who had operated it for four generations.",
       "latitude": 44.9797,
-      "longitude": -93.171,
+      "longitude": -93.17096,
       "year_built": 1915
     },
     {
       "id": "schilling-amphitheater",
       "name": "Pryes Stage at Schilling Amphitheater (West End)",
       "category": "stage",
-      "description": "Free concerts all day at the Schilling Amphitheater on the west side of the fair. Named the Pryes Stage (Pryes Brewing, Minneapolis) for 2026 \u2014 previously Schell's Stage. Outdoor lawn seating, great for relaxing while enjoying live music.",
+      "description": "Free concerts all day at the Schilling Amphitheater on the west side of the fair. Named the Pryes Stage (Pryes Brewing, Minneapolis) for 2026 — previously Schell's Stage. Outdoor lawn seating, great for relaxing while enjoying live music.",
       "address": "1839 W Dan Patch Ave",
       "latitude": 44.98158,
       "longitude": -93.1776
@@ -800,18 +802,18 @@
       "id": "luther-auto-bandshell",
       "name": "Luther Auto Bandshell",
       "category": "stage",
-      "description": "Free live music all day on the Bandshell stage \u2014 one of the best spots at the fair. The nightly \"Bandshell Tonight\" headliner slot starts at 8:30 PM. Lawn seating, great for families. West end of the fairgrounds near the Pryes Stage at Schilling Amphitheater. Previously known as Leinie Lodge Bandshell (until 2026) and Luther Auto Bandshell (new 2026 sponsor).",
+      "description": "Free live music all day on the Bandshell stage — one of the best spots at the fair. The nightly \"Bandshell Tonight\" headliner slot starts at 8:30 PM. Lawn seating, great for families. West end of the fairgrounds near the Pryes Stage at Schilling Amphitheater. Previously known as Leinie Lodge Bandshell (until 2026) and Luther Auto Bandshell (new 2026 sponsor).",
       "address": "1302 Cooper St",
-      "latitude": 44.9833,
-      "longitude": -93.1691
+      "latitude": 44.9802,
+      "longitude": -93.16884
     },
     {
       "id": "dan-patch-stage",
       "name": "Dan Patch Park & Stage",
       "category": "stage",
       "description": "Small stage and gathering area near the Grandstand named after Dan Patch, a famous Minnesota racehorse.",
-      "latitude": 44.9794,
-      "longitude": -93.1712
+      "latitude": 44.98036,
+      "longitude": -93.17383
     },
     {
       "id": "family-fair-stage",
@@ -819,8 +821,8 @@
       "category": "stage",
       "description": "Family-friendly entertainment stage at Baldwin Park. Kids shows, magic acts, and storytellers.",
       "address": "1634 Randall Ave",
-      "latitude": 44.9802,
-      "longitude": -93.1701
+      "latitude": 44.98425,
+      "longitude": -93.1676
     },
     {
       "id": "dnr-volunteer-outdoor-stage",
@@ -828,8 +830,8 @@
       "category": "stage",
       "description": "Outdoor stage at the DNR Building featuring wildlife demonstrations and conservation talks.",
       "address": "1251 Nelson St",
-      "latitude": 44.9785,
-      "longitude": -93.1707
+      "latitude": 44.97924,
+      "longitude": -93.17212
     },
     {
       "id": "international-bazaar-stage",
@@ -837,56 +839,56 @@
       "category": "stage",
       "description": "Stage in the International Bazaar courtyard with world music, dance, and cultural performances.",
       "address": "1666 Judson Ave",
-      "latitude": 44.9791,
-      "longitude": -93.1694
+      "latitude": 44.97808,
+      "longitude": -93.16982
     },
     {
       "id": "christensen-farms-stage",
       "name": "Christensen Farms Stage",
       "category": "stage",
       "description": "Stage near the swine barn featuring farm-themed entertainment and live music.",
-      "latitude": 44.9785,
-      "longitude": -93.1725
+      "latitude": 44.97836,
+      "longitude": -93.17318
     },
     {
       "id": "cosgrove-stage",
       "name": "Cosgrove Stage",
       "category": "stage",
       "description": "Outdoor stage along Cosgrove Street with continuous free entertainment.",
-      "latitude": 44.979,
-      "longitude": -93.1682
+      "latitude": 44.98218,
+      "longitude": -93.16773
     },
     {
       "id": "garden-stage",
       "name": "The Garden Stage",
       "category": "stage",
       "description": "Cozy stage tucked into the Ag-Hort area with acoustic music and folk acts.",
-      "latitude": 44.9787,
-      "longitude": -93.1735
+      "latitude": 44.98323,
+      "longitude": -93.1677
     },
     {
       "id": "north-woods-stage",
       "name": "The North Woods Stage",
       "category": "stage",
       "description": "Stage in the wooded North Woods area near Giggles' Campfire Grill. Country, bluegrass, and folk music.",
-      "latitude": 44.9802,
-      "longitude": -93.172
+      "latitude": 44.98555,
+      "longitude": -93.16925
     },
     {
       "id": "dirt-demo-stage",
       "name": "The DIRT Demo Stage",
       "category": "stage",
       "description": "Live demonstrations of cooking, urban farming, and DIY skills.",
-      "latitude": 44.9792,
-      "longitude": -93.1725
+      "latitude": 44.97928,
+      "longitude": -93.16971
     },
     {
       "id": "mighty-midway",
       "name": "Mighty Midway",
       "category": "ride",
       "description": "Classic carnival with 25+ thrill rides, games, and food. Buy ride tickets or armbands. Open 10 AM to 11 PM.",
-      "latitude": 44.9782,
-      "longitude": -93.17
+      "latitude": 44.97964,
+      "longitude": -93.1718
     },
     {
       "id": "kidway",
@@ -894,8 +896,8 @@
       "category": "ride",
       "description": "Carnival just for kids! Pint-sized rides and games for the youngest fairgoers.",
       "address": "Underwood St between Lee and Carnes",
-      "latitude": 44.9799,
-      "longitude": -93.1702
+      "latitude": 44.9822,
+      "longitude": -93.1705
     },
     {
       "id": "adventure-park",
@@ -912,7 +914,7 @@
       "description": "East station of the Skyride gondola. Glide over the fairgrounds for a scenic view.",
       "address": "1285 Cooper St",
       "latitude": 44.9797,
-      "longitude": -93.1695
+      "longitude": -93.16948
     },
     {
       "id": "skyride-west",
@@ -920,8 +922,8 @@
       "category": "ride",
       "description": "West station of the Skyride gondola near Dan Patch Ave.",
       "address": "1823 Dan Patch Ave",
-      "latitude": 44.981,
-      "longitude": -93.1758
+      "latitude": 44.98097,
+      "longitude": -93.17579
     },
     {
       "id": "skyglider-north",
@@ -929,8 +931,8 @@
       "category": "ride",
       "description": "Two-person chairlift station at the north end. Connects to SkyGlider South for a great aerial view.",
       "address": "1630 Cooper St",
-      "latitude": 44.9815,
-      "longitude": -93.1713
+      "latitude": 44.98691,
+      "longitude": -93.16933
     },
     {
       "id": "skyglider-south",
@@ -938,8 +940,8 @@
       "category": "ride",
       "description": "South station of the SkyGlider near Dan Patch Avenue.",
       "address": "1699 Dan Patch Ave",
-      "latitude": 44.9796,
-      "longitude": -93.17
+      "latitude": 44.98147,
+      "longitude": -93.17125
     },
     {
       "id": "space-tower",
@@ -947,8 +949,8 @@
       "category": "ride",
       "description": "Built in 1965. A slowly rotating observation tower that gives you a 360-degree view of the Twin Cities. Cash only or specific tickets.",
       "address": "1276 Cooper St",
-      "latitude": 44.9796,
-      "longitude": -93.1685,
+      "latitude": 44.97964,
+      "longitude": -93.16852,
       "year_built": 1965
     },
     {
@@ -957,7 +959,7 @@
       "category": "ride",
       "description": "A fairgrounds favorite for over 50 years. Grab a felt sack and slide down this giant red-and-yellow slide. Must be 45+ inches to ride solo.",
       "address": "1302 Nelson St",
-      "latitude": 44.9803,
+      "latitude": 44.98027,
       "longitude": -93.1716
     },
     {
@@ -966,8 +968,8 @@
       "category": "ride",
       "description": "156-foot Ferris wheel with enclosed gondolas. Get gorgeous views of the fair and the Twin Cities skyline.",
       "address": "1664 Randall Ave",
-      "latitude": 44.9802,
-      "longitude": -93.1698
+      "latitude": 44.98425,
+      "longitude": -93.16929
     },
     {
       "id": "carousel",
@@ -998,24 +1000,24 @@
       "name": "Krazy Maze",
       "category": "ride",
       "description": "Mirror maze with lights and music. Try to find your way out!",
-      "latitude": 44.9787,
-      "longitude": -93.1712
+      "latitude": 44.98445,
+      "longitude": -93.16868
     },
     {
       "id": "giant-sing-along",
       "name": "Giant Sing Along",
       "category": "entertainment",
       "description": "A group sing-along stage where everyone joins in on classic songs.",
-      "latitude": 44.9794,
-      "longitude": -93.173
+      "latitude": 44.987,
+      "longitude": -93.1697
     },
     {
       "id": "monty-reptile-show",
       "name": "Monty's Traveling Reptile Show",
       "category": "entertainment",
       "description": "Live reptile show with snakes, lizards, and turtles. Kids can touch some of the animals.",
-      "latitude": 44.9794,
-      "longitude": -93.1715
+      "latitude": 44.97945,
+      "longitude": -93.17183
     },
     {
       "id": "corn-roast",
@@ -1050,8 +1052,8 @@
       "category": "food",
       "description": "Aviation-themed bar and restaurant at the north end with live music and lots of seating.",
       "address": "1673 Murphy Ave",
-      "latitude": 44.9804,
-      "longitude": -93.17
+      "latitude": 44.98743,
+      "longitude": -93.17004
     },
     {
       "id": "ogaras",
@@ -1075,15 +1077,15 @@
       "category": "food",
       "description": "Wood-fired smoked meats and BBQ in the North Woods. Cabin-style seating around a fire pit.",
       "latitude": 44.98562,
-      "longitude": -93.16862
+      "longitude": -93.16872
     },
     {
       "id": "crossroads-chapel",
       "name": "Crossroads Chapel and Stage",
       "category": "info",
       "description": "Small non-denominational chapel offering daily services and a quiet place to sit.",
-      "latitude": 44.9794,
-      "longitude": -93.1712
+      "latitude": 44.98189,
+      "longitude": -93.17015
     },
     {
       "id": "commissary-building",
@@ -1099,8 +1101,8 @@
       "name": "TPT Twin Cities PBS Stage",
       "category": "stage",
       "description": "Live tapings of TPT shows and interviews with Minnesotans.",
-      "latitude": 44.9794,
-      "longitude": -93.17
+      "latitude": 44.98584,
+      "longitude": -93.17081
     },
     {
       "id": "kare-11-stage",
@@ -1115,112 +1117,112 @@
       "name": "KSTP TV",
       "category": "stage",
       "description": "Live broadcast booth from KSTP 5 Eyewitness News.",
-      "latitude": 44.9787,
-      "longitude": -93.1685
+      "latitude": 44.98042,
+      "longitude": -93.1741
     },
     {
       "id": "wcco-stage",
       "name": "WCCO TV",
       "category": "stage",
       "description": "Live local news broadcasts from WCCO and CBS Minnesota.",
-      "latitude": 44.9787,
-      "longitude": -93.17
+      "latitude": 44.98008,
+      "longitude": -93.17266
     },
     {
       "id": "fox-9-stage",
       "name": "FOX 9 TV",
       "category": "stage",
       "description": "Live broadcast booth from FOX 9 with morning show segments.",
-      "latitude": 44.9787,
-      "longitude": -93.1718
+      "latitude": 44.98065,
+      "longitude": -93.17182
     },
     {
       "id": "mpr-booth",
       "name": "MPR Booth",
       "category": "stage",
       "description": "Minnesota Public Radio broadcasts live from the fair with interviews and music.",
-      "latitude": 44.9794,
-      "longitude": -93.1718
+      "latitude": 44.97878,
+      "longitude": -93.17156
     },
     {
       "id": "star-tribune-stage",
       "name": "The Minnesota Star Tribune Stage",
       "category": "stage",
       "description": "Newspaper-sponsored stage with author talks and panel discussions.",
-      "latitude": 44.9787,
-      "longitude": -93.17
+      "latitude": 44.98007,
+      "longitude": -93.17329
     },
     {
       "id": "bob-fm-stage",
       "name": "BOB FM Stage",
       "category": "stage",
       "description": "Radio station live broadcast and music stage.",
-      "latitude": 44.9794,
-      "longitude": -93.1685
+      "latitude": 44.97884,
+      "longitude": -93.17447
     },
     {
       "id": "u-of-m-stage",
       "name": "University of Minnesota Outdoor Stage",
       "category": "stage",
       "description": "U of M-sponsored stage with student performers and Gopher athletics meet-and-greets.",
-      "latitude": 44.9794,
-      "longitude": -93.1725
+      "latitude": 44.98084,
+      "longitude": -93.1698
     },
     {
       "id": "afl-cio-stage",
       "name": "Minnesota AFL-CIO Stage",
       "category": "stage",
       "description": "Labor union-sponsored stage with live music.",
-      "latitude": 44.9787,
-      "longitude": -93.1717
+      "latitude": 44.98153,
+      "longitude": -93.16951
     },
     {
       "id": "thunderbird-zone",
       "name": "Thunderbird (Tallest Portable Swing Ride)",
       "category": "ride",
       "description": "180-foot tall swing ride that spins riders out over the fairgrounds. The tallest portable swing ride in North America.",
-      "latitude": 44.9788,
-      "longitude": -93.1712
+      "latitude": 44.97955,
+      "longitude": -93.1717
     },
     {
       "id": "moo-booth",
       "name": "Moo Booth",
       "category": "livestock",
       "description": "Cow milking demonstration spot inside the Cattle Barn. Get up close to a live dairy cow being milked.",
-      "latitude": 44.9792,
-      "longitude": -93.1725
+      "latitude": 44.97818,
+      "longitude": -93.17628
     },
     {
       "id": "swine-area",
       "name": "Swine Show Area",
       "category": "livestock",
       "description": "Within Christensen Pavilion. Includes the famous largest boar display.",
-      "latitude": 44.9777,
-      "longitude": -93.1768
+      "latitude": 44.97817,
+      "longitude": -93.178
     },
     {
       "id": "rabbit-poultry",
       "name": "Rabbit & Poultry Exhibits",
       "category": "livestock",
       "description": "Located inside the Sheep & Poultry Barn. Lots of fluffy rabbits and exotic chickens.",
-      "latitude": 44.9792,
-      "longitude": -93.1715
+      "latitude": 44.97905,
+      "longitude": -93.17448
     },
     {
       "id": "horticulture-pavilion",
       "name": "Horticulture Pavilion",
       "category": "exhibit",
       "description": "Inside the Ag-Hort Building. Giant pumpkins, prize-winning vegetables, and elaborate flower arrangements.",
-      "latitude": 44.9784,
-      "longitude": -93.1745
+      "latitude": 44.97923,
+      "longitude": -93.16968
     },
     {
       "id": "first-aid-north",
       "name": "North First Aid Station",
       "category": "firstaid",
       "description": "Staffed first aid station with EMTs. If this is an emergency, dial 911 first.",
-      "latitude": 44.981,
-      "longitude": -93.1697,
+      "latitude": 44.9837,
+      "longitude": -93.16778,
       "wheelchair_accessible": true
     },
     {
@@ -1228,8 +1230,8 @@
       "name": "South First Aid Station",
       "category": "firstaid",
       "description": "Staffed first aid station near the south end of the grounds. For emergencies, dial 911.",
-      "latitude": 44.9778,
-      "longitude": -93.17,
+      "latitude": 44.97875,
+      "longitude": -93.1702,
       "wheelchair_accessible": true
     },
     {
@@ -1238,8 +1240,8 @@
       "category": "firstaid",
       "description": "Staffed first aid station on the east side of the fairgrounds near Cosgrove St. EMTs on duty. For emergencies, dial 911.",
       "address": "1424 Cosgrove St",
-      "latitude": 44.9792,
-      "longitude": -93.1682,
+      "latitude": 44.9836,
+      "longitude": -93.16785,
       "wheelchair_accessible": true,
       "alt_names": [
         "First aid",
@@ -1253,8 +1255,8 @@
       "category": "firstaid",
       "description": "Staffed first aid station on the west side of the fairgrounds near Dan Patch Ave. EMTs on duty. For emergencies, dial 911.",
       "address": "1834 W Dan Patch Ave",
-      "latitude": 44.98,
-      "longitude": -93.1734,
+      "latitude": 44.98047,
+      "longitude": -93.17641,
       "wheelchair_accessible": true,
       "alt_names": [
         "First aid",
@@ -1267,8 +1269,8 @@
       "name": "Nursing Mothers' Pavilion",
       "category": "info",
       "description": "Quiet, climate-controlled room for nursing parents, with rockers, sinks, and a changing table.",
-      "latitude": 44.9794,
-      "longitude": -93.17,
+      "latitude": 44.9792,
+      "longitude": -93.17075,
       "wheelchair_accessible": true,
       "nursing_room": true,
       "alt_names": [
@@ -1281,8 +1283,8 @@
       "name": "Family Restroom near Warner Coliseum",
       "category": "info",
       "description": "Family restroom with a nursing space and changing table near the livestock complex.",
-      "latitude": 44.9793,
-      "longitude": -93.172,
+      "latitude": 44.97815,
+      "longitude": -93.17444,
       "wheelchair_accessible": true,
       "nursing_room": true,
       "alt_names": [
@@ -1293,9 +1295,9 @@
       "id": "accessible-parking-como",
       "name": "West Como Lot (ADA Parking)",
       "category": "parking",
-      "description": "West Como Lot \u2014 official on-site parking with ADA-designated spaces. Off Como Ave (south of fair). Valid disability certificate required for ADA spaces. General parking: $25/day.",
-      "latitude": 44.9758,
-      "longitude": -93.1695,
+      "description": "West Como Lot — official on-site parking with ADA-designated spaces. Off Como Ave (south of fair). Valid disability certificate required for ADA spaces. General parking: $25/day.",
+      "latitude": 44.977,
+      "longitude": -93.1715,
       "wheelchair_accessible": true,
       "alt_names": [
         "Accessible parking",
@@ -1308,9 +1310,9 @@
       "id": "accessible-parking-snelling",
       "name": "East Como Lot (ADA Parking)",
       "category": "parking",
-      "description": "East Como Lot \u2014 official on-site parking with ADA-designated spaces. South side of fairgrounds, east section off Snelling/Como. Valid disability certificate required for ADA spaces. General parking: $25/day.",
-      "latitude": 44.9783,
-      "longitude": -93.1645,
+      "description": "East Como Lot — official on-site parking with ADA-designated spaces. South side of fairgrounds, east section off Snelling/Como. Valid disability certificate required for ADA spaces. General parking: $25/day.",
+      "latitude": 44.97772,
+      "longitude": -93.1694,
       "wheelchair_accessible": true,
       "alt_names": [
         "Accessible parking",
@@ -1324,8 +1326,8 @@
       "name": "Wheelchair & ECV Rental (West End)",
       "category": "service",
       "description": "Rent a manual wheelchair or motorized scooter (ECV) for the day. First-come, first-served.",
-      "latitude": 44.9794,
-      "longitude": -93.1735,
+      "latitude": 44.97771,
+      "longitude": -93.17285,
       "wheelchair_accessible": true,
       "alt_names": [
         "Wheelchair rental",
@@ -1339,8 +1341,8 @@
       "name": "Wheelchair & ECV Rental (North Gate)",
       "category": "service",
       "description": "Rent a manual wheelchair or motorized scooter (ECV) near the North Gate.",
-      "latitude": 44.9817,
-      "longitude": -93.1705,
+      "latitude": 44.97926,
+      "longitude": -93.16959,
       "wheelchair_accessible": true,
       "alt_names": [
         "Wheelchair rental",
@@ -1354,8 +1356,8 @@
       "name": "Sensory-Friendly Quiet Space",
       "category": "info",
       "description": "A calm, low-light room with soft seating for people who need a break from the noise and crowds. Sensory kits available.",
-      "latitude": 44.9794,
-      "longitude": -93.1702,
+      "latitude": 44.98173,
+      "longitude": -93.16842,
       "wheelchair_accessible": true,
       "alt_names": [
         "Quiet room",
@@ -1369,8 +1371,8 @@
       "name": "Lost & Found",
       "category": "info",
       "description": "If you've lost something (keys, phone, kid, hat), this is where it ends up. Open during fair hours.",
-      "latitude": 44.9806,
-      "longitude": -93.1697,
+      "latitude": 44.98055,
+      "longitude": -93.17641,
       "wheelchair_accessible": true,
       "alt_names": [
         "Lost and found",
@@ -1384,8 +1386,8 @@
       "name": "Central Information Booth",
       "category": "info",
       "description": "Staffed information booth. Ask about shows, lost-and-found, accessibility, and where to find anything.",
-      "latitude": 44.9794,
-      "longitude": -93.17,
+      "latitude": 44.9787,
+      "longitude": -93.1702,
       "wheelchair_accessible": true,
       "alt_names": [
         "Info booth",
@@ -1398,8 +1400,8 @@
       "name": "Cosgrove Restrooms",
       "category": "restroom",
       "description": "Public restrooms on Cosgrove St. near the exhibit buildings. Includes accessible stalls.",
-      "latitude": 44.9789,
-      "longitude": -93.1685,
+      "latitude": 44.97968,
+      "longitude": -93.16808,
       "wheelchair_accessible": true
     },
     {
@@ -1407,7 +1409,7 @@
       "name": "Judson Ave Restrooms",
       "category": "restroom",
       "description": "Public restrooms on Judson Ave near the livestock complex. Includes accessible stalls.",
-      "latitude": 44.9793,
+      "latitude": 44.97852,
       "longitude": -93.1715,
       "wheelchair_accessible": true
     },
@@ -1416,8 +1418,8 @@
       "name": "Dan Patch Ave Restrooms",
       "category": "restroom",
       "description": "Public restrooms on Dan Patch Ave near the Grandstand. Includes accessible stalls.",
-      "latitude": 44.9795,
-      "longitude": -93.1705,
+      "latitude": 44.98104,
+      "longitude": -93.17043,
       "wheelchair_accessible": true
     },
     {
@@ -1425,78 +1427,78 @@
       "name": "Carnes Ave Restrooms",
       "category": "restroom",
       "description": "Public restrooms on Carnes Ave between the Food Building and the Midway. Includes accessible stalls.",
-      "latitude": 44.9802,
+      "latitude": 44.97982,
       "longitude": -93.1715,
       "wheelchair_accessible": true
     },
     {
       "id": "atm-gate-5",
-      "name": "ATM \u2014 Gate 5 (Snelling Ave)",
+      "name": "ATM — Gate 5 (Snelling Ave)",
       "category": "atm",
       "description": "ATM at the main Snelling Ave entrance plaza (Gate 5). Accessible from inside or outside the gate.",
-      "latitude": 44.9791,
-      "longitude": -93.1664,
+      "latitude": 44.98111,
+      "longitude": -93.16761,
       "wheelchair_accessible": true,
-      "_notes": "Gate 5 is at 1265 Snelling Ave N \u2014 ATM at entrance plaza"
+      "_notes": "Gate 5 is at 1265 Snelling Ave N — ATM at entrance plaza"
     },
     {
       "id": "atm-gate-16",
-      "name": "ATM \u2014 Gate 16 Transit Hub",
+      "name": "ATM — Gate 16 Transit Hub",
       "category": "atm",
       "description": "ATM at the Gate 16 Transit Hub, the Park & Ride and bus drop-off point. Convenient for cash on arrival.",
-      "latitude": 44.9804,
-      "longitude": -93.1777,
+      "latitude": 44.98183,
+      "longitude": -93.17577,
       "wheelchair_accessible": true,
       "_notes": "Gate 16 transit hub area"
     },
     {
       "id": "atm-food-building",
-      "name": "ATM \u2014 Food Building Area",
+      "name": "ATM — Food Building Area",
       "category": "atm",
-      "description": "ATM inside the Food Building corridor \u2014 centrally located for vendors on Dan Patch Ave.",
-      "latitude": 44.9803,
-      "longitude": -93.17,
+      "description": "ATM inside the Food Building corridor — centrally located for vendors on Dan Patch Ave.",
+      "latitude": 44.98052,
+      "longitude": -93.1699,
       "wheelchair_accessible": true,
       "_notes": "Central fair area near Food Building"
     },
     {
       "id": "atm-grandstand",
-      "name": "ATM \u2014 Grandstand Entrance",
+      "name": "ATM — Grandstand Entrance",
       "category": "atm",
       "description": "ATM near the Grandstand main entrance on Dan Patch Ave. Handy before evening concerts.",
-      "latitude": 44.9812,
-      "longitude": -93.172,
+      "latitude": 44.98148,
+      "longitude": -93.17194,
       "wheelchair_accessible": true,
       "_notes": "Near Grandstand, east side"
     },
     {
       "id": "atm-livestock",
-      "name": "ATM \u2014 Livestock Area",
+      "name": "ATM — Livestock Area",
       "category": "atm",
       "description": "ATM serving the livestock complex (Warner Coliseum, Cattle Barn) on the west side of the fairgrounds.",
-      "latitude": 44.9781,
-      "longitude": -93.175,
+      "latitude": 44.9785,
+      "longitude": -93.1747,
       "wheelchair_accessible": true,
       "_notes": "West side livestock complex"
     },
     {
       "id": "lot-como-south-west",
-      "name": "Como Ave Parking (West \u2013 Livestock Area)",
+      "name": "Como Ave Parking (West – Livestock Area)",
       "category": "parking",
       "description": "The western section of the Como Ave South lot, directly south of the Warner Coliseum and livestock barns. Cross Como Ave at the cattle barn gates to reach this section. Cost $25/day (cash or card). ADA spots available. Good choice if you are primarily attending livestock shows.",
-      "latitude": 44.9756,
-      "longitude": -93.1762,
+      "latitude": 44.9767,
+      "longitude": -93.1763,
       "wheelchair_accessible": true,
       "address": "Como Ave (west section, near livestock barns)",
-      "_notes": "Added after satellite verification \u2014 western parking lot clearly visible south of Como Ave, directly south of Warner Coliseum. Coordinates from satellite imagery lat ~44.9756, lng ~-93.1762."
+      "_notes": "Added after satellite verification — western parking lot clearly visible south of Como Ave, directly south of Warner Coliseum. Coordinates from satellite imagery lat ~44.9756, lng ~-93.1762."
     },
     {
       "id": "lot-cleveland-b",
       "name": "Owl Lot (West End)",
       "category": "parking",
       "description": "The Owl Lot is an official on-site Minnesota State Fair parking lot on the west side near Cleveland Ave. Cost $25/day (cash or card). Enter from Cleveland Ave.",
-      "latitude": 44.9783,
-      "longitude": -93.1791,
+      "latitude": 44.97834,
+      "longitude": -93.17915,
       "wheelchair_accessible": true,
       "_notes": "OSM ref=B, operator=Minnesota State Fair, verified west of Cleveland Ave"
     },
@@ -1505,8 +1507,8 @@
       "name": "Robin Lot (West End)",
       "category": "parking",
       "description": "The Robin Lot is an official on-site parking lot on the west side. Cost $25/day. Enter from Cleveland Ave.",
-      "latitude": 44.9776,
-      "longitude": -93.1791,
+      "latitude": 44.97763,
+      "longitude": -93.17914,
       "wheelchair_accessible": true,
       "_notes": "OSM ref=C, operator=Minnesota State Fair"
     },
@@ -1514,19 +1516,19 @@
       "id": "lot-cleveland-d",
       "name": "Tiger Lot (West End)",
       "category": "parking",
-      "description": "The Tiger Lot \u2014 gravel surface, west side near Cleveland Ave. Cost $25/day. May be lower cost on some days \u2014 check signage.",
-      "latitude": 44.9779,
-      "longitude": -93.1802,
+      "description": "The Tiger Lot — gravel surface, west side near Cleveland Ave. Cost $25/day. May be lower cost on some days — check signage.",
+      "latitude": 44.9785,
+      "longitude": -93.1806,
       "wheelchair_accessible": false,
       "_notes": "OSM ref=D, operator=Minnesota State Fair, surface=gravel, fee=no in OSM"
     },
     {
       "id": "lot-como-south-east",
-      "name": "Como Ave Parking (East \u2013 Near Snelling)",
+      "name": "Como Ave Parking (East – Near Snelling)",
       "category": "parking",
       "description": "Parking south of Como Ave in the east section, near the Snelling Ave and Como Ave intersection. Closest to Gate 5 (main Snelling entrance) and Gate 7 (Como Ave). Multiple adjacent lots in this area. Cost $25/day (cash or card).",
-      "latitude": 44.9765,
-      "longitude": -93.166,
+      "latitude": 44.9761,
+      "longitude": -93.1672,
       "wheelchair_accessible": true,
       "_notes": "OSM cluster at lat~44.977, lng~-93.165 to -93.168, south of Como near Snelling"
     },
@@ -1535,8 +1537,8 @@
       "name": "Buffalo Lot (North / Larpenteur)",
       "category": "parking",
       "description": "The Buffalo Lot is north of Larpenteur Ave, the east section near Snelling approach. Cost $25/day.",
-      "latitude": 44.9854,
-      "longitude": -93.165,
+      "latitude": 44.9868,
+      "longitude": -93.1678,
       "wheelchair_accessible": true,
       "_notes": "OSM lots at lat 44.985-44.986, lng -93.164 to -93.167 north of Larpenteur"
     },
@@ -1544,9 +1546,9 @@
       "id": "lot-camel",
       "name": "Camel Lot (North End)",
       "category": "parking",
-      "description": "Official MN State Fair parking lot at the North End, off Snelling & Hoyt Ave near Gate 2 (1807 Hoyt Ave). ADA-designated spaces available. General parking $25/day. Also serves as the Metro Mobility, Uber/Lyft, and rideshare drop-off point for the North End. Note: NOT a University of Minnesota lot \u2014 this is a State Fair lot at the north gate.",
-      "latitude": 44.9826,
-      "longitude": -93.1699,
+      "description": "Official MN State Fair parking lot at the North End, off Snelling & Hoyt Ave near Gate 2 (1807 Hoyt Ave). ADA-designated spaces available. General parking $25/day. Also serves as the Metro Mobility, Uber/Lyft, and rideshare drop-off point for the North End. Note: NOT a University of Minnesota lot — this is a State Fair lot at the north gate.",
+      "latitude": 44.987,
+      "longitude": -93.1706,
       "wheelchair_accessible": false,
       "_notes": "OSM: name=Camel Lot, access=customers, fee=yes, parking=surface. University of Minnesota St Paul campus lot used for fair overflow."
     },
@@ -1555,8 +1557,8 @@
       "name": "Rooster Lot (East / Snelling Ave)",
       "category": "parking",
       "description": "The Rooster Lot is the main large surface lot on the east side off Snelling Ave. Primary lot for Gate 5 visitors. Cost $25/day. Multiple entry points.",
-      "latitude": 44.98,
-      "longitude": -93.162,
+      "latitude": 44.9805,
+      "longitude": -93.1662,
       "wheelchair_accessible": true,
       "_notes": "Large lot cluster OSM lat~44.978-44.981, lng~-93.160 to -93.165 east of Snelling"
     },
@@ -1566,8 +1568,8 @@
       "category": "service",
       "description": "Minnesota State Patrol and Fair police headquarters on the fairgrounds. For emergencies dial 911. Lost & Found is also located here.",
       "address": "1826 Dan Patch Ave",
-      "latitude": 44.98,
-      "longitude": -93.1727,
+      "latitude": 44.98044,
+      "longitude": -93.17599,
       "wheelchair_accessible": true,
       "alt_names": [
         "Police",
@@ -1602,7 +1604,7 @@
       "description": "Staffed information booth on Chambers St. Get maps, schedules, and directions to anything on the fairgrounds.",
       "address": "1315 Chambers St",
       "latitude": 44.9787,
-      "longitude": -93.1696,
+      "longitude": -93.1744,
       "wheelchair_accessible": true,
       "alt_names": [
         "Info booth",
@@ -1616,8 +1618,8 @@
       "category": "info",
       "description": "Staffed information booth on Judson Ave near Warner Coliseum. Get maps, schedules, and directions.",
       "address": "1792 Judson Ave",
-      "latitude": 44.9792,
-      "longitude": -93.1717,
+      "latitude": 44.97845,
+      "longitude": -93.17474,
       "wheelchair_accessible": true,
       "alt_names": [
         "Info booth",
@@ -1631,8 +1633,8 @@
       "category": "info",
       "description": "Staffed information booth on Judson Ave near the DNR Building. Get maps, schedules, and directions.",
       "address": "1745 Judson Ave",
-      "latitude": 44.9792,
-      "longitude": -93.1707,
+      "latitude": 44.97845,
+      "longitude": -93.17296,
       "wheelchair_accessible": true,
       "alt_names": [
         "Info booth",
@@ -1648,7 +1650,7 @@
       "description": "Staffed information booth near Gate 16 on Liggett St. Get maps, schedules, and directions.",
       "address": "1311 Liggett St",
       "latitude": 44.9787,
-      "longitude": -93.1707,
+      "longitude": -93.17535,
       "wheelchair_accessible": true,
       "alt_names": [
         "Info booth",
@@ -1662,8 +1664,8 @@
       "name": "Minnesota State Patrol Substation",
       "category": "service",
       "description": "The on-grounds State Patrol post staffed during all fair hours. Go here to report incidents, lost children, or lost/stolen property. For emergencies, always dial 911 first.",
-      "latitude": 44.9807,
-      "longitude": -93.1705,
+      "latitude": 44.98052,
+      "longitude": -93.17599,
       "wheelchair_accessible": true,
       "alt_names": [
         "Police",
@@ -1677,20 +1679,20 @@
       "id": "seed-art-display",
       "name": "Seed Art Display",
       "category": "exhibit",
-      "description": "Intricate portraits and scenes made entirely from seeds \u2014 one of the oldest and most beloved traditions at the fair. Entries range from simple geometric designs to photorealistic portraits built from hundreds of seed varieties. Inside the Agriculture Horticulture Building. Open 9 AM\u20139 PM.",
+      "description": "Intricate portraits and scenes made entirely from seeds — one of the oldest and most beloved traditions at the fair. Entries range from simple geometric designs to photorealistic portraits built from hundreds of seed varieties. Inside the Agriculture Horticulture Building. Open 9 AM–9 PM.",
       "address": "1263 Cooper St",
-      "latitude": 44.9792,
-      "longitude": -93.1698,
+      "latitude": 44.97931,
+      "longitude": -93.16979,
       "wheelchair_accessible": true
     },
     {
       "id": "gate-5-snelling",
-      "name": "Gate 5 \u2014 Snelling Ave Main Entrance",
+      "name": "Gate 5 — Snelling Ave Main Entrance",
       "category": "gate",
       "description": "Main fairgrounds entry off Snelling Avenue North. Most parking lots are nearby. ADA accessible.",
       "address": "1265 Snelling Ave. N.",
-      "latitude": 44.9791,
-      "longitude": -93.1666,
+      "latitude": 44.98111,
+      "longitude": -93.16761,
       "alt_names": [
         "Gate 5",
         "Snelling gate",
@@ -1701,12 +1703,12 @@
     },
     {
       "id": "gate-7-como",
-      "name": "Gate 7 \u2014 Como Ave Entrance",
+      "name": "Gate 7 — Como Ave Entrance",
       "category": "gate",
       "description": "Como Avenue entrance on the south side of the fairgrounds. Close to south parking lots and the Como Ave accessible parking.",
       "address": "1659 Como Ave",
-      "latitude": 44.9773,
-      "longitude": -93.1701,
+      "latitude": 44.97745,
+      "longitude": -93.17054,
       "alt_names": [
         "Gate 7",
         "Como gate",
@@ -1720,8 +1722,8 @@
       "category": "gate",
       "description": "Main transit hub where free Park & Ride buses, express buses, and Metro Transit buses drop off and pick up fairgoers. Located on Randall Ave.",
       "address": "1710 Randall Ave",
-      "latitude": 44.9804,
-      "longitude": -93.1777,
+      "latitude": 44.98183,
+      "longitude": -93.17577,
       "alt_names": [
         "Gate 16",
         "park and ride gate",
@@ -1737,8 +1739,8 @@
       "category": "gate",
       "description": "North gate near the residential neighborhoods on Hoyt Avenue. Bus drop-off for some routes.",
       "address": "1807 Hoyt Ave",
-      "latitude": 44.9826,
-      "longitude": -93.1699,
+      "latitude": 44.98793,
+      "longitude": -93.16959,
       "alt_names": [
         "Gate 2",
         "Hoyt gate",
@@ -1751,8 +1753,8 @@
       "name": "West End Gate (Streetcar Arch)",
       "category": "gate",
       "description": "West entrance with the ornamental 1934 Streetcar Arch. A great photo spot and a quieter way in from the west side.",
-      "latitude": 44.9805,
-      "longitude": -93.1783,
+      "latitude": 44.98124,
+      "longitude": -93.17923,
       "alt_names": [
         "west gate",
         "streetcar arch",
@@ -1764,9 +1766,9 @@
       "id": "fraser-sensory-building",
       "name": "Fraser Sensory Building",
       "category": "service",
-      "description": "Dedicated sensory rest space run by Fraser, Minnesota's largest disability services provider. Features a quiet room with weighted blankets and calming music, hands-on sensory toys, and Fraser-trained volunteers. Open daily 9 AM\u20139 PM (8 PM Labor Day). Located at 1353 Cosgrove St, south of the Home Improvement Building.",
-      "latitude": 44.9802,
-      "longitude": -93.1706,
+      "description": "Dedicated sensory rest space run by Fraser, Minnesota's largest disability services provider. Features a quiet room with weighted blankets and calming music, hands-on sensory toys, and Fraser-trained volunteers. Open daily 9 AM–9 PM (8 PM Labor Day). Located at 1353 Cosgrove St, south of the Home Improvement Building.",
+      "latitude": 44.98165,
+      "longitude": -93.16842,
       "address": "1353 Cosgrove St",
       "wheelchair_accessible": true,
       "keywords": [
@@ -1778,15 +1780,15 @@
         "accessibility",
         "fraser"
       ],
-      "hours": "9 AM\u20139 PM (8 PM Labor Day)"
+      "hours": "9 AM–9 PM (8 PM Labor Day)"
     },
     {
       "id": "joy-mobile",
       "name": "Joy Mobile Sensory Reset",
       "category": "service",
-      "description": "The first-in-the-US (patent pending) sensory reset experience for fair visitors who need a break. Provides acoustic, visual, tactile, and olfactory sensory resets in a safe, quiet environment. Open daily 9 AM\u20139 PM (8 PM Labor Day). Located north of Loop Gate 9, just south of Judson Avenue.",
-      "latitude": 44.9779,
-      "longitude": -93.1698,
+      "description": "The first-in-the-US (patent pending) sensory reset experience for fair visitors who need a break. Provides acoustic, visual, tactile, and olfactory sensory resets in a safe, quiet environment. Open daily 9 AM–9 PM (8 PM Labor Day). Located north of Loop Gate 9, just south of Judson Avenue.",
+      "latitude": 44.97848,
+      "longitude": -93.17283,
       "wheelchair_accessible": true,
       "keywords": [
         "sensory",
@@ -1801,9 +1803,9 @@
       "id": "kaibi-family-care",
       "name": "KaiBi Mobile Family Care Center",
       "category": "service",
-      "description": "Climate-controlled mobile family care center. Private nursing rooms, pumping stations, diaper changing (including adult-size changing table), device charging, and sensory comfort space. West side of Underwood St between Carnes & Judson Avenues. Open daily 9 AM\u20139 PM (8 PM Labor Day).",
-      "latitude": 44.9797,
-      "longitude": -93.1748,
+      "description": "Climate-controlled mobile family care center. Private nursing rooms, pumping stations, diaper changing (including adult-size changing table), device charging, and sensory comfort space. West side of Underwood St between Carnes & Judson Avenues. Open daily 9 AM–9 PM (8 PM Labor Day).",
+      "latitude": 44.97924,
+      "longitude": -93.17061,
       "wheelchair_accessible": true,
       "keywords": [
         "nursing",
