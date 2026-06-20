@@ -190,7 +190,7 @@ class Persona {
     color: FairColors.dirtBrown,
     searchHints: [
       'Parking lots',
-      'Gate 1',
+      'Gate 5',
       'Gate 9',
       'Paid parking',
       'Handicap parking',

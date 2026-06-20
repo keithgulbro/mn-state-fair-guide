@@ -53,7 +53,7 @@
       "id": "warner-coliseum",
       "name": "Lee & Rose Warner Coliseum",
       "category": "livestock",
-      "description": "Built in 1950, this is where the biggest livestock shows and horse competitions happen. Seats over 5,000 people.",
+      "description": "Built in 1951, this is where the biggest livestock shows and horse competitions happen. Seats over 5,000 people.",
       "address": "1784 Judson Ave",
       "latitude": 44.97815,
       "longitude": -93.17444,
@@ -185,7 +185,7 @@
       "id": "christensen-pavilion",
       "name": "Robert A. Christensen Pavilion",
       "category": "livestock",
-      "description": "Built in 1935 as the Swine Barn, this pavilion houses pigs and goats for fair competitions. 4-H MN Junior Barrow Classic (swine) runs Aug 31–Sep 3 in the West Ring; open class swine uses the East Ring. The 'World's Largest Boar' display is nearby. FFA and 4-H dairy & meat goats also show here in the first four fair days.",
+      "description": "Completed in 1936 as the Swine Barn, this pavilion houses pigs and goats for fair competitions. 4-H MN Junior Barrow Classic (swine) runs Aug 31–Sep 3 in the West Ring; open class swine uses the East Ring. The 'World's Largest Boar' display is nearby. FFA and 4-H dairy & meat goats also show here in the first four fair days.",
       "address": "1227 Stevens St",
       "latitude": 44.97809,
       "longitude": -93.178,
@@ -1797,7 +1797,8 @@
         "family",
         "quiet",
         "accessibility"
-      ]
+      ],
+      "nursing_room": true
     }
   ]
 }

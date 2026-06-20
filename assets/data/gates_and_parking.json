@@ -69,7 +69,7 @@
       "longitude": -93.17052,
       "type": "rideshare",
       "accessible": true,
-      "description": "Designated drop-off and pick-up area for Uber, Lyft, and taxis off Como Avenue."
+      "description": "Designated drop-off and pick-up area for Uber and Lyft off Como Avenue."
     },
     {
       "id": "west-end-gate",
