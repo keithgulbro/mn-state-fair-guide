@@ -7,8 +7,8 @@
       "https://www.mnstatefair.org/get-involved/parade/",
       "https://www.mnstatefair.org/animals/cattle/"
     ],
-    "scrape_date": "2026-05-20",
-    "notes": "Grandstand 2026 concert lineup announced Nov 17, 2025. Daily events schedule patterned on 2025 (the 2026 schedule was not yet published as of scrape date \u2014 official site says 'has not yet been updated for 2026'). Animal judging dates approximated from the 2025 schedule with date shift; verify against official competition books closer to fair time."
+    "scrape_date": "2026-06-13",
+    "notes": "Grandstand 2026 concert lineup announced Nov 17, 2025. Daily events schedule patterned on 2025 (the 2026 schedule was not yet published as of scrape date \u2014 official site says 'has not yet been updated for 2026'). Animal judging dates approximated from the 2025 schedule with date shift; verify against official competition books closer to fair time. 2026-06-13: fresh-eyes data QA pass applied 1 corrections 2026-06-14: set all Grandstand concert ticket_url to the official Etix hub (etix.com/ticket/v/8597) \u2014 the Fair routes every show through one hub; no per-show deep links are published."
   },
   "events": [
     {
@@ -22,7 +22,7 @@
       "description": "Bonnie Raitt brings her bluesy slide guitar and Grammy-winning vocals to open the 2026 Grandstand season. Special guest: Jon Cleary & The Absolute Monster Gentlemen.",
       "free_or_ticketed": "ticketed",
       "ticket_price_range": "$46 - $99.25",
-      "ticket_url": "https://www.etix.com/ticket/p/mnstatefair-bonnie-raitt"
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "concert-weird-al",
@@ -34,7 +34,8 @@
       "location_building_id": "grandstand",
       "description": "Parody-music legend Weird Al brings his Bigger & Weirder Tour to the Grandstand. Special guest: Puddles Pity Party.",
       "free_or_ticketed": "ticketed",
-      "ticket_price_range": "$54 - $89.25"
+      "ticket_price_range": "$54 - $89.25",
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "concert-jimmy-jam-terry-lewis",
@@ -46,7 +47,8 @@
       "location_building_id": "grandstand",
       "description": "Minneapolis-born hitmakers Jimmy Jam & Terry Lewis come home for a Minneapolis Sound celebration with special guests.",
       "free_or_ticketed": "ticketed",
-      "ticket_price_range": "$64 - $98.75"
+      "ticket_price_range": "$64 - $98.75",
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "concert-sierra-ferrell",
@@ -58,7 +60,8 @@
       "location_building_id": "grandstand",
       "description": "Americana favorite Sierra Ferrell headlines The Current's Music On-A-Stick Show.",
       "free_or_ticketed": "ticketed",
-      "ticket_price_range": "$46 - $99.25"
+      "ticket_price_range": "$46 - $99.25",
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "concert-tommy-james",
@@ -71,7 +74,8 @@
       "description": "Classic '60s hitmakers Tommy James & The Shondells co-headline with Herman's Hermits starring Peter Noone.",
       "free_or_ticketed": "ticketed",
       "ticket_price_range": "$33 - $53.75",
-      "title": "Tommy James & The Shondells with Herman's Hermits starring Peter Noone"
+      "title": "Tommy James & The Shondells with Herman's Hermits starring Peter Noone",
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "concert-rod-stewart",
@@ -83,7 +87,8 @@
       "location_building_id": "grandstand",
       "description": "Rock legend Rod Stewart performs his hits with special guest Richard Marx.",
       "free_or_ticketed": "ticketed",
-      "ticket_price_range": "$86 - $184.75"
+      "ticket_price_range": "$86 - $184.75",
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "concert-ajr",
@@ -95,7 +100,8 @@
       "location_building_id": "grandstand",
       "description": "Pop trio AJR brings their cinematic indie pop show with special guests Quinn XCII and Avery Cochrane.",
       "free_or_ticketed": "ticketed",
-      "ticket_price_range": "$49.50 - $105.75"
+      "ticket_price_range": "$49.50 - $105.75",
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "concert-brad-paisley",
@@ -107,7 +113,8 @@
       "location_building_id": "grandstand",
       "description": "Country star Brad Paisley headlines with special guest Avery Anna. Pit tickets available.",
       "free_or_ticketed": "ticketed",
-      "ticket_price_range": "$52 - $113.75"
+      "ticket_price_range": "$52 - $113.75",
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "concert-hardy",
@@ -119,7 +126,8 @@
       "location_building_id": "grandstand",
       "description": "Country-rock star HARDY brings his hard-edged sound to the Grandstand with special guest McCoy Moore.",
       "free_or_ticketed": "ticketed",
-      "ticket_price_range": "$62 - $133.75"
+      "ticket_price_range": "$62 - $133.75",
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "concert-tlc-salt-n-pepa",
@@ -132,7 +140,8 @@
       "description": "Three legendary R&B and hip-hop acts on one stage: TLC, Salt-N-Pepa, and En Vogue. IT'S ICONIC.",
       "free_or_ticketed": "ticketed",
       "ticket_price_range": "$59 - $127.75",
-      "sold_out": true
+      "sold_out": true,
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "amateur-talent-finals",
@@ -1180,7 +1189,8 @@
       "end_time": "17:00",
       "category": "concert",
       "free_or_ticketed": "ticketed",
-      "name": "CeCe Winans: More Than This World Tour"
+      "name": "CeCe Winans: More Than This World Tour",
+      "ticket_url": "https://www.etix.com/ticket/v/8597?partner_id=4584"
     },
     {
       "id": "aisle-of-breeds",
@@ -1801,7 +1811,7 @@
       "end_time": "21:00",
       "recurrence": "daily",
       "recurrence_end": "2026-09-07",
-      "location_building_id": "creative-activities-building",
+      "location_building_id": "creative-activities",
       "description": "8,000+ items on display including award-winning quilts, baked goods, canned and preserved foods, needlecraft, woodworking, handcrafts, and garment making. One of the largest competitive exhibitions at the fair. Free with fair admission.",
       "free_or_ticketed": "free",
       "keywords": [

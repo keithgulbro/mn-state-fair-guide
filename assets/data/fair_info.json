@@ -8,8 +8,8 @@
       "https://www.mnstatefair.org/get-here/",
       "https://www.mnstatefair.org/faq/admission-and-discounts"
     ],
-    "scrape_date": "2026-06-01",
-    "notes": "All prices confirmed from mnstatefair.org/tickets/admission-tickets and mnstatefair.org/discounts. Official mailing address is St. Paul, MN 55108 (per mnstatefair.org/about/contact-us) \u2014 the fairgrounds straddle the Falcon Heights/St. Paul border but official correspondence uses St. Paul. Opening Day discount pricing added from mnstatefair.org/discounts."
+    "scrape_date": "2026-06-13",
+    "notes": "All prices confirmed from mnstatefair.org/tickets/admission-tickets and mnstatefair.org/discounts. Official mailing address is St. Paul, MN 55108 (per mnstatefair.org/about/contact-us) — the fairgrounds straddle the Falcon Heights/St. Paul border but official correspondence uses St. Paul. Opening Day discount pricing added from mnstatefair.org/discounts. 2026-06-13: fresh-eyes QA — corrected HomeTown Mobility scooter rental to $80/day per official Accessibility Guide."
   },
   "name": "Minnesota State Fair",
   "tagline": "The Great Minnesota Get-Together",
@@ -109,7 +109,7 @@
       "applies_to_dates": [
         "2026-08-27"
       ],
-      "note": "Opening Day discount \u2014 confirmed on mnstatefair.org/discounts"
+      "note": "Opening Day discount — confirmed on mnstatefair.org/discounts"
     }
   },
   "parking": {
@@ -135,8 +135,8 @@
       "url": "https://www.mnstatefair.org/guides/accessibility/parking"
     },
     "motorcycle": {
-      "location": "Como Avenue near International Institute",
-      "cost": "Fee charged"
+      "location": "Como Avenue near International Institute (south side)",
+      "cost": "$15/day (opens 6 a.m.; no overnight parking)"
     },
     "bike_corrals": {
       "count": 3,
@@ -249,12 +249,12 @@
     "mobility_rentals": {
       "provider": "HomeTown Mobility",
       "phone": "(712) 938-2029",
-      "scooter_per_day": 75,
+      "scooter_per_day": 80,
       "wheelchair_per_day": 30,
       "single_stroller_per_day": 20,
       "double_stroller_per_day": 25,
       "wagon_per_day": 20,
-      "reservation_tip": "Advance reservations free; phone reservations $5 fee",
+      "reservation_tip": "Online reservations are free; phone reservations have a $10 call-in fee. Cancel 48+ hours ahead for a refund less a $5 fee.",
       "kiosk_gates": [
         2,
         5,
@@ -262,12 +262,12 @@
         16,
         18
       ],
-      "hours": "7 AM\u201311 PM (9 PM Labor Day)"
+      "hours": "7 AM–11 PM (9 PM Labor Day)"
     },
     "sensory_resources": {
       "fraser_sensory_building": {
         "address": "1353 Cosgrove St",
-        "hours": "9 AM\u20139 PM daily (8 PM Labor Day)",
+        "hours": "9 AM–9 PM daily (8 PM Labor Day)",
         "features": [
           "quiet room",
           "weighted blankets",
@@ -278,18 +278,18 @@
       },
       "joy_mobile": {
         "location": "North of Loop Gate 9, just south of Judson Avenue",
-        "hours": "9 AM\u20139 PM daily (8 PM Labor Day)",
+        "hours": "9 AM–9 PM daily (8 PM Labor Day)",
         "description": "Acoustic, visual, tactile, and olfactory sensory resets"
       },
       "sensory_friendly_morning": {
         "date": "2026-08-31",
-        "kidway_hours": "9\u201311 AM",
-        "midway_hours": "10 AM\u2013noon",
+        "kidway_hours": "9–11 AM",
+        "midway_hours": "10 AM–noon",
         "description": "Reduced lights, sounds, and non-safety announcements"
       }
     },
     "asl_services": {
-      "daily_hours": "9 AM\u20137 PM",
+      "daily_hours": "9 AM–7 PM",
       "contact": "accessibility@mnstatefair.org",
       "phone": "651-288-4448",
       "grandstand_advance_notice": "14+ days",
@@ -306,8 +306,8 @@
       "note": "First-come basis, disability certificate or plates required"
     },
     "accessible_trolley": {
-      "route": "Dan Patch Ave \u2192 Cooper \u2192 Randall \u2192 Underwood \u2192 Murphy \u2192 Cosgrove loop",
-      "hours": "9 AM\u20138 PM (no service 2\u20133 PM during parade)",
+      "route": "Dan Patch Ave → Cooper → Randall → Underwood → Murphy → Cosgrove loop",
+      "hours": "9 AM–8 PM (no service 2–3 PM during parade)",
       "note": "One of two main trolleys is ADA accessible"
     }
   },

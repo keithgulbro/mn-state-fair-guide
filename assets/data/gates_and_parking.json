@@ -271,7 +271,7 @@
       "note": "Use the designated rideshare lot on Como Ave for fastest pickup."
     },
     "taxi": {
-      "drop_off_location_id": "uber-lyft-lot",
+      "drop_off_location_id": "loop-gate-9",
       "note": "Same lot as rideshare."
     }
   }
