@@ -229,10 +229,11 @@ class AssistantTurnCard extends ConsumerWidget {
   }
 
   void _handoffToMap(BuildContext context, Building b) {
-    // Route through the spotlight query param so the map screen renders the
-    // single building (footprint + highlighted pin) and the back stack is
-    // preserved (push, not go).
-    context.push('/map?focus=${b.id}');
+    // Switch the Map shell branch in place via go(). Pushing the /map branch
+    // route re-instantiates the StatefulShellRoute and duplicates its
+    // per-branch navigator GlobalKeys (a keyReservation crash); go() spotlights
+    // the building via the focus query param and keeps the nav bar in sync.
+    context.go('/map?focus=${b.id}');
   }
 
   Widget _actionChip(BuildContext context, AssistantAction a) {

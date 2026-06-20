@@ -72,6 +72,21 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('assistant show-on-map (go to /map?focus=) does not crash',
+      (tester) async {
+    await pumpApp(tester);
+    final context = tester.element(find.byType(NavigationBar));
+    // This is what the Ask "show on map" action now does. Pushing this
+    // shell-branch route instead re-instantiated the StatefulShellRoute and
+    // duplicated its per-branch navigator GlobalKeys (keyReservation crash).
+    GoRouter.of(context).go('/map?focus=grandstand');
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(tester.takeException(), isNull);
+    expect(find.byType(NavigationBar), findsOneWidget); // still one shell
+  });
+
   testWidgets('/directory?q= deep link seeds the search box', (tester) async {
     await pumpApp(tester);
     final context = tester.element(find.byType(NavigationBar));

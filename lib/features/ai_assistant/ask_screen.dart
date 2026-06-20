@@ -213,11 +213,14 @@ class _AskScreenState extends ConsumerState<AskScreen> {
     switch (a.kind) {
       case 'show_on_map':
         final id = a.targetId;
-        // Push (not go) so the back gesture returns to the Ask screen.
+        // Use go() to switch the Map shell branch in place. Pushing the /map
+        // branch route onto the root navigator re-instantiates the whole
+        // StatefulShellRoute, duplicating its per-branch navigator GlobalKeys
+        // (a "keyReservation.contains(key)" crash) and detaching the nav bar.
         if (id != null) {
-          context.push('/map?focus=$id');
+          context.go('/map?focus=$id');
         } else {
-          context.push('/map');
+          context.go('/map');
         }
       case 'open_directions':
         final loc = a.location;
