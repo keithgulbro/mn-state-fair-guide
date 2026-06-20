@@ -55,6 +55,9 @@ final conversationProvider =
   return ConversationNotifier();
 });
 
-/// User-controlled toggle: should the assistant speak its replies aloud
-/// when the input came from voice? Defaults to on.
+/// Session toggle (the Ask header mute button): should the assistant speak
+/// its replies aloud for VOICE input? Defaults to on — if you spoke to the
+/// app, you expect a spoken answer. Typed input only speaks when the
+/// persisted "always read answers aloud" setting (alwaysAutoSpeak) is on, so
+/// Deaf and typing users get no audio by default. See ask_screen `_submit`.
 final ttsEnabledProvider = StateProvider<bool>((ref) => true);

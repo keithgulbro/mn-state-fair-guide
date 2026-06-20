@@ -78,6 +78,13 @@ class QuickFilter {
 /// order they appear in the UI — most-tapped first.
 const List<QuickFilter> kQuickFilters = [
   QuickFilter(
+    id: 'my-saved',
+    label: 'My saved',
+    emoji: '⭐',
+    query: '',
+    kinds: null,
+  ),
+  QuickFilter(
     id: 'on-a-stick',
     label: 'On a stick',
     emoji: '🍢',

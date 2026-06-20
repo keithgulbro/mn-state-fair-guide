@@ -58,6 +58,10 @@ class DetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final p = _payload;
+    // Watch the fair data once for the whole detail screen and thread the
+    // resolved snapshot into each body, instead of each body watching the
+    // provider independently.
+    final data = ref.watch(fairDataProvider).valueOrNull;
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
       body: SafeArea(
@@ -70,6 +74,7 @@ class DetailScreen extends ConsumerWidget {
               elevation: 0,
               surfaceTintColor: Colors.transparent,
               leading: IconButton(
+                tooltip: 'Back',
                 icon: const Icon(Symbols.arrow_back_rounded),
                 onPressed: () => Navigator.of(context).maybePop(),
               ),
@@ -77,7 +82,8 @@ class DetailScreen extends ConsumerWidget {
                 Consumer(builder: (context, ref, _) {
                   final fav = ref.watch(favoritesProvider).contains(_id);
                   return IconButton(
-                    tooltip: fav ? 'Remove from my day' : 'Add to my day',
+                    tooltip:
+                        fav ? 'Remove from favorites' : 'Add to favorites',
                     icon: Icon(
                       fav ? Symbols.star_rounded : Symbols.star_outline_rounded,
                       color: fav
@@ -93,7 +99,7 @@ class DetailScreen extends ConsumerWidget {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
               sliver: SliverList.list(
-                children: _bodyFor(context, ref, p),
+                children: _bodyFor(context, ref, p, data),
               ),
             ),
           ],
@@ -102,16 +108,29 @@ class DetailScreen extends ConsumerWidget {
     );
   }
 
-  List<Widget> _bodyFor(BuildContext context, WidgetRef ref, Object p) {
+  List<Widget> _bodyFor(
+      BuildContext context, WidgetRef ref, Object p, FairData? data) {
     if (p is Building) return _BuildingBody(building: p).build(context, ref);
-    if (p is Vendor) return _VendorBody(vendor: p).build(context, ref);
-    if (p is FairEvent) return _EventBody(event: p, id: _id).build(context, ref);
-    if (p is NewFood) return _NewFoodBody(food: p).build(context, ref);
-    if (p is MenuItem) return _MenuItemBody(item: p, vendorId: hit?.vendorId).build(context, ref);
+    if (p is Vendor) return _VendorBody(vendor: p, data: data).build(context, ref);
+    if (p is FairEvent) {
+      return _EventBody(event: p, id: _id, data: data).build(context, ref);
+    }
+    if (p is NewFood) return _NewFoodBody(food: p, data: data).build(context, ref);
+    if (p is MenuItem) {
+      return _MenuItemBody(item: p, vendorId: hit?.vendorId, data: data)
+          .build(context, ref);
+    }
     return [
       const Text('No details available for this item yet.'),
     ];
   }
+}
+
+/// Navigate to the map, spotlighting [focusId] (a building or vendor id) when
+/// known so the listing's "show on map" lands on just that venue + you,
+/// instead of the full sea of pins.
+void _navigateToMap(BuildContext context, String? focusId) {
+  GoRouter.of(context).push(focusId == null ? '/map' : '/map?focus=$focusId');
 }
 
 // ---------------------------------------------------------------------------
@@ -124,8 +143,7 @@ class _BuildingBody {
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final data = ref.watch(fairDataProvider).valueOrNull;
-    final nearby = data == null ? <Vendor>[] : _nearbyVendors(data, building);
+    final nearby = ref.watch(nearbyVendorsProvider(building.id));
 
     return [
       Text(building.name, style: theme.textTheme.displaySmall),
@@ -162,7 +180,7 @@ class _BuildingBody {
             child: FairButton.primary(
               label: 'Show on map',
               icon: Symbols.map_rounded,
-              onPressed: () => GoRouter.of(context).go('/map'),
+              onPressed: () => _navigateToMap(context, building.id),
             ),
           ),
           const SizedBox(width: 12),
@@ -200,15 +218,6 @@ class _BuildingBody {
       _SuggestBuildingUpdateButton(building: building),
     ];
   }
-
-  List<Vendor> _nearbyVendors(FairData data, Building b) {
-    final dist = Distance();
-    final scored = data.vendors
-        .map((v) => (v: v, d: dist.distance(b.location, v.location)))
-        .toList()
-      ..sort((a, b) => a.d.compareTo(b.d));
-    return scored.take(5).map((r) => r.v).toList(growable: false);
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -216,12 +225,13 @@ class _BuildingBody {
 // ---------------------------------------------------------------------------
 
 class _VendorBody {
-  _VendorBody({required this.vendor});
+  _VendorBody({required this.vendor, required this.data});
   final Vendor vendor;
+  final FairData? data;
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final data = ref.watch(fairDataProvider).valueOrNull;
+    final data = this.data;
     final nearest = data != null && vendor.nearestBuildingId != null
         ? data.buildingById[vendor.nearestBuildingId!]
         : null;
@@ -294,7 +304,7 @@ class _VendorBody {
             child: FairButton.primary(
               label: 'Show on map',
               icon: Symbols.map_rounded,
-              onPressed: () => GoRouter.of(context).go('/map'),
+              onPressed: () => _navigateToMap(context, vendor.id),
             ),
           ),
           const SizedBox(width: 12),
@@ -453,13 +463,14 @@ class _SuggestBuildingUpdateButton extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _EventBody {
-  _EventBody({required this.event, required this.id});
+  _EventBody({required this.event, required this.id, required this.data});
   final FairEvent event;
   final String id;
+  final FairData? data;
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final data = ref.watch(fairDataProvider).valueOrNull;
+    final data = this.data;
     final building = event.buildingId != null && data != null
         ? data.buildingById[event.buildingId!]
         : null;
@@ -534,7 +545,7 @@ class _EventBody {
           children: [
             Expanded(
               child: FairButton.primary(
-                label: fav ? 'Saved to my day' : 'Add to my day',
+                label: fav ? 'Remove from favorites' : 'Add to favorites',
                 icon: fav
                     ? Symbols.star_rounded
                     : Symbols.star_outline_rounded,
@@ -554,6 +565,14 @@ class _EventBody {
           ],
         );
       }),
+      if (event.buildingId != null) ...[
+        const SizedBox(height: 12),
+        FairButton.secondary(
+          label: 'Show on map',
+          icon: Symbols.map_rounded,
+          onPressed: () => _navigateToMap(context, event.buildingId),
+        ),
+      ],
     ];
   }
 
@@ -592,12 +611,12 @@ class _EventBody {
 // ---------------------------------------------------------------------------
 
 class _NewFoodBody {
-  _NewFoodBody({required this.food});
+  _NewFoodBody({required this.food, required this.data});
   final NewFood food;
+  final FairData? data;
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final data = ref.watch(fairDataProvider).valueOrNull;
     final vendor = data?.vendorById[food.vendorId];
 
     return [
@@ -639,7 +658,7 @@ class _NewFoodBody {
         FairButton.primary(
           label: 'Find the vendor',
           icon: Symbols.map_rounded,
-          onPressed: () => GoRouter.of(context).go('/map'),
+          onPressed: () => _navigateToMap(context, food.vendorId),
         ),
       ] else
         FairCard.flat(
@@ -656,13 +675,13 @@ class _NewFoodBody {
 // ---------------------------------------------------------------------------
 
 class _MenuItemBody {
-  _MenuItemBody({required this.item, required this.vendorId});
+  _MenuItemBody({required this.item, required this.vendorId, required this.data});
   final MenuItem item;
   final String? vendorId;
+  final FairData? data;
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final data = ref.watch(fairDataProvider).valueOrNull;
     final vendor = vendorId != null ? data?.vendorById[vendorId!] : null;
 
     return [
@@ -711,7 +730,7 @@ class _MenuItemBody {
       FairButton.primary(
         label: 'Show on map',
         icon: Symbols.map_rounded,
-        onPressed: () => GoRouter.of(context).go('/map'),
+        onPressed: () => _navigateToMap(context, vendorId),
       ),
     ];
   }

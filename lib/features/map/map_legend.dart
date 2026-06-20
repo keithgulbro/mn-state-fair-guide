@@ -73,15 +73,19 @@ class _MapLegendState extends State<MapLegend>
                     ),
                   ),
                   const Spacer(),
-                  InkResponse(
-                    radius: 18,
-                    onTap: () => setState(() => _open = false),
-                    child: const Padding(
-                      padding: EdgeInsets.all(6),
-                      child: Icon(
-                        Symbols.close_rounded,
-                        size: 16,
-                        color: FairColors.slate600,
+                  Semantics(
+                    button: true,
+                    label: 'Close map legend',
+                    child: InkResponse(
+                      radius: 18,
+                      onTap: () => setState(() => _open = false),
+                      child: const Padding(
+                        padding: EdgeInsets.all(6),
+                        child: Icon(
+                          Symbols.close_rounded,
+                          size: 16,
+                          color: FairColors.slate600,
+                        ),
                       ),
                     ),
                   ),
@@ -98,7 +102,9 @@ class _MapLegendState extends State<MapLegend>
                   final c = visible[i];
                   return Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 5),
+                      horizontal: 12,
+                      vertical: 5,
+                    ),
                     child: Row(
                       children: [
                         // Color disc + icon (mini version of the pin)
@@ -108,12 +114,12 @@ class _MapLegendState extends State<MapLegend>
                           decoration: BoxDecoration(
                             color: c.color,
                             shape: BoxShape.circle,
-                            border:
-                                Border.all(color: Colors.white, width: 1.5),
+                            border: Border.all(color: Colors.white, width: 1.5),
                             boxShadow: [
                               BoxShadow(
-                                color: FairColors.slate900
-                                    .withValues(alpha: 0.18),
+                                color: FairColors.slate900.withValues(
+                                  alpha: 0.18,
+                                ),
                                 blurRadius: 2,
                                 offset: const Offset(0, 1),
                               ),
@@ -143,48 +149,51 @@ class _MapLegendState extends State<MapLegend>
     }
 
     // Collapsed: pill button with key icon + small swatch row.
-    return Material(
-      color: Colors.white.withValues(alpha: 0.96),
-      borderRadius: BorderRadius.circular(999),
-      elevation: 0,
-      child: InkWell(
+    return Semantics(
+      button: true,
+      label: 'Show map legend',
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.96),
         borderRadius: BorderRadius.circular(999),
-        onTap: () => setState(() => _open = true),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: scheme.outlineVariant),
-            boxShadow: [
-              BoxShadow(
-                color: FairColors.slate900.withValues(alpha: 0.10),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Symbols.list_alt_rounded,
-                size: 16,
-                color: FairColors.slate700,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                'Key',
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: FairColors.slate900,
-                  fontWeight: FontWeight.w700,
+        elevation: 0,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(999),
+          onTap: () => setState(() => _open = true),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: scheme.outlineVariant),
+              boxShadow: [
+                BoxShadow(
+                  color: FairColors.slate900.withValues(alpha: 0.10),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
                 ),
-              ),
-              if (visible.isNotEmpty) ...[
-                const SizedBox(width: 8),
-                _SwatchRow(
-                    categories: visible.take(5).toList()),
               ],
-            ],
+            ),
+            padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Symbols.list_alt_rounded,
+                  size: 16,
+                  color: FairColors.slate700,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  'Key',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: FairColors.slate900,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (visible.isNotEmpty) ...[
+                  const SizedBox(width: 8),
+                  _SwatchRow(categories: visible.take(5).toList()),
+                ],
+              ],
+            ),
           ),
         ),
       ),

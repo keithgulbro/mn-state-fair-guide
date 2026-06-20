@@ -340,6 +340,30 @@ void main() {
       expect(result.kind, IntentKind.restBreak);
     });
 
+    test('distress / quiet-space phrasing routes to restBreak', () {
+      // The restBreak resolver already surfaces quiet/sensory spaces, but the
+      // routing regex used to only match "sit/rest/tired/bench". A panicking,
+      // overstimulated, or ESL visitor types the words below — they must reach
+      // the same lifeline, not fall through to the search-instead fallback.
+      for (final phrase in const [
+        "i'm overwhelmed",
+        'where is a quiet space',
+        'it is too loud',
+        'too many people',
+        'i need somewhere quiet',
+        'i feel a panic attack',
+        'sensory room',
+        'i need to calm down',
+      ]) {
+        final result = engine.resolve(
+          phrase,
+          userLocation: FairConstants.fairCenter,
+        );
+        expect(result.kind, IntentKind.restBreak,
+            reason: '"$phrase" should route to restBreak');
+      }
+    });
+
     test('proximity sort changes the winner when user location moves', () {
       // From the Grandstand corner, the "far" Sweet Martha's at the
       // Grandstand should now be the closest. This guards against a

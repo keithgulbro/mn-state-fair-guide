@@ -11,8 +11,11 @@ import 'package:material_symbols_icons/symbols.dart';
 ///   - Ask     : voice/text AI guide ("how do I get to Sweet Martha's?")
 ///   - Today   : today's events, concerts, special days
 class FairShell extends StatelessWidget {
-  const FairShell({super.key, required this.child});
-  final Widget child;
+  const FairShell({super.key, required this.navigationShell});
+
+  /// The shell created by [StatefulShellRoute.indexedStack]; it owns the
+  /// per-branch Navigator stacks and the currently displayed branch.
+  final StatefulNavigationShell navigationShell;
 
   static const _destinations = <_Dest>[
     _Dest('/', 'Home', Symbols.cottage_rounded, Symbols.cottage_rounded),
@@ -27,21 +30,17 @@ class FairShell extends StatelessWidget {
     _Dest('/today', 'Today', Symbols.event_rounded, Symbols.event_rounded),
   ];
 
-  int _indexFor(BuildContext context) {
-    final loc = GoRouterState.of(context).uri.path;
-    return _destinations
-        .indexWhere((d) => loc == d.path || loc.startsWith('${d.path}/'))
-        .clamp(0, _destinations.length - 1);
-  }
-
   @override
   Widget build(BuildContext context) {
-    final idx = _indexFor(context);
     return Scaffold(
-      body: child,
+      body: navigationShell,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: idx,
-        onDestinationSelected: (i) => context.go(_destinations[i].path),
+        selectedIndex: navigationShell.currentIndex,
+        onDestinationSelected: (i) => navigationShell.goBranch(
+          i,
+          // Re-tapping the active tab pops it back to its branch root.
+          initialLocation: i == navigationShell.currentIndex,
+        ),
         destinations: [
           for (final d in _destinations)
             NavigationDestination(

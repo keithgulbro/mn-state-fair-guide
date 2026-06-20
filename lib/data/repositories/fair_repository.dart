@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../models/building.dart';
 import '../models/event.dart';
@@ -216,4 +217,22 @@ final fairRepositoryProvider = Provider<FairRepository>((ref) {
 final fairDataProvider = FutureProvider<FairData>((ref) async {
   final repo = ref.watch(fairRepositoryProvider);
   return repo.load();
+});
+
+/// The five nearest vendors to a building, computed once per building id and
+/// memoized by Riverpod so the detail screen doesn't re-run the Haversine
+/// sort on every rebuild. Returns an empty list until the data resolves or if
+/// the building id is unknown.
+final nearbyVendorsProvider =
+    Provider.family<List<Vendor>, String>((ref, buildingId) {
+  final data = ref.watch(fairDataProvider).valueOrNull;
+  if (data == null) return const [];
+  final building = data.buildingById[buildingId];
+  if (building == null) return const [];
+  final dist = const Distance();
+  final scored = data.vendors
+      .map((v) => (v: v, d: dist.distance(building.location, v.location)))
+      .toList()
+    ..sort((a, b) => a.d.compareTo(b.d));
+  return scored.take(5).map((r) => r.v).toList(growable: false);
 });

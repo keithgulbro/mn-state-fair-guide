@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/theme/fair_colors.dart';
+import '../../settings/preferences.dart';
 
 /// What the [VoiceButton] should look like right now.
 enum VoiceButtonMode { idle, listening, processing, disabled }
@@ -13,13 +15,14 @@ enum VoiceButtonMode { idle, listening, processing, disabled }
 /// Kept inside `lib/features/ai_assistant/` (not the shared widgets folder)
 /// because it is highly state-coupled — if the design agent later ships a
 /// canonical `AccessibleVoiceButton`, the assistant screen will swap to it.
-class VoiceButton extends StatefulWidget {
+class VoiceButton extends ConsumerStatefulWidget {
   const VoiceButton({
     super.key,
     required this.mode,
     required this.onTap,
     this.size = 144,
     this.semanticLabel = 'Ask the fair guide using your voice',
+    this.disabledLabel,
   });
 
   final VoiceButtonMode mode;
@@ -27,11 +30,16 @@ class VoiceButton extends StatefulWidget {
   final double size;
   final String semanticLabel;
 
+  /// When the button is in [VoiceButtonMode.disabled], the screen reader
+  /// announces this instead of [semanticLabel] so the user hears *why* the
+  /// mic is unavailable (e.g. "Microphone unavailable — type your question").
+  final String? disabledLabel;
+
   @override
-  State<VoiceButton> createState() => _VoiceButtonState();
+  ConsumerState<VoiceButton> createState() => _VoiceButtonState();
 }
 
-class _VoiceButtonState extends State<VoiceButton>
+class _VoiceButtonState extends ConsumerState<VoiceButton>
     with TickerProviderStateMixin {
   late final AnimationController _pulse;
   late final AnimationController _press;
@@ -49,20 +57,46 @@ class _VoiceButtonState extends State<VoiceButton>
       lowerBound: 0.0,
       upperBound: 0.08,
     );
+    // MediaQuery isn't safe to read in initState, so defer the initial pulse
+    // until the first frame, where [_syncPulse] can consult both the
+    // reduce-motion preference and MediaQuery.disableAnimations.
     if (widget.mode == VoiceButtonMode.listening) {
-      _pulse.repeat();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _syncPulse();
+      });
     }
+  }
+
+  /// True when motion should be suppressed (user reduce-motion preference or
+  /// the platform's disable-animations accessibility setting).
+  bool get _reduceMotion =>
+      ref.read(appPreferencesProvider).reduceMotion ||
+      MediaQuery.disableAnimationsOf(context);
+
+  /// Start or stop the ring pulse to match the current mode, honoring
+  /// reduce-motion. Safe to call from didUpdateWidget / didChangeDependencies
+  /// (context is valid there).
+  void _syncPulse() {
+    final shouldPulse =
+        widget.mode == VoiceButtonMode.listening && !_reduceMotion;
+    if (shouldPulse && !_pulse.isAnimating) {
+      _pulse.repeat();
+    } else if (!shouldPulse && _pulse.isAnimating) {
+      _pulse.stop();
+      _pulse.value = 0;
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncPulse();
   }
 
   @override
   void didUpdateWidget(covariant VoiceButton old) {
     super.didUpdateWidget(old);
-    if (widget.mode == VoiceButtonMode.listening && !_pulse.isAnimating) {
-      _pulse.repeat();
-    } else if (widget.mode != VoiceButtonMode.listening && _pulse.isAnimating) {
-      _pulse.stop();
-      _pulse.value = 0;
-    }
+    _syncPulse();
   }
 
   @override
@@ -113,15 +147,19 @@ class _VoiceButtonState extends State<VoiceButton>
     final iconColor = _icon(context);
     final disabled = widget.mode == VoiceButtonMode.disabled;
     final size = widget.size;
+    final reduceMotion = _reduceMotion;
+    final label = (disabled && widget.disabledLabel != null)
+        ? widget.disabledLabel!
+        : widget.semanticLabel;
 
     return Semantics(
       button: true,
       enabled: !disabled,
-      label: widget.semanticLabel,
+      label: label,
       child: GestureDetector(
-        onTapDown: (_) => _press.forward(),
-        onTapUp: (_) => _press.reverse(),
-        onTapCancel: () => _press.reverse(),
+        onTapDown: (_) => reduceMotion ? null : _press.forward(),
+        onTapUp: (_) => reduceMotion ? null : _press.reverse(),
+        onTapCancel: () => reduceMotion ? null : _press.reverse(),
         onTap: disabled ? null : widget.onTap,
         child: AnimatedBuilder(
           animation: Listenable.merge([_pulse, _press]),
@@ -133,8 +171,10 @@ class _VoiceButtonState extends State<VoiceButton>
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  // Pulsing concentric rings during listening.
-                  if (widget.mode == VoiceButtonMode.listening) ...[
+                  // Pulsing concentric rings during listening (suppressed
+                  // when the user has reduce-motion / disable-animations on).
+                  if (widget.mode == VoiceButtonMode.listening &&
+                      !reduceMotion) ...[
                     _ring(size, fill, _pulse.value),
                     _ring(size, fill, (_pulse.value + 0.33) % 1.0),
                     _ring(size, fill, (_pulse.value + 0.66) % 1.0),

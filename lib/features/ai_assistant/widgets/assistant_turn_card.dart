@@ -6,7 +6,6 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/theme/fair_colors.dart';
 import '../../../data/models/building.dart';
 import '../../../services/intent_engine.dart';
-import '../../map/map_focus.dart';
 import '../conversation_notifier.dart';
 
 /// A single chat exchange: the user's question + the assistant's answer
@@ -25,11 +24,17 @@ class AssistantTurnCard extends ConsumerWidget {
     required this.turn,
     required this.onAction,
     required this.onReadAgain,
+    this.ttsEnabled = true,
   });
 
   final ConversationTurn turn;
   final void Function(AssistantAction action) onAction;
   final VoidCallback onReadAgain;
+
+  /// Whether text-to-speech is on. When off, the "Read it again" control is
+  /// hidden (a Deaf or quiet-mode user has no use for it) while the timestamp
+  /// stays in place.
+  final bool ttsEnabled;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -120,6 +125,18 @@ class AssistantTurnCard extends ConsumerWidget {
                               baseStyle: theme.textTheme.bodyLarge,
                             ),
                           ),
+                          if (lowConfidence) ...[
+                            const SizedBox(width: 8),
+                            Tooltip(
+                              message:
+                                  'Not sure about this — try searching instead',
+                              child: Icon(
+                                Symbols.info_rounded,
+                                size: 16,
+                                color: FairColors.warning,
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                       if (singleBuilding != null) ...[
@@ -127,7 +144,7 @@ class AssistantTurnCard extends ConsumerWidget {
                         _ShowOnMapFollowUp(
                           building: singleBuilding,
                           onTap: () =>
-                              _handoffToMap(context, ref, singleBuilding),
+                              _handoffToMap(context, singleBuilding),
                         ),
                       ],
                       if (_visibleActions(result.actions, singleBuilding)
@@ -144,39 +161,50 @@ class AssistantTurnCard extends ConsumerWidget {
                         ),
                       ],
                       const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Semantics(
-                            button: true,
-                            label: 'Read the answer out loud again',
-                            child: TextButton.icon(
-                              onPressed: onReadAgain,
-                              icon: const Icon(
-                                Symbols.volume_up_rounded,
-                                size: 18,
-                              ),
-                              label: const Text('Read it again'),
-                              style: TextButton.styleFrom(
-                                foregroundColor: scheme.onSurfaceVariant,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 8,
+                      if (ttsEnabled)
+                        Row(
+                          children: [
+                            Semantics(
+                              button: true,
+                              label: 'Read the answer out loud again',
+                              child: TextButton.icon(
+                                onPressed: onReadAgain,
+                                icon: const Icon(
+                                  Symbols.volume_up_rounded,
+                                  size: 18,
                                 ),
-                                minimumSize: const Size(0, 48),
-                                tapTargetSize:
-                                    MaterialTapTargetSize.padded,
+                                label: const Text('Read it again'),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: scheme.onSurfaceVariant,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 8,
+                                  ),
+                                  minimumSize: const Size(0, 48),
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.padded,
+                                ),
                               ),
                             ),
-                          ),
-                          const Spacer(),
-                          Text(
+                            const Spacer(),
+                            Text(
+                              _formatTime(turn.timestamp),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        )
+                      else
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: Text(
                             _formatTime(turn.timestamp),
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: scheme.onSurfaceVariant,
                             ),
                           ),
-                        ],
-                      ),
+                        ),
                     ],
                   ),
                 ),
@@ -200,9 +228,11 @@ class AssistantTurnCard extends ConsumerWidget {
     return actions.where((a) => a.kind != 'show_on_map').toList();
   }
 
-  void _handoffToMap(BuildContext context, WidgetRef ref, Building b) {
-    ref.read(mapFocusProvider.notifier).focusBuilding(b);
-    context.go('/map');
+  void _handoffToMap(BuildContext context, Building b) {
+    // Route through the spotlight query param so the map screen renders the
+    // single building (footprint + highlighted pin) and the back stack is
+    // preserved (push, not go).
+    context.push('/map?focus=${b.id}');
   }
 
   Widget _actionChip(BuildContext context, AssistantAction a) {
