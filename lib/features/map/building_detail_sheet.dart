@@ -492,7 +492,7 @@ class _LivestockSection extends StatelessWidget {
             children: [
               Icon(Symbols.pets_rounded, size: 18, color: accent),
               const SizedBox(width: 8),
-              Text('Animals here',
+              Text(_title(exhibit.animalType),
                   style: theme.textTheme.titleSmall
                       ?.copyWith(fontWeight: FontWeight.w700)),
             ],
@@ -560,6 +560,36 @@ class _LivestockSection extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// A friendly panel title from the animal_type, e.g. "dairy cattle" ->
+  /// "Dairy Cattle", "chicken" -> "Chickens".
+  String _title(String animalType) {
+    if (animalType.isEmpty) return 'Animals here';
+    const display = {
+      'dairy cattle': 'Dairy Cattle',
+      'beef cattle': 'Beef Cattle',
+      'horse': 'Horses',
+      'sheep': 'Sheep',
+      'swine': 'Swine (Pigs)',
+      'dairy goat': 'Dairy Goats',
+      'goat': 'Meat & Fiber Goats',
+      'chicken': 'Chickens',
+      'waterfowl': 'Ducks & Geese',
+      'turkey': 'Turkeys',
+      'rabbit': 'Rabbits',
+      'pigeon': 'Pigeons & Doves',
+      'llama': 'Llamas & Alpacas',
+      'newborn': 'Newborn Animals',
+      'pets': 'Pets & Critters',
+    };
+    final key = animalType.toLowerCase();
+    if (display.containsKey(key)) return display[key]!;
+    // Title-case fallback for any unmapped type.
+    return key
+        .split(' ')
+        .map((w) => w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}')
+        .join(' ');
   }
 
   static const _mon = [
