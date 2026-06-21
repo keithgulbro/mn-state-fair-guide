@@ -134,6 +134,17 @@ void main() {
     expect(hasBarn, isTrue, reason: 'expected an animal barn in the results');
   });
 
+  test('animals are searchable by species and breed → their barn', () {
+    // The barn search haystacks are enriched with livestock animal types and
+    // breeds, so searching an animal leads to the right building.
+    for (final q in ['alpaca', 'ducks', 'chickens', 'turkey', 'rabbit']) {
+      final hits = index.search(q, limit: 10);
+      expect(hits.any((h) => h.kind == SearchHitKind.building), isTrue,
+          reason: 'query "$q" should surface a barn building; got '
+              '${hits.map((h) => h.title).toList()}');
+    }
+  });
+
   test('short precise query still requires every token', () {
     // "sweet cookies" should surface Sweet Martha's, not collapse to nothing
     // and not flood with unrelated "sweet"-only rows.

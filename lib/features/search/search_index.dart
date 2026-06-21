@@ -120,11 +120,26 @@ class SearchIndex {
     final docs = <_IndexedDoc>[];
 
     for (final b in data.buildings) {
+      // Fold in the animal types + breeds housed in this barn so a search for
+      // "alpaca", "duck", or "holstein" surfaces the right building (which
+      // opens to the "Animals here" panels).
+      final livestockTerms = (data.livestockByBuildingId[b.id] ?? const [])
+          .expand((e) => [
+                e.animalType,
+                e.id.replaceAll('-', ' '), // e.g. "ducks geese"
+                e.description,
+                ...e.breeds,
+              ])
+          .join(' ')
+          .toLowerCase();
+      final hay = livestockTerms.isEmpty
+          ? b.searchHaystack
+          : '${b.searchHaystack} $livestockTerms';
       docs.add(_IndexedDoc(
         id: 'building:${b.id}',
         kind: SearchHitKind.building,
-        haystack: b.searchHaystack,
-        tokens: _tokenize(b.searchHaystack),
+        haystack: hay,
+        tokens: _tokenize(hay),
         title: b.name,
         subtitle: _buildingSubtitle(b),
         categoryKey: b.category,
