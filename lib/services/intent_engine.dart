@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart';
 import '../core/constants/fair_constants.dart';
 import '../data/models/building.dart';
 import '../data/models/event.dart';
+import '../data/models/livestock_exhibit.dart';
 import '../data/models/new_food.dart';
 import '../data/models/vendor.dart';
 import '../data/repositories/fair_repository.dart';
@@ -75,6 +76,9 @@ enum IntentKind {
   /// "4-H" / "4H" / "youth exhibits" / "kids livestock" — routes to the
   /// 4-H Building and surfaces key 4-H events and shows.
   fourHInfo,
+  /// "What animals are at the fair" / "where are the chickens / cattle / sheep"
+  /// — surfaces the livestock exhibits (breeds, barn, judging) from the data.
+  animals,
   unknown,
 }
 
@@ -175,6 +179,7 @@ class IntentEngine {
     if (_isFourH(text)) return _resolveFourH(origin);
     if (_isParkingInfo(text)) return _resolveParkingInfo();
     if (_isBabyAnimals(text)) return _resolveBabyAnimals(origin);
+    if (_isAnimals(text)) return _resolveAnimals(text, origin);
     if (_isRestBreak(text)) return _resolveRestBreak(origin);
     if (_isScooterRental(text)) return _resolveScooterRental(origin);
     if (_isStrollerParking(text)) return _resolveStrollerParking();
@@ -491,6 +496,35 @@ class IntentEngine {
     caseSensitive: false,
   );
   bool _isFourH(String t) => _fourHRe.hasMatch(t);
+
+  /// General animal/livestock queries — "what animals are here", "where are
+  /// the cattle/sheep/chickens", "<species> barn/show/breeds". Bare
+  /// food-ambiguous words (pig, chicken, duck, turkey) only match with viewing
+  /// context (where/see/find/barn/show) so "pork chop" / "corn dog" don't.
+  static final RegExp _animalsRe = RegExp(
+    r'\b(what\s+animals|see\s+(the\s+)?animals|animal\s+barns?|livestock|'
+    r'petting\s*zoo|'
+    r'(where|see|find)\b[\w\s]{0,18}\b(cattle|cows?|horses?|sheep|lambs?|'
+    r'goats?|pigs?|swine|hogs?|chickens?|hens?|roosters?|ducks?|geese|goose|'
+    r'turkeys?|rabbits?|bunn(y|ies)|llamas?|alpacas?|pigeons?|poultry)\b|'
+    r'(cattle|horse|sheep|goat|swine|poultry|rabbit|llama|alpaca|chicken|'
+    r'duck|turkey|pigeon)s?\s+(show|judging|breeds?|exhibit)|'
+    r'\b(horses?|alpacas?|llamas?|cattle|sheep|rabbits?|bunn(y|ies))\b)',
+    caseSensitive: false,
+  );
+
+  bool _isAnimals(String t) {
+    // "where's the <X> barn" / "find the cattle barn" is a building-locate
+    // query — let it fall through to the building finder, not the animals
+    // roundup. (Text is normalized, so apostrophes are already stripped.)
+    final barnLocate = t.contains('barn') &&
+        (t.contains('where') ||
+            t.contains('find') ||
+            t.contains('locate') ||
+            t.contains('direction') ||
+            t.contains('take me to'));
+    return !barnLocate && _animalsRe.hasMatch(t);
+  }
 
   // ---------------------------------------------------------------------------
   // Resolvers
@@ -2104,6 +2138,150 @@ class IntentEngine {
       confidence: 0.95,
     );
   }
+
+  /// Animal/livestock queries — for a named species, its barn + breeds +
+  /// next show; otherwise a roundup of every animal and where to find it.
+  /// Powered by the loaded livestock.json exhibits.
+  IntentResult _resolveAnimals(String text, LatLng origin) {
+    final exhibits = data.livestock;
+    if (exhibits.isEmpty) return IntentResult.unknown(text);
+
+    const kw = <String, List<String>>{
+      'dairy-cattle': ['dairy cattle', 'dairy cow', 'holstein', 'jersey', 'milking', 'cattle', 'cow'],
+      'beef-cattle': ['beef', 'angus', 'hereford', 'charolais', 'cattle', 'cow'],
+      'horses': ['horse', 'pony', 'draft', 'clydesdale', 'belgian', 'percheron', 'stallion', 'mare'],
+      'sheep': ['sheep', 'lamb', 'ewe', 'ram', 'wool'],
+      'swine': ['swine', 'pig', 'hog', 'boar', 'piglet'],
+      'dairy-goats': ['dairy goat', 'nubian', 'alpine', 'saanen'],
+      'meat-fiber-goats': ['goat', 'boer', 'pygmy', 'angora'],
+      'chickens': ['chicken', 'hen', 'rooster', 'poultry', 'leghorn', 'silkie'],
+      'ducks-geese': ['duck', 'goose', 'geese', 'waterfowl', 'pekin'],
+      'turkeys': ['turkey'],
+      'rabbits': ['rabbit', 'bunny', 'bunnies', 'lop'],
+      'pigeons-doves': ['pigeon', 'dove'],
+      'llamas-alpacas': ['llama', 'alpaca'],
+      'pets': ['companion animal', 'pet center'],
+    };
+    final matched = exhibits
+        .where((e) =>
+            (kw[e.id] ?? const []).any((k) => text.contains(k)))
+        .toList();
+
+    if (matched.isNotEmpty) {
+      final primary = matched.first;
+      final barn = data.buildingById[primary.buildingId];
+      final eta = barn != null ? _walkingEta(origin, barn.location) : '';
+      final richBuf = StringBuffer();
+      for (final e in matched.take(3)) {
+        final b = data.buildingById[e.buildingId];
+        richBuf.writeln('**${_animalTitle(e.animalType)}**'
+            '${b != null ? ' — ${b.name}' : ''}');
+        if (e.breeds.isNotEmpty) {
+          richBuf.writeln('Breeds: ${e.breeds.take(8).join(', ')}.');
+        }
+        if (e.judgingSchedule.isNotEmpty) {
+          final j = e.judgingSchedule.first;
+          richBuf.writeln('${j.eventName}${_judgingDateLabel(j.dates)}.');
+        }
+        if (e.funFacts.isNotEmpty) richBuf.writeln('_${e.funFacts.first}_');
+        richBuf.writeln();
+      }
+      final breedLead = primary.breeds.isNotEmpty
+          ? ' Breeds include ${primary.breeds.take(3).join(', ')}.'
+          : '';
+      return IntentResult(
+        kind: IntentKind.animals,
+        entities: matched,
+        spokenAnswer:
+            'You\'ll find ${_animalTitle(primary.animalType).toLowerCase()} in '
+            '${barn?.name ?? 'the livestock barns'}'
+            '${eta.isNotEmpty ? ', about $eta from here' : ''}.$breedLead',
+        richAnswer: richBuf.toString().trimRight(),
+        actions: barn != null
+            ? [
+                AssistantAction(
+                  kind: 'show_on_map',
+                  label: 'Find ${barn.name}',
+                  targetId: barn.id,
+                  location: barn.location,
+                  title: barn.name,
+                ),
+              ]
+            : const [],
+        confidence: 0.9,
+      );
+    }
+
+    // General roundup grouped by barn.
+    final byBarn = <String, List<LivestockExhibit>>{};
+    for (final e in exhibits) {
+      (byBarn[e.buildingId] ??= []).add(e);
+    }
+    final richBuf = StringBuffer('**Animals at the fair**\n\n');
+    for (final entry in byBarn.entries) {
+      final barn = data.buildingById[entry.key];
+      final names =
+          entry.value.map((e) => _animalTitle(e.animalType)).join(', ');
+      richBuf.writeln('- **${barn?.name ?? entry.key}**: $names');
+    }
+    final cattleBarn = data.buildingById['cattle-barn'];
+    return IntentResult(
+      kind: IntentKind.animals,
+      entities: exhibits,
+      spokenAnswer:
+          'The fair has tons of animals — cattle, horses, sheep, pigs, goats, '
+          'chickens, ducks, turkeys, rabbits, llamas and more, in the livestock '
+          'barns on the south end. Ask about a specific animal for breeds and '
+          'show times.',
+      richAnswer: richBuf.toString().trimRight(),
+      actions: cattleBarn != null
+          ? [
+              AssistantAction(
+                kind: 'show_on_map',
+                label: 'Show the livestock barns',
+                targetId: cattleBarn.id,
+                location: cattleBarn.location,
+                title: cattleBarn.name,
+              ),
+            ]
+          : const [],
+      confidence: 0.85,
+    );
+  }
+
+  static String _animalTitle(String animalType) {
+    const display = {
+      'dairy cattle': 'Dairy Cattle',
+      'beef cattle': 'Beef Cattle',
+      'horse': 'Horses',
+      'sheep': 'Sheep',
+      'swine': 'Swine (Pigs)',
+      'dairy goat': 'Dairy Goats',
+      'goat': 'Meat & Fiber Goats',
+      'chicken': 'Chickens',
+      'waterfowl': 'Ducks & Geese',
+      'turkey': 'Turkeys',
+      'rabbit': 'Rabbits',
+      'pigeon': 'Pigeons & Doves',
+      'llama': 'Llamas & Alpacas',
+      'newborn': 'Newborn Animals',
+      'pets': 'Pets & Critters',
+    };
+    return display[animalType.toLowerCase()] ?? animalType;
+  }
+
+  String _judgingDateLabel(List<DateTime> dates) {
+    if (dates.isEmpty) return '';
+    final sorted = [...dates]..sort();
+    String md(DateTime d) => '${_monthAbbr(d.month)} ${d.day}';
+    if (sorted.length == 1) return ' · ${md(sorted.first)}';
+    return ' · ${md(sorted.first)}–${sorted.last.day}';
+  }
+
+  static String _monthAbbr(int m) => const [
+        '', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      ][m];
 
   /// "4-H" queries — surfaces the 4-H Building, key events, and stats.
   IntentResult _resolveFourH(LatLng origin) {
