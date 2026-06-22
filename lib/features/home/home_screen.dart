@@ -719,9 +719,6 @@ class _EventRow extends StatelessWidget {
   IconData get _icon =>
       _categoryIcons[event.category] ?? Symbols.event_rounded;
 
-  Color get _color =>
-      FairColors.category[event.category] ?? FairColors.lakeBlue;
-
   String get _whenLabel {
     final now = DateTime.now();
     final isToday = event.start.year == now.year &&
@@ -734,7 +731,14 @@ class _EventRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    // Use the brightness-aware category accent so the leading icon stays
+    // legible on the near-black dark-mode card surface.
+    final color = FairColors.categoryAccent(
+      event.category,
+      isDark: theme.brightness == Brightness.dark,
+    );
     final whenLabel = _whenLabel;
     return FairCard.tappable(
       // Opens the event's detail screen. The shared /detail GoRoute isn't
@@ -746,7 +750,7 @@ class _EventRow extends StatelessWidget {
         ),
       ),
       leadingIcon: _icon,
-      leadingIconColor: _color,
+      leadingIconColor: color,
       title: event.name,
       subtitle: locationLabel == null
           ? whenLabel

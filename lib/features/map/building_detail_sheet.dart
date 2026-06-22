@@ -459,7 +459,7 @@ class _Pill extends StatelessWidget {
         style: Theme.of(context).textTheme.labelMedium?.copyWith(
               color: color.computeLuminance() < 0.45
                   ? color
-                  : FairColors.ink,
+                  : Theme.of(context).colorScheme.onSurface,
               fontWeight: FontWeight.w700,
             ),
       ),

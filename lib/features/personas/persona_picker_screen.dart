@@ -94,23 +94,29 @@ class _PersonaTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    // The persona accents are tuned for light mode (dark, muted hues). On
+    // near-black dark surfaces they fall below AA, so lift toward white.
+    final isDark = theme.brightness == Brightness.dark;
+    final accent = isDark
+        ? Color.alphaBlend(Colors.white.withValues(alpha: 0.40), persona.color)
+        : persona.color;
     return Semantics(
       button: true,
       selected: selected,
       label: '${persona.label}. ${persona.tagline}',
       child: FairCard(
         onTap: onTap,
-        categoryColor: persona.color,
+        categoryColor: accent,
         child: Row(
           children: [
             Container(
               width: 56,
               height: 56,
               decoration: BoxDecoration(
-                color: persona.color.withValues(alpha: 0.14),
+                color: accent.withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(18),
               ),
-              child: Icon(persona.icon, color: persona.color, size: 30),
+              child: Icon(persona.icon, color: accent, size: 30),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -132,7 +138,7 @@ class _PersonaTile extends StatelessWidget {
               selected
                   ? Symbols.check_circle_rounded
                   : Symbols.chevron_right_rounded,
-              color: selected ? persona.color : scheme.onSurfaceVariant,
+              color: selected ? accent : scheme.onSurfaceVariant,
               size: 28,
               fill: selected ? 1 : 0,
             ),

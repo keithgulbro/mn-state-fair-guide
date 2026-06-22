@@ -705,6 +705,12 @@ class _InputBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
+    // On the disabled (busy) fill the button sits on surfaceContainerHigh, so
+    // its icon needs onSurfaceVariant; on the active primary fill it needs
+    // onPrimary (near-white in light mode, near-black in dark mode). A flat
+    // Colors.white would vanish on the near-white dark-mode primary.
+    final sendIconColor =
+        busy ? scheme.onSurfaceVariant : scheme.onPrimary;
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
       decoration: BoxDecoration(
@@ -749,12 +755,12 @@ class _InputBar extends ConsumerWidget {
             child: InkWell(
               onTap: busy ? null : onSubmit,
               customBorder: const CircleBorder(),
-              child: const SizedBox(
+              child: SizedBox(
                 width: 48,
                 height: 48,
                 child: Icon(
                   Symbols.send_rounded,
-                  color: Colors.white,
+                  color: sendIconColor,
                   size: 22,
                 ),
               ),

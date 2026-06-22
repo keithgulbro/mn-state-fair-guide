@@ -314,12 +314,19 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
         ),
         SliverFillRemaining(
           hasScrollBody: false,
-          child: EmptyState(
-            icon: Symbols.search_off_rounded,
-            title: 'No matches yet',
-            message:
-                'Try a simpler word, or tap one of the quick picks above.',
-          ),
+          child: isMySaved
+              ? EmptyState(
+                  icon: Symbols.star_outline_rounded,
+                  title: 'Nothing saved yet',
+                  message:
+                      'Tap the star on any food, place, or event to keep it here.',
+                )
+              : EmptyState(
+                  icon: Symbols.search_off_rounded,
+                  title: 'No matches yet',
+                  message:
+                      'Try a simpler word, or tap one of the quick picks above.',
+                ),
         ),
       ];
     }

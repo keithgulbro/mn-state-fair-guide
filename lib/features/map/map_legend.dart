@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
-import '../../core/theme/fair_colors.dart';
 import 'category_filter.dart';
 
 /// Floating map legend ("key") — collapsed: a small "Key" pill button
@@ -40,12 +39,12 @@ class _MapLegendState extends State<MapLegend>
           maxHeight: MediaQuery.of(context).size.height * 0.46,
         ),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.96),
+          color: scheme.surface.withValues(alpha: 0.96),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: scheme.outlineVariant),
           boxShadow: [
             BoxShadow(
-              color: FairColors.slate900.withValues(alpha: 0.10),
+              color: Colors.black.withValues(alpha: 0.18),
               blurRadius: 14,
               offset: const Offset(0, 4),
             ),
@@ -60,16 +59,16 @@ class _MapLegendState extends State<MapLegend>
               padding: const EdgeInsets.fromLTRB(12, 10, 6, 6),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Symbols.list_alt_rounded,
                     size: 16,
-                    color: FairColors.slate700,
+                    color: scheme.onSurfaceVariant,
                   ),
                   const SizedBox(width: 6),
                   Text(
                     'Map key',
                     style: theme.textTheme.titleSmall?.copyWith(
-                      color: FairColors.slate900,
+                      color: scheme.onSurface,
                     ),
                   ),
                   const Spacer(),
@@ -77,14 +76,14 @@ class _MapLegendState extends State<MapLegend>
                     button: true,
                     label: 'Close map legend',
                     child: InkResponse(
-                      radius: 18,
+                      radius: 22,
                       onTap: () => setState(() => _open = false),
-                      child: const Padding(
-                        padding: EdgeInsets.all(6),
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
                         child: Icon(
                           Symbols.close_rounded,
                           size: 16,
-                          color: FairColors.slate600,
+                          color: scheme.onSurfaceVariant,
                         ),
                       ),
                     ),
@@ -117,7 +116,7 @@ class _MapLegendState extends State<MapLegend>
                             border: Border.all(color: Colors.white, width: 1.5),
                             boxShadow: [
                               BoxShadow(
-                                color: FairColors.slate900.withValues(
+                                color: Colors.black.withValues(
                                   alpha: 0.18,
                                 ),
                                 blurRadius: 2,
@@ -132,7 +131,7 @@ class _MapLegendState extends State<MapLegend>
                           child: Text(
                             c.label,
                             style: theme.textTheme.bodyMedium?.copyWith(
-                              color: FairColors.slate900,
+                              color: scheme.onSurface,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -153,7 +152,7 @@ class _MapLegendState extends State<MapLegend>
       button: true,
       label: 'Show map legend',
       child: Material(
-        color: Colors.white.withValues(alpha: 0.96),
+        color: scheme.surface.withValues(alpha: 0.96),
         borderRadius: BorderRadius.circular(999),
         elevation: 0,
         child: InkWell(
@@ -165,7 +164,7 @@ class _MapLegendState extends State<MapLegend>
               border: Border.all(color: scheme.outlineVariant),
               boxShadow: [
                 BoxShadow(
-                  color: FairColors.slate900.withValues(alpha: 0.10),
+                  color: Colors.black.withValues(alpha: 0.18),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -175,16 +174,16 @@ class _MapLegendState extends State<MapLegend>
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   Symbols.list_alt_rounded,
                   size: 16,
-                  color: FairColors.slate700,
+                  color: scheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 6),
                 Text(
                   'Key',
                   style: theme.textTheme.labelMedium?.copyWith(
-                    color: FairColors.slate900,
+                    color: scheme.onSurface,
                     fontWeight: FontWeight.w700,
                   ),
                 ),

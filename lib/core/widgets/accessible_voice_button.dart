@@ -179,8 +179,11 @@ class _MicCircle extends StatelessWidget {
         FairColors.cornYellow,
       ];
     } else {
-      gradient = [
-        scheme.primary,
+      // Warm brand gradient. Avoid scheme.primary here: in dark mode it is
+      // near-white, which would leave the white mic icon invisible on the
+      // top-left of the gradient. Keep both stops dark enough for white.
+      gradient = const [
+        FairColors.barnRed,
         FairColors.barnRedLight,
       ];
     }

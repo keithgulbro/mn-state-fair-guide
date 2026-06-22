@@ -24,6 +24,7 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final showAction = actionLabel != null && onActionTap != null;
 
     return Padding(
@@ -50,7 +51,7 @@ class SectionHeader extends StatelessWidget {
                   Text(
                     subtitle!,
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: FairColors.inkMuted,
+                      color: scheme.onSurfaceVariant,
                     ),
                   ),
                 ],

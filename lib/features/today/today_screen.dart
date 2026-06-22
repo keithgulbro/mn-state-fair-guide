@@ -449,16 +449,19 @@ class _EventCard extends StatelessWidget {
   final FairEvent event;
   final String? locationLabel;
 
-  Color get _accent =>
-      FairColors.category[event.category] ?? FairColors.lakeBlue;
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Brightness-aware category accent: the muted light-mode category colors
+    // (used for the stripe + pill) lack contrast on the near-black dark surface.
+    final accent = FairColors.categoryAccent(
+      event.category,
+      isDark: theme.brightness == Brightness.dark,
+    );
     final timeFmt = DateFormat.jm();
     return FairCard(
       onTap: () => context.push('/detail', extra: event),
-      categoryColor: _accent,
+      categoryColor: accent,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -471,7 +474,7 @@ class _EventCard extends StatelessWidget {
               InfoPill(
                 icon: Symbols.schedule_rounded,
                 label: '${timeFmt.format(event.start)} – ${timeFmt.format(event.end)}',
-                color: _accent,
+                color: accent,
               ),
               if (locationLabel != null)
                 InfoPill(

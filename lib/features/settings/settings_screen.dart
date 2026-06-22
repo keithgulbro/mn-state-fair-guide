@@ -365,19 +365,25 @@ class _PersonaRow extends StatelessWidget {
         ),
       );
     }
+    // The persona accents are tuned for light mode; lift toward white on
+    // near-black dark surfaces so the icon/stripe stay legible.
+    final isDark = theme.brightness == Brightness.dark;
+    final accent = isDark
+        ? Color.alphaBlend(Colors.white.withValues(alpha: 0.40), p.color)
+        : p.color;
     return FairCard(
       onTap: () => GoRouter.of(context).go('/persona'),
-      categoryColor: p.color,
+      categoryColor: accent,
       child: Row(
         children: [
           Container(
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: p.color.withValues(alpha: 0.14),
+              color: accent.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(p.icon, color: p.color, size: 26),
+            child: Icon(p.icon, color: accent, size: 26),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -423,21 +429,27 @@ class _LinkTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Link accents are tuned for light mode; lift toward white on near-black
+    // dark surfaces so the icon stays legible.
+    final isDark = theme.brightness == Brightness.dark;
+    final accent = isDark
+        ? Color.alphaBlend(Colors.white.withValues(alpha: 0.40), color)
+        : color;
     return FairCard(
       onTap: () async {
         await _open();
       },
-      categoryColor: color,
+      categoryColor: accent,
       child: Row(
         children: [
           Container(
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.14),
+              color: accent.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: color, size: 24),
+            child: Icon(icon, color: accent, size: 24),
           ),
           const SizedBox(width: 12),
           Expanded(child: Text(label, style: theme.textTheme.titleMedium)),

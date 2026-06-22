@@ -446,7 +446,7 @@ class _SectionTitle extends StatelessWidget {
     return Text(
       label,
       style: theme.textTheme.titleMedium?.copyWith(
-        color: FairColors.inkSoft,
+        color: theme.colorScheme.onSurfaceVariant,
         letterSpacing: 0.2,
         fontWeight: FontWeight.w700,
       ),
@@ -494,10 +494,10 @@ class _DateLocationCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Symbols.calendar_month_rounded,
                       size: 18,
-                      color: FairColors.brand,
+                      color: scheme.onSurface,
                     ),
                     const SizedBox(width: 8),
                     Text(
@@ -519,10 +519,10 @@ class _DateLocationCard extends StatelessWidget {
                 const SizedBox(height: 14),
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Symbols.location_on_rounded,
                       size: 18,
-                      color: FairColors.brand,
+                      color: scheme.onSurface,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -585,6 +585,7 @@ class _ActionStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -592,14 +593,14 @@ class _ActionStrip extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 20, color: FairColors.brand),
+            Icon(icon, size: 20, color: scheme.primary),
             const SizedBox(height: 4),
             Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.labelMedium?.copyWith(
-                color: FairColors.brand,
+                color: scheme.primary,
               ),
             ),
           ],
@@ -739,7 +740,7 @@ class _PriceTable extends StatelessWidget {
                     style: theme.textTheme.titleLarge?.copyWith(
                       color: rows[i].price == 'Free'
                           ? FairColors.success
-                          : FairColors.slate900,
+                          : scheme.onSurface,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -818,12 +819,17 @@ class _DiscountChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    // The light-mode accents are deliberately dark/muted; on near-black
+    // surfaces they fall below AA, so lift them toward white in dark mode.
+    final accent =
+        isDark ? Color.alphaBlend(Colors.white.withValues(alpha: 0.45), color) : color;
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
+        color: accent.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.withValues(alpha: 0.30)),
+        border: Border.all(color: accent.withValues(alpha: 0.30)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -836,12 +842,12 @@ class _DiscountChip extends StatelessWidget {
                 width: 8,
                 height: 8,
                 decoration:
-                    BoxDecoration(color: color, shape: BoxShape.circle),
+                    BoxDecoration(color: accent, shape: BoxShape.circle),
               ),
               const SizedBox(width: 8),
               Text(
                 label,
-                style: theme.textTheme.titleSmall?.copyWith(color: color),
+                style: theme.textTheme.titleSmall?.copyWith(color: accent),
               ),
             ],
           ),
@@ -1229,13 +1235,13 @@ class _GateList extends StatelessWidget {
                       height: 40,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: FairColors.brand.withValues(alpha: 0.10),
+                        color: scheme.onSurface.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
                         '${gates[i].number}',
                         style: theme.textTheme.titleMedium?.copyWith(
-                          color: FairColors.brand,
+                          color: scheme.onSurface,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -1247,9 +1253,13 @@ class _GateList extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Text(
-                                gates[i].name,
-                                style: theme.textTheme.titleMedium,
+                              Flexible(
+                                child: Text(
+                                  gates[i].name,
+                                  style: theme.textTheme.titleMedium,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
                               const SizedBox(width: 6),
                               Flexible(
@@ -1278,7 +1288,7 @@ class _GateList extends StatelessWidget {
                     Icon(
                       Symbols.map_rounded,
                       size: 18,
-                      color: FairColors.brand,
+                      color: scheme.primary,
                       semanticLabel: 'Show on map',
                     ),
                   ],
@@ -1514,12 +1524,12 @@ class _ThingsToKnowList extends StatelessWidget {
                   childrenPadding:
                       const EdgeInsets.fromLTRB(14, 0, 14, 12),
                   expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                  iconColor: FairColors.brand,
+                  iconColor: scheme.onSurface,
                   collapsedIconColor: scheme.onSurfaceVariant,
                   leading: Icon(
                     _faqs[i].$1,
                     size: 20,
-                    color: FairColors.slate600,
+                    color: scheme.onSurfaceVariant,
                   ),
                   title: Text(
                     _faqs[i].$2,
@@ -1624,7 +1634,7 @@ class _SaveForOfflineTile extends StatelessWidget {
               child: const Text(
                 'COMING SOON',
                 style: TextStyle(
-                  color: Color(0xFF92400E),
+                  color: FairColors.warning,
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0.6,
@@ -1667,20 +1677,20 @@ class _OutlineLinkButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 18, color: FairColors.brand),
+              Icon(icon, size: 18, color: scheme.primary),
               const SizedBox(width: 10),
               Text(
                 label,
                 style: theme.textTheme.labelLarge?.copyWith(
-                  color: FairColors.brand,
+                  color: scheme.primary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(width: 8),
-              const Icon(
+              Icon(
                 Symbols.arrow_outward_rounded,
                 size: 16,
-                color: FairColors.brand,
+                color: scheme.primary,
               ),
             ],
           ),

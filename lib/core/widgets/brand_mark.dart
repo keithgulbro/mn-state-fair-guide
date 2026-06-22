@@ -26,13 +26,22 @@ class BrandMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = scheme.brightness == Brightness.dark;
+    // Theme-aware defaults: in dark mode the petals must be light (near-white)
+    // or the mark renders as a near-black blob on the near-black surface.
+    final resolvedColor = color ?? scheme.onSurface;
+    // The inner disc must contrast the petals: a light petal needs a dark disc
+    // and vice-versa. Default the tone off the active brightness.
+    final resolvedTone =
+        tone ?? (isDark ? BrandMarkTone.dark : BrandMarkTone.light);
     return SizedBox(
       width: size,
       height: size,
       child: CustomPaint(
         painter: _BrandMarkPainter(
-          color: color ?? FairColors.brand,
-          tone: tone ?? BrandMarkTone.light,
+          color: resolvedColor,
+          tone: resolvedTone,
         ),
       ),
     );

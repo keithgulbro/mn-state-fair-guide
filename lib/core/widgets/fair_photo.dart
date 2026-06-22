@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../theme/fair_colors.dart';
-
 /// Hand-curated CC-licensed photographs of the Minnesota State Fair from
 /// Wikimedia Commons. Use these instead of generic icons wherever the UI
 /// benefits from a human, recognizable image.
@@ -684,16 +682,19 @@ class _Placeholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Theme-aware placeholder: a light gray block would glare in dark mode, so
+    // lean on the surface-container roles which invert with the active scheme.
+    final scheme = Theme.of(context).colorScheme;
     return Container(
       height: height,
       width: width,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            FairColors.slate100,
-            FairColors.slate200,
+            scheme.surfaceContainerHigh,
+            scheme.surfaceContainerHighest,
           ],
         ),
       ),

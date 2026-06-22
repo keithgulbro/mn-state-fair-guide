@@ -143,6 +143,7 @@ class _BuildingBody {
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     final nearby = ref.watch(nearbyVendorsProvider(building.id));
 
     return [
@@ -206,7 +207,7 @@ class _BuildingBody {
               title: v.name,
               subtitle: v.locationDescription,
               leadingIcon: Symbols.restaurant_rounded,
-              leadingIconColor: FairColors.barnRed,
+              leadingIconColor: FairColors.categoryAccent('food', isDark: isDark),
             ),
           ),
       ],
@@ -231,6 +232,9 @@ class _VendorBody {
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final foodAccent = FairColors.categoryAccent('food', isDark: isDark);
+    final infoAccent = FairColors.categoryAccent('info', isDark: isDark);
     final data = this.data;
     final nearest = data != null && vendor.nearestBuildingId != null
         ? data.buildingById[vendor.nearestBuildingId!]
@@ -265,7 +269,7 @@ class _VendorBody {
       if (vendor.signatureItem != null && vendor.signatureItem!.isNotEmpty)
         FairCard.flat(
           leadingIcon: Symbols.local_fire_department_rounded,
-          leadingIconColor: FairColors.barnRed,
+          leadingIconColor: foodAccent,
           title: 'Signature: ${vendor.signatureItem}',
           subtitle: 'Order this if it\'s your first time.',
         ),
@@ -273,8 +277,8 @@ class _VendorBody {
         const SizedBox(height: 12),
         Row(
           children: [
-            const Icon(Symbols.location_on_rounded,
-                color: FairColors.lakeBlue, size: 20),
+            Icon(Symbols.location_on_rounded,
+                color: infoAccent, size: 20),
             const SizedBox(width: 8),
             Expanded(
               child: Text(vendor.locationDescription,
@@ -287,8 +291,8 @@ class _VendorBody {
         const SizedBox(height: 8),
         Row(
           children: [
-            const Icon(Symbols.apartment_rounded,
-                color: FairColors.lakeBlue, size: 20),
+            Icon(Symbols.apartment_rounded,
+                color: infoAccent, size: 20),
             const SizedBox(width: 8),
             Expanded(
               child: Text('Near ${nearest.name}',
@@ -348,7 +352,7 @@ class _VendorBody {
                   if (m.formattedPrice.isNotEmpty)
                     Text(m.formattedPrice,
                         style: theme.textTheme.labelLarge?.copyWith(
-                          color: FairColors.barnRed,
+                          color: foodAccent,
                           fontWeight: FontWeight.w700,
                         )),
                 ],
@@ -470,6 +474,8 @@ class _EventBody {
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final infoAccent = FairColors.categoryAccent('info', isDark: isDark);
     final data = this.data;
     final building = event.buildingId != null && data != null
         ? data.buildingById[event.buildingId!]
@@ -505,8 +511,8 @@ class _EventBody {
       const SizedBox(height: 16),
       Row(
         children: [
-          const Icon(Symbols.schedule_rounded,
-              color: FairColors.lakeBlue, size: 20),
+          Icon(Symbols.schedule_rounded,
+              color: infoAccent, size: 20),
           const SizedBox(width: 8),
           Expanded(child: Text(whenText, style: theme.textTheme.bodyLarge)),
         ],
@@ -515,8 +521,8 @@ class _EventBody {
         const SizedBox(height: 8),
         Row(
           children: [
-            const Icon(Symbols.location_on_rounded,
-                color: FairColors.lakeBlue, size: 20),
+            Icon(Symbols.location_on_rounded,
+                color: infoAccent, size: 20),
             const SizedBox(width: 8),
             Expanded(child: Text(building.name, style: theme.textTheme.bodyLarge)),
           ],
@@ -525,8 +531,8 @@ class _EventBody {
         const SizedBox(height: 8),
         Row(
           children: [
-            const Icon(Symbols.location_on_rounded,
-                color: FairColors.lakeBlue, size: 20),
+            Icon(Symbols.location_on_rounded,
+                color: infoAccent, size: 20),
             const SizedBox(width: 8),
             Expanded(
                 child: Text(event.locationDescription!,
@@ -617,6 +623,7 @@ class _NewFoodBody {
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     final vendor = data?.vendorById[food.vendorId];
 
     return [
@@ -652,7 +659,7 @@ class _NewFoodBody {
               ? vendor.locationDescription
               : null,
           leadingIcon: Symbols.storefront_rounded,
-          leadingIconColor: FairColors.barnRed,
+          leadingIconColor: FairColors.categoryAccent('food', isDark: isDark),
         ),
         const SizedBox(height: 12),
         FairButton.primary(
@@ -682,6 +689,7 @@ class _MenuItemBody {
 
   List<Widget> build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     final vendor = vendorId != null ? data?.vendorById[vendorId!] : null;
 
     return [
@@ -724,7 +732,7 @@ class _MenuItemBody {
               ? vendor.locationDescription
               : null,
           leadingIcon: Symbols.storefront_rounded,
-          leadingIconColor: FairColors.barnRed,
+          leadingIconColor: FairColors.categoryAccent('food', isDark: isDark),
         ),
       const SizedBox(height: 12),
       FairButton.primary(

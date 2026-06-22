@@ -120,11 +120,18 @@ class _VoiceButtonState extends ConsumerState<VoiceButton>
   }
 
   Color _icon(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     switch (widget.mode) {
       case VoiceButtonMode.disabled:
-        return Theme.of(context).colorScheme.onSurfaceVariant;
-      default:
+        return scheme.onSurfaceVariant;
+      case VoiceButtonMode.processing:
+        // Fill is the fixed lakeBlue; white reads on it in both modes.
         return Colors.white;
+      case VoiceButtonMode.idle:
+      case VoiceButtonMode.listening:
+        // Fill is scheme.primary, which is near-white in dark mode — a flat
+        // white icon would be invisible. onPrimary inverts correctly.
+        return scheme.onPrimary;
     }
   }
 

@@ -50,7 +50,10 @@ class CategoryChip extends StatelessWidget {
   Color _resolveColor(BuildContext context) {
     if (color != null) return color!;
     if (category != null) {
-      final c = FairColors.category[category!];
+      // Use the brightness-aware accent so dark mode picks the higher-contrast
+      // variant instead of the muted light-mode hue on a near-black surface.
+      final isDark = Theme.of(context).brightness == Brightness.dark;
+      final c = (isDark ? FairColors.categoryDark : FairColors.category)[category!];
       if (c != null) return c;
     }
     return Theme.of(context).colorScheme.primary;

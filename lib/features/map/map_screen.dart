@@ -1070,7 +1070,7 @@ class _SpotlightBanner extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: FairColors.inkMuted,
+                      color: scheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -1083,7 +1083,7 @@ class _SpotlightBanner extends StatelessWidget {
               child: TextButton(
                 onPressed: onExit,
                 style: TextButton.styleFrom(
-                  foregroundColor: FairColors.lakeBlue,
+                  foregroundColor: scheme.primary,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   minimumSize: const Size(0, 44),
                 ),
@@ -1323,6 +1323,11 @@ class _EssentialPillFab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Theme-aware foreground: near-black in light mode, near-white in dark mode.
+    // (Previously hardcoded to FairColors.brand, which is always near-black —
+    // making the icon + text invisible on the near-black dark-mode surface,
+    // i.e. the "black blob" pills.)
+    final fg = theme.colorScheme.onSurface;
     return Semantics(
       button: true,
       label: tooltip,
@@ -1342,7 +1347,7 @@ class _EssentialPillFab extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(999),
                 border: Border.all(
-                  color: FairColors.brand.withValues(alpha: 0.35),
+                  color: fg.withValues(alpha: 0.22),
                 ),
               ),
               child: Row(
@@ -1352,17 +1357,17 @@ class _EssentialPillFab extends StatelessWidget {
                     width: 24,
                     height: 24,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                      color: Color(0x24000000),
+                    decoration: BoxDecoration(
+                      color: fg.withValues(alpha: 0.14),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(icon, color: FairColors.brand, size: 16),
+                    child: Icon(icon, color: fg, size: 16),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     label,
                     style: theme.textTheme.labelMedium?.copyWith(
-                      color: FairColors.brand,
+                      color: fg,
                       fontWeight: FontWeight.w800,
                     ),
                   ),

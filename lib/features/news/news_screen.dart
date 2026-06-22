@@ -97,13 +97,21 @@ class _NewsCard extends StatelessWidget {
   const _NewsCard({required this.item});
   final NewsItem item;
 
-  Color get _accent {
+  /// Tag accent, brightened for dark mode. The base light-mode hues
+  /// (harvestAmber / lakeBlue) are too dim for small-text AA contrast on a
+  /// near-black card, so in dark mode we use the higher-contrast variants
+  /// already defined in FairColors' dark category ramp.
+  Color _accentFor(bool isDark) {
     switch (item.tag) {
       case 'official':
-        return FairColors.harvestAmber;
+        return isDark
+            ? FairColors.categoryDark['kidway']! // warm ochre, AA on dark
+            : FairColors.harvestAmber;
       case 'news':
       default:
-        return FairColors.lakeBlue;
+        return isDark
+            ? FairColors.categoryDark['drink']! // brighter slate blue
+            : FairColors.lakeBlue;
     }
   }
 
@@ -134,10 +142,11 @@ class _NewsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final accent = _accentFor(theme.brightness == Brightness.dark);
     final formatter = DateFormat.MMMd();
     final card = FairCard(
       onTap: item.url == null ? null : () => _open(context),
-      categoryColor: _accent,
+      categoryColor: accent,
       child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -148,13 +157,18 @@ class _NewsCard extends StatelessWidget {
                       ? Symbols.verified_rounded
                       : Symbols.newspaper_rounded,
                   size: 18,
-                  color: _accent,
+                  color: accent,
                 ),
                 const SizedBox(width: 6),
-                Text(
-                  item.source,
-                  style: theme.textTheme.labelMedium?.copyWith(color: _accent),
+                Flexible(
+                  child: Text(
+                    item.source,
+                    style: theme.textTheme.labelMedium?.copyWith(color: accent),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
+                const SizedBox(width: 8),
                 const Spacer(),
                 Text(
                   formatter.format(item.publishedAt),
@@ -183,10 +197,10 @@ class _NewsCard extends StatelessWidget {
                 children: [
                   Text(
                     'Read more',
-                    style: theme.textTheme.labelLarge?.copyWith(color: _accent),
+                    style: theme.textTheme.labelLarge?.copyWith(color: accent),
                   ),
                   const SizedBox(width: 4),
-                  Icon(Symbols.arrow_outward_rounded, size: 16, color: _accent),
+                  Icon(Symbols.arrow_outward_rounded, size: 16, color: accent),
                 ],
               ),
             ],
