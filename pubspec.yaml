@@ -51,6 +51,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.1
 
 flutter:
   uses-material-design: true
@@ -60,3 +62,29 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/map/
+    - assets/branding/
+
+# ── App icon generation (run: dart run flutter_launcher_icons) ──────────────
+flutter_launcher_icons:
+  image_path: "assets/branding/app_icon_1024.png"
+  remove_alpha_ios: true
+  background_color_ios: "#0A8FD6"
+  ios: true
+  android: true
+  min_sdk_android: 21
+  web:
+    generated: false
+
+# ── Splash screen generation (run: dart run flutter_native_splash:create) ───
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/branding/brand_mark_splash.png
+  color_dark: "#0A0A0A"
+  image_dark: assets/branding/brand_mark_splash.png
+  android_12:
+    image: assets/branding/brand_mark_splash.png
+    color: "#FFFFFF"
+    color_dark: "#0A0A0A"
+  ios: true
+  android: true
+  web: false

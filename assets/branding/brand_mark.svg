@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bgGlow" cx="0.5" cy="0.40" r="0.80">
+      <stop offset="0" stop-color="#36C4F6"/>
+      <stop offset="0.55" stop-color="#0A8FD6"/>
+      <stop offset="1" stop-color="#005C97"/>
+    </radialGradient>
+    <radialGradient id="petal" cx="0.5" cy="0.42" r="0.68">
+      <stop offset="0" stop-color="#34C2F6"/>
+      <stop offset="0.65" stop-color="#0E92D6"/>
+      <stop offset="1" stop-color="#0466A8"/>
+    </radialGradient>
+    <radialGradient id="petal2" cx="0.5" cy="0.42" r="0.68">
+      <stop offset="0" stop-color="#179BDF"/>
+      <stop offset="0.65" stop-color="#0571B0"/>
+      <stop offset="1" stop-color="#02426F"/>
+    </radialGradient>
+    <radialGradient id="disc" cx="0.5" cy="0.36" r="0.78">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.78" stop-color="#FCF6E8"/>
+      <stop offset="1" stop-color="#E7D9B6"/>
+    </radialGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1295DA"/>
+      <stop offset="1" stop-color="#024372"/>
+    </linearGradient>
+    <linearGradient id="mtext" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A4A78"/>
+      <stop offset="1" stop-color="#042A45"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.62">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#001F33" stop-opacity="0.30"/>
+    </radialGradient>
+    <radialGradient id="discShade" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.72" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#A8915E" stop-opacity="0.38"/>
+    </radialGradient>
+    <radialGradient id="centerDark" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.50" stop-color="#012F50" stop-opacity="0.50"/>
+      <stop offset="1" stop-color="#012F50" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topHi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#002033" flood-opacity="0.45"/>
+    </filter>
+    <filter id="petalShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="9" stdDeviation="12" flood-color="#001B2E" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- transparent background for splash logo -->
+
+  <!-- Ribbon tails behind rosette -->
+  <g filter="url(#softShadow)">
+    <path d="M448 600 L392 910 L450 872 L500 910 L500 600 Z" fill="url(#tail)"/>
+    <path d="M576 600 L632 910 L574 872 L524 910 L524 600 Z" fill="url(#tail)"/>
+    <path d="M464 606 L450 872 L468 858 L480 606 Z" fill="#86DAF8" opacity="0.40"/>
+    <path d="M560 606 L574 872 L556 858 L544 606 Z" fill="#86DAF8" opacity="0.40"/>
+  </g>
+
+  <!-- Rosette medallion -->
+  <g transform="translate(512 488)">
+    <g filter="url(#petalShadow)">
+      <path d="M -31.53 -113.71 Q -51.98 -263.46 -29.29 -343.75 Q 0.00 -355.00 29.29 -343.75 Q 51.98 -263.46 31.53 -113.71 Q 0 0 -31.53 -113.71 Z" fill="url(#petal)"/>
+      <path d="M 14.38 -117.12 Q 52.80 -263.30 104.49 -328.80 Q 135.85 -327.98 158.61 -306.38 Q 148.84 -223.52 72.65 -92.99 Q 0 0 14.38 -117.12 Z" fill="url(#petal)"/>
+      <path d="M 58.11 -102.70 Q 149.54 -223.05 222.36 -263.78 Q 251.02 -251.02 263.78 -222.36 Q 223.05 -149.54 102.70 -58.11 Q 0 0 58.11 -102.70 Z" fill="url(#petal)"/>
+      <path d="M 92.99 -72.65 Q 223.52 -148.84 306.38 -158.61 Q 327.98 -135.85 328.80 -104.49 Q 263.30 -52.80 117.12 -14.38 Q 0 0 92.99 -72.65 Z" fill="url(#petal)"/>
+      <path d="M 113.71 -31.53 Q 263.46 -51.98 343.75 -29.29 Q 355.00 -0.00 343.75 29.29 Q 263.46 51.98 113.71 31.53 Q 0 0 113.71 -31.53 Z" fill="url(#petal)"/>
+      <path d="M 117.12 14.38 Q 263.30 52.80 328.80 104.49 Q 327.98 135.85 306.38 158.61 Q 223.52 148.84 92.99 72.65 Q 0 0 117.12 14.38 Z" fill="url(#petal)"/>
+      <path d="M 102.70 58.11 Q 223.05 149.54 263.78 222.36 Q 251.02 251.02 222.36 263.78 Q 149.54 223.05 58.11 102.70 Q 0 0 102.70 58.11 Z" fill="url(#petal)"/>
+      <path d="M 72.65 92.99 Q 148.84 223.52 158.61 306.38 Q 135.85 327.98 104.49 328.80 Q 52.80 263.30 14.38 117.12 Q 0 0 72.65 92.99 Z" fill="url(#petal)"/>
+      <path d="M 31.53 113.71 Q 51.98 263.46 29.29 343.75 Q 0.00 355.00 -29.29 343.75 Q -51.98 263.46 -31.53 113.71 Q 0 0 31.53 113.71 Z" fill="url(#petal)"/>
+      <path d="M -14.38 117.12 Q -52.80 263.30 -104.49 328.80 Q -135.85 327.98 -158.61 306.38 Q -148.84 223.52 -72.65 92.99 Q 0 0 -14.38 117.12 Z" fill="url(#petal)"/>
+      <path d="M -58.11 102.70 Q -149.54 223.05 -222.36 263.78 Q -251.02 251.02 -263.78 222.36 Q -223.05 149.54 -102.70 58.11 Q 0 0 -58.11 102.70 Z" fill="url(#petal)"/>
+      <path d="M -92.99 72.65 Q -223.52 148.84 -306.38 158.61 Q -327.98 135.85 -328.80 104.49 Q -263.30 52.80 -117.12 14.38 Q 0 0 -92.99 72.65 Z" fill="url(#petal)"/>
+      <path d="M -113.71 31.53 Q -263.46 51.98 -343.75 29.29 Q -355.00 0.00 -343.75 -29.29 Q -263.46 -51.98 -113.71 -31.53 Q 0 0 -113.71 31.53 Z" fill="url(#petal)"/>
+      <path d="M -117.12 -14.38 Q -263.30 -52.80 -328.80 -104.49 Q -327.98 -135.85 -306.38 -158.61 Q -223.52 -148.84 -92.99 -72.65 Q 0 0 -117.12 -14.38 Z" fill="url(#petal)"/>
+      <path d="M -102.70 -58.11 Q -223.05 -149.54 -263.78 -222.36 Q -251.02 -251.02 -222.36 -263.78 Q -149.54 -223.05 -58.11 -102.70 Q 0 0 -102.70 -58.11 Z" fill="url(#petal)"/>
+      <path d="M -72.65 -92.99 Q -148.84 -223.52 -158.61 -306.38 Q -135.85 -327.98 -104.49 -328.80 Q -52.80 -263.30 -14.38 -117.12 Q 0 0 -72.65 -92.99 Z" fill="url(#petal)"/>
+    </g>
+    <g>
+      <path d="M -8.00 -107.70 Q 0.37 -235.48 31.63 -296.32 Q 60.09 -302.08 84.17 -285.87 Q 89.77 -217.70 48.61 -96.44 Q 0 0 -8.00 -107.70 Z" fill="url(#petal2)"/>
+      <path d="M 33.82 -102.57 Q 90.46 -217.41 142.62 -261.66 Q 171.12 -256.09 187.16 -231.89 Q 166.25 -166.77 81.82 -70.50 Q 0 0 33.82 -102.57 Z" fill="url(#petal2)"/>
+      <path d="M 70.50 -81.82 Q 166.77 -166.25 231.89 -187.16 Q 256.09 -171.12 261.66 -142.62 Q 217.41 -90.46 102.57 -33.82 Q 0 0 70.50 -81.82 Z" fill="url(#petal2)"/>
+      <path d="M 96.44 -48.61 Q 217.70 -89.77 285.87 -84.17 Q 302.08 -60.09 296.32 -31.63 Q 235.48 -0.37 107.70 8.00 Q 0 0 96.44 -48.61 Z" fill="url(#petal2)"/>
+      <path d="M 107.70 -8.00 Q 235.48 0.37 296.32 31.63 Q 302.08 60.09 285.87 84.17 Q 217.70 89.77 96.44 48.61 Q 0 0 107.70 -8.00 Z" fill="url(#petal2)"/>
+      <path d="M 102.57 33.82 Q 217.41 90.46 261.66 142.62 Q 256.09 171.12 231.89 187.16 Q 166.77 166.25 70.50 81.82 Q 0 0 102.57 33.82 Z" fill="url(#petal2)"/>
+      <path d="M 81.82 70.50 Q 166.25 166.77 187.16 231.89 Q 171.12 256.09 142.62 261.66 Q 90.46 217.41 33.82 102.57 Q 0 0 81.82 70.50 Z" fill="url(#petal2)"/>
+      <path d="M 48.61 96.44 Q 89.77 217.70 84.17 285.87 Q 60.09 302.08 31.63 296.32 Q 0.37 235.48 -8.00 107.70 Q 0 0 48.61 96.44 Z" fill="url(#petal2)"/>
+      <path d="M 8.00 107.70 Q -0.37 235.48 -31.63 296.32 Q -60.09 302.08 -84.17 285.87 Q -89.77 217.70 -48.61 96.44 Q 0 0 8.00 107.70 Z" fill="url(#petal2)"/>
+      <path d="M -33.82 102.57 Q -90.46 217.41 -142.62 261.66 Q -171.12 256.09 -187.16 231.89 Q -166.25 166.77 -81.82 70.50 Q 0 0 -33.82 102.57 Z" fill="url(#petal2)"/>
+      <path d="M -70.50 81.82 Q -166.77 166.25 -231.89 187.16 Q -256.09 171.12 -261.66 142.62 Q -217.41 90.46 -102.57 33.82 Q 0 0 -70.50 81.82 Z" fill="url(#petal2)"/>
+      <path d="M -96.44 48.61 Q -217.70 89.77 -285.87 84.17 Q -302.08 60.09 -296.32 31.63 Q -235.48 0.37 -107.70 -8.00 Q 0 0 -96.44 48.61 Z" fill="url(#petal2)"/>
+      <path d="M -107.70 8.00 Q -235.48 -0.37 -296.32 -31.63 Q -302.08 -60.09 -285.87 -84.17 Q -217.70 -89.77 -96.44 -48.61 Q 0 0 -107.70 8.00 Z" fill="url(#petal2)"/>
+      <path d="M -102.57 -33.82 Q -217.41 -90.46 -261.66 -142.62 Q -256.09 -171.12 -231.89 -187.16 Q -166.77 -166.25 -70.50 -81.82 Q 0 0 -102.57 -33.82 Z" fill="url(#petal2)"/>
+      <path d="M -81.82 -70.50 Q -166.25 -166.77 -187.16 -231.89 Q -171.12 -256.09 -142.62 -261.66 Q -90.46 -217.41 -33.82 -102.57 Q 0 0 -81.82 -70.50 Z" fill="url(#petal2)"/>
+      <path d="M -48.61 -96.44 Q -89.77 -217.70 -84.17 -285.87 Q -60.09 -302.08 -31.63 -296.32 Q -0.37 -235.48 8.00 -107.70 Q 0 0 -48.61 -96.44 Z" fill="url(#petal2)"/>
+    </g>
+    <circle r="212" fill="url(#centerDark)"/>
+    <!-- top sheen on whole rosette for dimension -->
+    <ellipse cx="0" cy="-150" rx="300" ry="160" fill="url(#topHi)"/>
+
+    <!-- Inner disc -->
+    <circle r="176" fill="url(#disc)"/>
+    <circle r="176" fill="url(#discShade)"/>
+    <circle r="154" fill="none" stroke="#C9A94E" stroke-width="3.5" stroke-dasharray="7 9" opacity="0.88"/>
+    <circle r="169" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.55"/>
+
+    <!-- Center M -->
+    <text x="0" y="6" text-anchor="middle" dominant-baseline="central"
+          font-family="Arial Black, Helvetica, sans-serif" font-weight="900"
+          font-size="198" fill="url(#mtext)" letter-spacing="-4">M</text>
+  </g>
+</svg>
